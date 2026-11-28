@@ -586,7 +586,7 @@
   </div>
 
   <div class="mapCard">
-    <p class="mapNote">Drag to spin the globe, hover over or tap a country to see its name, and click a gold country to open its guide. Smaller territories such as Gibraltar, Vatican City, Martinique and St Barths are too small to show clearly at this scale, but they’re included in the full list below.</p>
+    <p class="mapNote">Drag to spin the globe and tap any pin to open our guide. Every pin is somewhere we've been, including tiny places like Gibraltar, Vatican City, Martinique and St Barths. Hover over or tap a country to see its name.</p>
   <div id="tfrMap" style="width:100%;border-radius:var(--radius-md);overflow:hidden;"></div>
   <div id="tfrTooltip" style="font-size:14px;font-weight:700;color:#b8780a;min-height:22px;margin-top:10px;padding:4px 0;"></div>
   <div class="mapLegend">
@@ -960,17 +960,46 @@
     var home=svg.append('g').style('pointer-events','none');
     home.append('circle').attr('class','tfrPulse').attr('r',6).attr('fill','none').attr('stroke','#1a1208').attr('stroke-width',2);
     home.append('circle').attr('r',4.5).attr('fill','#1a1208').attr('stroke','#fff').attr('stroke-width',1.5);
-    home.append('text').attr('x',9).attr('y',-8).text('Home').attr('font-size',13).attr('font-weight',700).attr('fill','#1a1208').attr('font-family','DM Sans, sans-serif').attr('stroke','#fffdf8').attr('stroke-width',3).attr('paint-order','stroke');
+    home.append('text').attr('x',-10).attr('y',4).attr('text-anchor','end').text('Ireland · home').attr('font-size',13).attr('font-weight',700).attr('fill','#1a1208').attr('font-family','DM Sans, sans-serif').attr('stroke','#fffdf8').attr('stroke-width',3).attr('paint-order','stroke');
     svg.append('path').datum({type:'Sphere'}).attr('fill','url(#tfrShade)').style('pointer-events','none');
     svg.append('path').datum({type:'Sphere'}).attr('fill','none').attr('stroke','rgba(26,18,8,.18)').attr('stroke-width',1).style('pointer-events','none');
     sphere.attr('d',path);
     var HOME=[-6.93,52.84],countries=null;
+    var PLACES=[["Russia",90,61,3,"/russia.html"],["Canada",-100,58,3,"/canada.html"],["USA",-98,39.5,3,"/usa.html"],["Australia",134,-25,3,"/australia.html"],["Mexico",-102.5,23.6,3,"/mexico.html"],["South Africa",24,-29.5,3,"/south-africa.html"],["Kenya",37.9,0.2,2,"/kenya.html"],["Tanzania",35,-6.3,2,"/zanzibar.html"],["Morocco",-6,31.8,2,"/morocco-tour-review.html"],["Spain",-3.7,40.2,2,"/spain.html"],["France",2.4,46.6,2,"/france.html"],["Sweden",15.5,62,2,"/sweden.html"],["Norway",9,61,2,"/norway.html"],["Finland",26,63.5,2,"/finland.html"],["Germany",10.4,51.1,2,"/germany.html"],["Poland",19.4,52.1,2,"/poland.html"],["Italy",12.6,42.8,2,"/italy.html"],["Romania",24.9,45.9,2,"/bucharest.html"],["New Zealand",172.5,-41.5,2,"/new-zealand.html"],["Iceland",-18.6,64.9,2,"/iceland.html"],["UK",-1.6,52.6,2,"/united-kingdom.html"],["Greece",22,39.3,2,"/greece.html"],["Tunisia",9.5,34,2,"/tunisia.html"],["UAE",54.3,24,2,"/dubai.html"],["Portugal",-8.2,39.6,1,"/lisbon.html"],["Bulgaria",25.3,42.7,1,"/bulgaria.html"],["Hungary",19.4,47.2,1,"/hungary.html"],["Austria",14.5,47.5,1,"/austria.html"],["Czechia",15.3,49.8,1,"/prague.html"],["Slovakia",19.7,48.7,1,"/slovakia.html"],["Latvia",24.7,56.9,1,"/latvia.html"],["Lithuania",23.9,55.3,1,"/lithuania.html"],["Estonia",25.5,58.7,1,"/estonia.html"],["Denmark",9.5,56,1,"/copenhagen.html"],["Netherlands",5.3,52.2,1,"/netherlands.html"],["Belgium",4.6,50.6,1,"/belgium.html"],["Switzerland",8.2,46.8,1,"/switzerland.html"],["Albania",20,41.1,1,"/albania.html"],["Israel",34.9,31.4,1,"/israel.html"],["Palestine",35.25,31.95,1,"/palestine.html"],["Lesotho",28.2,-29.6,1,"/lesotho.html"],["Eswatini",31.5,-26.5,1,"/eswatini.html"],["Jamaica",-77.3,18.1,1,"/jamaica.html"],["Luxembourg",6.1,49.8,0,"/luxembourg.html"],["Liechtenstein",9.55,47.15,0,"/liechtenstein.html"],["Monaco",7.42,43.74,0,"/monaco.html"],["Vatican City",12.45,41.9,0,"/vatican-city.html"],["Malta",14.4,35.9,0,"/malta-and-gozo.html"],["Gibraltar",-5.35,36.14,0,"/gibraltar.html"],["Isle of Man",-4.55,54.23,0,"/isle-of-man.html"],["Channel Islands",-2.35,49.35,0,"/channel-islands.html"],["Singapore",103.8,1.35,0,"/singapore.html"],["Maldives",73.2,3.2,0,"/maldives.html"],["Saint Lucia",-60.98,13.9,0,"/st-lucia.html"],["Martinique",-61,14.65,0,"/martinique.html"],["Dominica",-61.37,15.42,0,"/dominica.html"],["Guadeloupe",-61.55,16.25,0,"/guadeloupe.html"],["St Barths",-62.83,17.9,0,"/st-barths.html"],["Sint Maarten",-63.05,18.04,0,"/sint-maarten.html"],["Anguilla",-63.05,18.22,0,"/anguilla.html"]];
+    var pinsG=svg.insert('g',function(){return home.node();});
+    var pins=pinsG.selectAll('g').data(PLACES).join('g').attr('class','tfrPin').style('cursor','pointer')
+      .on('click',function(e,d){if(moved>6)return;window.location.href=d[4];})
+      .on('pointerover',function(e,d){hovering=e.pointerType==='mouse';tip.textContent='✓ '+d[0]+' — click to explore';tip.style.color='#8a5700';d3.select(this).select('circle').attr('r',5);})
+      .on('pointerout',function(e,d){hovering=false;tip.textContent='';d3.select(this).select('circle').attr('r',3.4);});
+    pins.append('circle').attr('r',3.4).attr('fill','#fffdf8').attr('stroke','#1a1208').attr('stroke-width',1.6);
+    pins.append('text').text(function(d){return d[0];}).attr('font-size',function(d){return d[3]>=2?12:10.5;})
+      .attr('font-weight',function(d){return d[3]>=2?700:600;}).attr('font-family','DM Sans, sans-serif').attr('fill','#1a1208')
+      .attr('stroke','rgba(255,253,248,.92)').attr('stroke-width',3).attr('paint-order','stroke').attr('stroke-linejoin','round');
+    function placeLabels(){
+      var r=proj.rotate(),c=[-r[0],-r[1]],boxes=[];
+      var hp=proj(HOME);if(home.style('display')!=='none'&&hp)boxes.push([hp[0]-102,hp[1]-10,hp[0]+6,hp[1]+7]);
+      PLACES.forEach(function(d){if(d3.geoDistance([d[1],d[2]],c)<Math.PI/2-.08){var q=proj([d[1],d[2]]);boxes.push([q[0]-4,q[1]-4,q[0]+4,q[1]+4]);}});
+      pins.each(function(d){
+        var g=d3.select(this),dist=d3.geoDistance([d[1],d[2]],c);
+        if(dist>Math.PI/2-.08){g.style('display','none');return;}
+        var p=proj([d[1],d[2]]);g.style('display',null).attr('transform','translate('+p[0]+','+p[1]+')');
+        var fade=Math.max(0,Math.min(1,(Math.PI/2-.08-dist)/.35));g.style('opacity',fade);
+        var t=g.select('text'),fs=d[3]>=2?12:10.5,w=d[0].length*fs*.6+4,h=fs+2,ok=false;
+        var tries=[[6,4,'start'],[-6,4,'end'],[0,-8,'middle'],[0,15,'middle']];
+        for(var i=0;i<tries.length&&!ok;i++){var tx=tries[i];
+          var x0=tx[2]==='start'?p[0]+tx[0]:tx[2]==='end'?p[0]+tx[0]-w:p[0]-w/2,y0=p[1]+tx[1]-fs+1,b=[x0,y0,x0+w,y0+h];
+          var hit=boxes.some(function(o){return !(b[2]<o[0]||b[0]>o[2]||b[3]<o[1]||b[1]>o[3]);});
+          if(!hit){boxes.push(b);t.attr('x',tx[0]).attr('y',tx[1]).attr('text-anchor',tx[2]).style('display',null);ok=true;}}
+        if(!ok)t.style('display','none');
+      });
+    }
     function nameOf(d){return ids[String(d.id).padStart(3,'0')]||'';}
     function render(){
       grat.attr('d',path);
       if(countries)countries.attr('d',path);
       var r=proj.rotate(),vis=d3.geoDistance(HOME,[-r[0],-r[1]])<Math.PI/2-.05;
       var p=proj(HOME);home.style('display',vis?null:'none');if(p)home.attr('transform','translate('+p[0]+','+p[1]+')');
+      placeLabels();
     }
     // spin / drag
     var hovering=false,dragging=false,resumeAt=0,moved=0,last=null,inView=true;
