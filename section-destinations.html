@@ -442,6 +442,22 @@
     box-shadow:0 8px 24px rgba(18,61,50,.07);
     background:#d4e8f5;
   }
+  #map-page #tfrMap.isGlobe{
+    padding:18px 10px;
+    background:
+      radial-gradient(1.2px 1.2px at 12% 18%,rgba(255,255,255,.75),transparent 60%),
+      radial-gradient(1px 1px at 84% 12%,rgba(255,255,255,.6),transparent 60%),
+      radial-gradient(1.4px 1.4px at 72% 82%,rgba(255,255,255,.55),transparent 60%),
+      radial-gradient(1px 1px at 22% 76%,rgba(255,255,255,.5),transparent 60%),
+      radial-gradient(1.2px 1.2px at 92% 48%,rgba(255,255,255,.6),transparent 60%),
+      radial-gradient(1px 1px at 6% 52%,rgba(255,255,255,.5),transparent 60%),
+      radial-gradient(1px 1px at 40% 8%,rgba(255,255,255,.45),transparent 60%),
+      radial-gradient(1px 1px at 58% 94%,rgba(255,255,255,.45),transparent 60%),
+      radial-gradient(ellipse at 50% 45%,#2e2112 0%,#1a1208 62%,#120c05 100%);
+  }
+  #map-page #tfrMap .tfrPulse{transform-box:fill-box;transform-origin:center;animation:tfrPulse 2.2s ease-out infinite;}
+  @keyframes tfrPulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+  @media (prefers-reduced-motion:reduce){#map-page #tfrMap .tfrPulse{animation:none;opacity:0}}
 
   #map-page #tfrTooltip{
     display:flex;
@@ -570,12 +586,13 @@
   </div>
 
   <div class="mapCard">
-    <p class="mapNote">Hover over or tap a country to see its name; click a gold country to open its guide. Smaller territories such as Gibraltar, Vatican City, Martinique and St Barths are too small to show clearly at this scale, but they’re included in the full list below.</p>
+    <p class="mapNote">Drag to spin the globe, hover over or tap a country to see its name, and click a gold country to open its guide. Smaller territories such as Gibraltar, Vatican City, Martinique and St Barths are too small to show clearly at this scale, but they’re included in the full list below.</p>
   <div id="tfrMap" style="width:100%;border-radius:var(--radius-md);overflow:hidden;"></div>
   <div id="tfrTooltip" style="font-size:14px;font-weight:700;color:#b8780a;min-height:22px;margin-top:10px;padding:4px 0;"></div>
   <div class="mapLegend">
-    <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#c9962b;display:inline-block;border:1px solid #c8a230;"></span>Visited</span>
-    <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#c8c3b5;display:inline-block;border:1px solid #bbb6aa;"></span>Not yet</span>
+    <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#d9a53a;display:inline-block;border:1px solid #c9962b;"></span>Visited</span>
+    <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#e7e1d3;display:inline-block;border:1px solid #d3ccbb;"></span>Not yet</span>
+    <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#1a1208;display:inline-block;box-shadow:0 0 0 2px #fff,0 0 0 3px #1a1208;"></span>Home (Carlow)</span>
   </div>
   </div>
 
@@ -912,7 +929,77 @@
   function isVisited(n){if(visited.has(n))return true;for(var k in aliases){if(aliases[k].indexOf(n)>-1&&visited.has(k))return true;}return false;}
   var ids={"008":"Albania","012":"Algeria","024":"Angola","032":"Argentina","036":"Australia","040":"Austria","056":"Belgium","068":"Bolivia","076":"Brazil","100":"Bulgaria","124":"Canada","152":"Chile","156":"China","170":"Colombia","191":"Croatia","203":"Czechia","208":"Denmark","233":"Estonia","246":"Finland","250":"France","276":"Germany","300":"Greece","348":"Hungary","352":"Iceland","372":"Ireland","376":"Israel","380":"Italy","388":"Jamaica","404":"Kenya","426":"Lesotho","428":"Latvia","438":"Liechtenstein","440":"Lithuania","442":"Luxembourg","462":"Maldives","470":"Malta","484":"Mexico","492":"Monaco","504":"Morocco","528":"Netherlands","554":"New Zealand","578":"Norway","275":"Palestine","616":"Poland","620":"Portugal","642":"Romania","643":"Russia","662":"Saint Lucia","702":"Singapore","703":"Slovakia","710":"South Africa","724":"Spain","748":"Eswatini","752":"Sweden","756":"Switzerland","760":"Syria","784":"United Arab Emirates","788":"Tunisia","804":"Ukraine","826":"United Kingdom","834":"Tanzania","840":"United States of America"};
   function loadLibs(cb){if(window.d3&&window.topojson){cb();return;}var s1=document.createElement('script');s1.src='https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js';s1.onload=function(){var s2=document.createElement('script');s2.src='https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js';s2.onload=cb;document.head.appendChild(s2);};document.head.appendChild(s1);}
-  function draw(){var el=document.getElementById('tfrMap');var tip=document.getElementById('tfrTooltip');if(!el||!tip||el.querySelector('svg'))return;var w=840,h=440;var svg=d3.select(el).append('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').style('background','#d4e8f5').style('display','block');var proj=d3.geoNaturalEarth1().scale(130).translate([w/2,h/2]);var path=d3.geoPath(proj);d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(world){svg.selectAll('path').data(topojson.feature(world,world.objects.countries).features).join('path').attr('d',path).attr('fill',function(d){var n=ids[String(d.id).padStart(3,'0')]||'';return isVisited(n)?'#c9962b':'#c8c3b5';}).attr('stroke','#fff').attr('stroke-width',0.4).style('cursor',function(d){var n=ids[String(d.id).padStart(3,'0')]||'';return guideUrls[n]?'pointer':'default';}).on('click',function(event,d){var n=ids[String(d.id).padStart(3,'0')]||'';if(guideUrls[n]){window.location.href=guideUrls[n];}}).on('mouseover',function(event,d){var n=ids[String(d.id).padStart(3,'0')]||'';var v=isVisited(n);d3.select(this).attr('fill',v?'#e9b949':'#b0ab9e');if(n){tip.textContent=(v?'✓ ':'')+n+(guideUrls[n]?' — click to explore':'');tip.style.color=v?'#b8780a':'var(--muted)';}}).on('mouseout',function(event,d){var n=ids[String(d.id).padStart(3,'0')]||'';d3.select(this).attr('fill',isVisited(n)?'#c9962b':'#c8c3b5');tip.textContent='';});svg.append('path').datum(d3.geoGraticule()()).attr('d',path).attr('fill','none').attr('stroke','rgba(255,255,255,0.25)').attr('stroke-width',0.3);});}
+  function draw(){
+    var el=document.getElementById('tfrMap');var tip=document.getElementById('tfrTooltip');
+    if(!el||!tip||el.querySelector('svg'))return;
+    el.classList.add('isGlobe');
+    var W=640,H=640,R=286,cx=W/2,cy=H/2;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var svg=d3.select(el).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('width','100%')
+      .attr('role','img').attr('aria-label',"Spinning globe of the countries we've visited")
+      .style('display','block').style('max-width','600px').style('margin','0 auto').style('touch-action','pan-y').style('cursor','grab');
+    var defs=svg.append('defs');
+    var oc=defs.append('radialGradient').attr('id','tfrOcean').attr('cx','36%').attr('cy','30%').attr('r','75%');
+    oc.append('stop').attr('offset','0%').attr('stop-color','#e9f4fc');
+    oc.append('stop').attr('offset','55%').attr('stop-color','#b8d6ec');
+    oc.append('stop').attr('offset','100%').attr('stop-color','#86afcf');
+    var sh=defs.append('radialGradient').attr('id','tfrShade').attr('cx','34%').attr('cy','28%').attr('r','80%');
+    sh.append('stop').attr('offset','0%').attr('stop-color','#fff').attr('stop-opacity',.28);
+    sh.append('stop').attr('offset','45%').attr('stop-color','#fff').attr('stop-opacity',0);
+    sh.append('stop').attr('offset','100%').attr('stop-color','#1a1208').attr('stop-opacity',.30);
+    var gl=defs.append('radialGradient').attr('id','tfrGlow');
+    gl.append('stop').attr('offset','78%').attr('stop-color','#e9b949').attr('stop-opacity',.42);
+    gl.append('stop').attr('offset','100%').attr('stop-color','#e9b949').attr('stop-opacity',0);
+
+    var proj=d3.geoOrthographic().scale(R).translate([cx,cy]).clipAngle(90).precision(.6).rotate([8,-32]);
+    var path=d3.geoPath(proj);
+    svg.append('circle').attr('cx',cx).attr('cy',cy).attr('r',R+26).attr('fill','url(#tfrGlow)').style('pointer-events','none');
+    var sphere=svg.append('path').datum({type:'Sphere'}).attr('fill','url(#tfrOcean)');
+    var grat=svg.append('path').datum(d3.geoGraticule10()).attr('fill','none').attr('stroke','rgba(255,255,255,.45)').attr('stroke-width',.5).style('pointer-events','none');
+    var land=svg.append('g');
+    var home=svg.append('g').style('pointer-events','none');
+    home.append('circle').attr('class','tfrPulse').attr('r',6).attr('fill','none').attr('stroke','#1a1208').attr('stroke-width',2);
+    home.append('circle').attr('r',4.5).attr('fill','#1a1208').attr('stroke','#fff').attr('stroke-width',1.5);
+    home.append('text').attr('x',9).attr('y',-8).text('Home').attr('font-size',13).attr('font-weight',700).attr('fill','#1a1208').attr('font-family','DM Sans, sans-serif').attr('stroke','#fffdf8').attr('stroke-width',3).attr('paint-order','stroke');
+    svg.append('path').datum({type:'Sphere'}).attr('fill','url(#tfrShade)').style('pointer-events','none');
+    svg.append('path').datum({type:'Sphere'}).attr('fill','none').attr('stroke','rgba(26,18,8,.18)').attr('stroke-width',1).style('pointer-events','none');
+    sphere.attr('d',path);
+    var HOME=[-6.93,52.84],countries=null;
+    function nameOf(d){return ids[String(d.id).padStart(3,'0')]||'';}
+    function render(){
+      grat.attr('d',path);
+      if(countries)countries.attr('d',path);
+      var r=proj.rotate(),vis=d3.geoDistance(HOME,[-r[0],-r[1]])<Math.PI/2-.05;
+      var p=proj(HOME);home.style('display',vis?null:'none');if(p)home.attr('transform','translate('+p[0]+','+p[1]+')');
+    }
+    // spin / drag
+    var hovering=false,dragging=false,resumeAt=0,moved=0,last=null,inView=true;
+    function spin(t){
+      if(last==null)last=t;var dt=Math.min(t-last,50);last=t;
+      if(reduce||hovering||dragging||!inView||document.hidden||t<resumeAt)return;
+      var r=proj.rotate();proj.rotate([r[0]+dt*0.009,r[1],r[2]]);render();
+    }
+    var drag=d3.drag()
+      .on('start',function(){dragging=true;moved=0;svg.style('cursor','grabbing');})
+      .on('drag',function(e){moved+=Math.abs(e.dx)+Math.abs(e.dy);var r=proj.rotate(),k=70/R;
+        var tch=e.sourceEvent&&e.sourceEvent.type&&e.sourceEvent.type.indexOf('touch')===0;proj.rotate([r[0]+e.dx*k,tch?r[1]:Math.max(-75,Math.min(75,r[1]-e.dy*k)),r[2]]);render();})
+      .on('end',function(){dragging=false;resumeAt=performance.now()+2500;svg.style('cursor','grab');});
+    svg.call(drag);
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting;}).observe(el);}
+    d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function(world){
+      countries=land.selectAll('path').data(topojson.feature(world,world.objects.countries).features).join('path')
+        .attr('fill',function(d){return isVisited(nameOf(d))?'#d9a53a':'#e7e1d3';})
+        .attr('stroke','#fffdf8').attr('stroke-width',.5)
+        .style('cursor',function(d){return guideUrls[nameOf(d)]?'pointer':'inherit';})
+        .on('click',function(e,d){if(moved>6)return;var n=nameOf(d);if(guideUrls[n])window.location.href=guideUrls[n];})
+        .on('pointerover',function(e,d){var n=nameOf(d),v=isVisited(n);hovering=e.pointerType==='mouse';
+          d3.select(this).attr('fill',v?'#f1cf7e':'#d3ccbb');
+          if(n){tip.textContent=(v?'✓ ':'')+n+(guideUrls[n]?' — click to explore':'');tip.style.color=v?'#8a5700':'var(--muted)';}})
+        .on('pointerout',function(e,d){hovering=false;d3.select(this).attr('fill',isVisited(nameOf(d))?'#d9a53a':'#e7e1d3');tip.textContent='';});
+      render();
+      d3.timer(spin);
+    });
+  }
   loadLibs(draw);
 })();
 </script>
