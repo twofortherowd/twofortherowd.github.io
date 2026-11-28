@@ -25,7 +25,7 @@
     const coords=[];
     places.forEach(function(p){
       coords.push([p.lat,p.lng]);
-      const icon=L.divIcon({className:'',html:'<div style="width:30px;height:30px;border-radius:50%;background:#174a7e;color:#fff;border:3px solid #ffd84a;display:grid;place-items:center;font:700 11px DM Sans">'+p.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
+      const icon=L.divIcon({className:'',html:'<div style="width:30px;height:30px;border-radius:50%;background:#174a7e;color:#fff;border:3px solid #e9b949;display:grid;place-items:center;font:700 11px DM Sans">'+p.n+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
       const link=p.url?'<br><a style="font-weight:800;color:#174a7e" href="'+p.url+'">Open guide →</a>':'';
       L.marker([p.lat,p.lng],{icon:icon}).addTo(map).bindPopup('<strong>'+p.name+'</strong><br><small>'+p.day+'</small><br>'+p.text+link);
     });

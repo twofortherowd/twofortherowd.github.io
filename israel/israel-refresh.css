@@ -12,9 +12,9 @@ main.wrap{max-width:var(--page-width);padding:0 17px 70px}
 main>.card.hero:first-of-type{width:100vw;max-width:none;min-height:650px;margin-left:calc(50% - 50vw);margin-bottom:0;padding:90px max(22px,calc((100vw - var(--page-width))/2)) 70px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;border:0;border-radius:0;color:#fff;background:linear-gradient(90deg,rgba(13,9,4,.84),rgba(13,9,4,.52) 52%,rgba(13,9,4,.16)),var(--hero-image) center/cover no-repeat;box-shadow:none}
 main>.card.hero:first-of-type h1{max-width:850px;font-size:clamp(3.2rem,8vw,6.6rem);line-height:1.02;margin:18px 0}
 main>.card.hero:first-of-type h1 br{display:none}
-main>.card.hero:first-of-type h1 em{display:block;color:#ffd84a;font-size:.48em;line-height:1.2;margin-top:9px}
+main>.card.hero:first-of-type h1 em{display:block;color:#e9b949;font-size:.48em;line-height:1.2;margin-top:9px}
 main>.card.hero:first-of-type .lead{max-width:760px;color:#fff;font-size:clamp(1.05rem,2vw,1.28rem)}
-main>.card.hero:first-of-type .badge{background:#ffd84a;color:#1a1208;border-color:#e8c235}
+main>.card.hero:first-of-type .badge{background:#e9b949;color:#1a1208;border-color:#c9962b}
 main>.card.hero:first-of-type .alert{max-width:800px;background:rgba(255,255,255,.92);color:#4a3f28;border:0}
 main>.card.hero:first-of-type .route span{color:#1a1208}
 main>.card.hero:first-of-type .btn:not(.primary){background:#fff;color:#1a1208}
@@ -24,7 +24,7 @@ main>.card.hero:first-of-type .btn:not(.primary){background:#fff;color:#1a1208}
 .glance{grid-template-columns:repeat(4,1fr)}.info{padding:19px;border-radius:15px;background:#fff}
 .mosaic{grid-template-rows:260px 260px;gap:14px}.mosaic img,.photos img{border-radius:18px}.photos{gap:14px;margin:23px 0}.photos img{min-height:300px}
 .journeys{gap:20px}.journey{border-radius:20px;box-shadow:0 8px 25px rgba(26,18,8,.08)}.journey img{height:265px}.journey div{padding:24px}
-.btn{padding:12px 17px;border-radius:11px}.btn.primary{background:#1a1208}.btn.goldbtn{background:#ffd84a;border-color:#e8c235}
+.btn{padding:12px 17px;border-radius:11px}.btn.primary{background:#1a1208}.btn.goldbtn{background:#e9b949;border-color:#c9962b}
 .mapCard{padding:22px}#journeyMap{height:610px}.gyg{padding:20px;border-radius:18px;background:#fff;min-height:360px}
 footer{background:#1a1208;color:#ded7c8;padding:31px 15px}footer a{color:#fff}
 @media(max-width:850px){.glance{grid-template-columns:repeat(2,1fr)}main>.card.hero:first-of-type{min-height:590px}.mosaic{grid-template-rows:220px 220px}}

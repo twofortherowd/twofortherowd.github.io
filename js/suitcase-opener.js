@@ -52,7 +52,7 @@
     ".tfo-title{position:absolute;left:0;right:0;top:9vh;text-align:center;color:#fdf8ef;text-shadow:0 2px 14px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}" +
     "@media (max-aspect-ratio:1/1){.tfo-title{top:auto;bottom:10vh}}" +
     ".tfo-title.tfo-on{opacity:1;transform:none}" +
-    ".tfo-kick{font:600 12px/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.3em;color:#ffd84a;margin-bottom:8px}" +
+    ".tfo-kick{font:600 12px/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.3em;color:#e9b949;margin-bottom:8px}" +
     ".tfo-name{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,6vw,58px);line-height:1}" +
     ".tfo-open.tfo-dive{opacity:0;transform:scale(2.2);transition:transform 1.3s cubic-bezier(.55,0,.4,1),opacity .9s ease .3s}" +
     ".tfo-us{position:absolute;left:50%;top:50%;height:min(84vh,118vw);aspect-ratio:3/4;translate:-50% -50%;opacity:0;transform:scale(1.55) rotate(0deg);transform-origin:50% 32%;" +
@@ -70,7 +70,7 @@
     ".tfo-fly img{width:100%;height:100%;object-fit:cover;display:block}" +
     ".tfo-skip{position:absolute;top:18px;right:18px;z-index:2;min-height:44px;padding:0 18px;background:rgba(26,18,8,.5);border:1px solid rgba(253,248,239,.55);" +
       "border-radius:999px;color:#fdf8ef;font:600 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}" +
-    ".tfo-skip:focus-visible{outline:2px solid #ffd84a;outline-offset:2px}";
+    ".tfo-skip:focus-visible{outline:2px solid #e9b949;outline-offset:2px}";
 
   var timers = [];
   var done = false;

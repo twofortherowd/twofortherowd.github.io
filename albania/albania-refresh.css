@@ -13,9 +13,9 @@ body{background:#fdf8ef;color:#1a1208;font-family:'DM Sans',sans-serif}
 .wrap>.hero:first-of-type:before,.wrap>.hero:first-of-type:after{display:none}
 .wrap>.hero:first-of-type .hero-headline,.wrap>.heroCard:first-of-type .hero-headline{max-width:900px;color:#fff;font-size:clamp(3.2rem,8vw,6.5rem);line-height:1.01;margin:18px 0}
 .wrap>.hero:first-of-type .hero-headline br,.wrap>.heroCard:first-of-type .hero-headline br{display:none}
-.wrap>.hero:first-of-type .hero-headline em,.wrap>.heroCard:first-of-type .hero-headline em{display:block;color:#ffd84a;font-size:.46em;line-height:1.2;margin-top:10px}
+.wrap>.hero:first-of-type .hero-headline em,.wrap>.heroCard:first-of-type .hero-headline em{display:block;color:#e9b949;font-size:.46em;line-height:1.2;margin-top:10px}
 .wrap>.hero:first-of-type .hero-sub,.wrap>.hero:first-of-type .hero-lead,.wrap>.heroCard:first-of-type .hero-sub,.wrap>.heroCard:first-of-type .hero-lead{max-width:780px;color:#fff}
-.wrap>.hero:first-of-type .badge,.wrap>.heroCard:first-of-type .badge{background:#ffd84a;color:#1a1208;border-color:#e8c235}
+.wrap>.hero:first-of-type .badge,.wrap>.heroCard:first-of-type .badge{background:#e9b949;color:#1a1208;border-color:#c9962b}
 .wrap>.hero:first-of-type .badge.outline,.wrap>.hero:first-of-type .badge.blue,.wrap>.hero:first-of-type .badge.red,.wrap>.heroCard:first-of-type .badge.outline,.wrap>.heroCard:first-of-type .badge.blue,.wrap>.heroCard:first-of-type .badge.red{background:rgba(255,255,255,.92);color:#1a1208;border-color:transparent}
 .wrap>.hero:first-of-type .statsStrip,.wrap>.hero:first-of-type .route-strip{color:#1a1208;background:rgba(255,255,255,.88)}
 .wrap>.hero:first-of-type .btn-outline,.wrap>.heroCard:first-of-type .btn-outline{color:#1a1208;background:#fff}

@@ -20,10 +20,10 @@ body.rf:not(.rf-darkpage)::before{display:none!important;}
 .rf .rf-heroInner{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;min-height:0!important;text-align:left!important;}
 .rf .rf-hero h1,.rf .rf-hero h1 *{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.25);}
 .rf .rf-hero h1{font-size:clamp(2.5rem,6vw,4.4rem)!important;line-height:1.04!important;max-width:920px;margin:10px 0 16px!important;}
-.rf .rf-hero h1 em{display:block;font-size:.55em;line-height:1.15;color:#ffd84a!important;margin-top:8px;}
+.rf .rf-hero h1 em{display:block;font-size:.55em;line-height:1.15;color:#e9b949!important;margin-top:8px;}
 .rf .rf-hero p{color:rgba(255,255,255,.92)!important;max-width:700px;font-size:18px!important;}
-.rf .rf-hero a:not([class]){color:#ffd84a!important;}
-.rf .rf-kicker{background:none!important;border:0!important;padding:0!important;color:#ffd84a!important;font-size:13px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:800;box-shadow:none!important;}
+.rf .rf-hero a:not([class]){color:#e9b949!important;}
+.rf .rf-kicker{background:none!important;border:0!important;padding:0!important;color:#e9b949!important;font-size:13px!important;letter-spacing:.14em;text-transform:uppercase;font-weight:800;box-shadow:none!important;}
 .rf .rf-hero [class*="btn"][class*="gold"],.rf .rf-hero [class*="btn"].gold{color:#1a1208!important;}
 .rf .rf-hero [class*="btn"][class*="dark"],.rf .rf-hero [class*="btn"].primary,.rf .rf-hero [class*="btn-primary"]{color:#fff!important;}
 .rf .rf-hero [class*="btn-outline"],.rf .rf-hero .btn.outline{color:#fff!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.5)!important;}
@@ -36,7 +36,7 @@ body.rf:not(.rf-darkpage)::before{display:none!important;}
 .rf .rf-flat{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;backdrop-filter:none!important;border-top:1px solid rgba(26,18,8,.12)!important;padding-top:34px!important;margin-top:26px!important;}
 /* ---- light boxes in a row (grids of cards) become simple tiles ---- */
 .rf .rf-tile{background:#fff!important;box-shadow:none!important;border:1px solid rgba(26,18,8,.10)!important;border-radius:14px!important;backdrop-filter:none!important;}
-.rf .rf-stat{background:transparent!important;box-shadow:none!important;border:0!important;border-left:3px solid #ffd84a!important;border-radius:0!important;text-align:left!important;}
+.rf .rf-stat{background:transparent!important;box-shadow:none!important;border:0!important;border-left:3px solid #e9b949!important;border-radius:0!important;text-align:left!important;}
 .rf img{border-radius:8px;}
 .rf .rf-hero img{border-radius:0;}
 
@@ -63,7 +63,7 @@ body.rf{--red:#b8780a;--red-light:#fff6d6;--france-red:#b8780a;--aus-red:#b8780a
 /* every row of section links looks the same: light bar, plain links, gold underline on hover */
 .rf .chapterNav,.rf nav.sticky,.rf .stickyNav,.rf .tab-nav,.rf .cityTabs,.rf .ukTabs,.rf header.topbar{background:#fff!important;color:#1a1208!important;border-top:0!important;border-bottom:1px solid rgba(26,18,8,.12)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
 .rf .chapterNav a,.rf nav.sticky a,.rf .stickyNav a,.rf .tab-nav a,.rf .cityTabs a,.rf .ukTabs a,.rf header.topbar a{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#1a1208!important;font-family:'DM Sans','Segoe UI',Arial,sans-serif!important;font-size:13.5px!important;font-weight:700!important;padding:8px 10px!important;text-decoration:none!important;}
-.rf .chapterNav a:hover,.rf nav.sticky a:hover,.rf .stickyNav a:hover,.rf .tab-nav a:hover,.rf .cityTabs a:hover,.rf .ukTabs a:hover,.rf header.topbar a:hover{color:#b8780a!important;box-shadow:inset 0 -2px 0 #ffd84a!important;}
+.rf .chapterNav a:hover,.rf nav.sticky a:hover,.rf .stickyNav a:hover,.rf .tab-nav a:hover,.rf .cityTabs a:hover,.rf .ukTabs a:hover,.rf header.topbar a:hover{color:#b8780a!important;box-shadow:inset 0 -2px 0 #e9b949!important;}
 .rf header.topbar .crumbs a,.rf header.topbar .crumbs span{font-size:12.5px!important;font-weight:600!important;color:#7a6e58!important;padding:0 2px!important;}
 .rf .toplinks{display:flex!important;flex-wrap:wrap;gap:2px!important;}
 
@@ -76,10 +76,10 @@ body.rf{--red:#b8780a;--red-light:#fff6d6;--france-red:#b8780a;--aus-red:#b8780a
 /* numbered section headings on the country pages: same gold number and thin rule */
 .rf .section-divider{border-bottom:1px solid rgba(26,18,8,.18)!important;}
 .rf .section-divider:before,.rf .section-divider::before{color:#b8780a!important;}
-.rf blockquote{background:transparent!important;border-left:3px solid #ffd84a!important;border-top:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;}
+.rf blockquote{background:transparent!important;border-left:3px solid #e9b949!important;border-top:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important;}
 
 /* "What it cost us" box, reusable on any guide: <div class="trr-cost"> with a <table> */
-.trr-cost{background:#fff;border:1px solid rgba(26,18,8,.12);border-left:4px solid #ffd84a;border-radius:14px;padding:24px 26px;margin:22px 0 28px;}
+.trr-cost{background:#fff;border:1px solid rgba(26,18,8,.12);border-left:4px solid #e9b949;border-radius:14px;padding:24px 26px;margin:22px 0 28px;}
 .trr-cost h3{margin:0 0 6px!important;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.3rem,2.4vw,1.6rem)!important;color:#1a1208;}
 .trr-cost-intro{margin:0 0 12px!important;color:#5b4f38;}
 .trr-cost table{width:100%;border-collapse:collapse;font-size:16px;}
