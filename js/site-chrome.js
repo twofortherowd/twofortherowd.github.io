@@ -226,20 +226,20 @@
     if (hero) {
       for (var q = h1.parentElement; q && q !== hero; q = q.parentElement) q.classList.add('rf-heroInner');
       hero.classList.add('rf-hero');
-      ['margin-left', 'margin-right'].forEach(function (k) { hero.style.setProperty(k, 'calc(50% - 50vw)', 'important'); });
-      hero.style.setProperty('width', '100vw', 'important');
-      hero.style.setProperty('max-width', 'none', 'important');
-      hero.style.setProperty('border-radius', '0', 'important');
-      hero.style.setProperty('padding', 'clamp(90px,14vh,150px) max(24px,calc(50vw - 540px)) 64px', 'important');
-      if (window.innerWidth <= 700) hero.style.setProperty('padding', '80px 20px 40px', 'important');
+      // hero is contained to the page column (styles in site-refresh.css)
       // photo: the hero's own background photo, else the first real photo on the page
       var url = null, bgs = [hero].concat(chain).map(function (x) { return getComputedStyle(x).backgroundImage; }).join(' ');
       var m = bgs.match(/url\(["']?([^"')]+)["']?\)/);
       if (m) url = m[1];
+      if (!url) {   // chosen photos for pages without one of their own
+        var PAGE_PHOTOS = {'antrim':'causeway-coast2.jpg','down':'belfast.jpg','derry':'derry.jpg','armagh':'ireland26e.jpg','fermanagh':'ireland26a.jpg','tyrone':'ireland26c.jpg','galway':'ireland26b.jpg','kerry':'ireland26.jpg','cork':'ireland26a.jpg','clare':'ireland26d.jpg','donegal':'ireland26a.jpg','dublin':'irelandpic.jpg','cavan':'ireland26c.jpg','leitrim':'ireland26a.jpg','monaghan':'ireland26d.jpg','longford':'irelandpic.jpg','louth':'ireland26a.jpg','meath':'ireland26d.jpg','offaly':'ireland26e.jpg','roscommon':'ireland26c.jpg','sligo':'ireland26a.jpg','westmeath':'irelandpic.jpg','limerick':'ireland26e.jpg','waterford':'ireland26a.jpg','tipperary':'ireland26c.jpg','budget-travel':'nicola-and-podge.jpg','teacher-travel':'home-tile-destinations.jpg','christmas-gifts-for-travellers':'byd3.jpeg','friday-night-frights':'ireland26e.jpg','klook-discount':'home-tile-deals.jpg','morocco-tour-review':'morocco.jpg','shop':'irelandpic.jpg'};
+        var slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+        if (PAGE_PHOTOS[slug]) url = '/img/' + PAGE_PHOTOS[slug];
+      }
       if (!url) {   // the page's own share photo is usually the best one
         var og = document.querySelector('meta[property="og:image"]');
         var ou = og && og.getAttribute('content');
-        if (ou && !/logo|cover|poster|map|checklist|badge|real|guide|thumb/i.test(ou.split('/').pop()) && !/\/og\.jpg$/i.test(ou)) url = ou.replace(/^https?:\/\/(www\.)?twofortherowd\.com/, location.origin);
+        if (ou && !/logo|cover|poster|map|checklist|badge|real|guide|thumb|og-share/i.test(ou.split('/').pop()) && !/\/og\.jpg$/i.test(ou)) url = ou.replace(/^https?:\/\/(www\.)?twofortherowd\.com/, location.origin);
       }
       if (!url) {
         var pick = [].slice.call(document.querySelectorAll('img')).filter(function (i) {
