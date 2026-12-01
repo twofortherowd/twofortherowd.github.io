@@ -402,9 +402,8 @@ header{
     @media(max-width:520px){.ft-in{grid-template-columns:1fr;}.stamp-num{font-size:1.3rem;}.tile-label{font-size:1.05rem;}}
 
     /* widen the existing home blocks to match the new layout */
-    #home .card,#home .featured-grid,#home .trFeat,#home .bf26-banner,#home .shortGrid,#home .section-label{max-width:1080px;}
+    #home .card,#home .featured-grid,#home .trFeat,#home .shortGrid,#home .section-label{max-width:1080px;}
     #home .newsletterBox{max-width:1080px!important;}
-    #home .bf26-banner{max-width:1080px!important;}
     #home .featured-grid{grid-template-columns:repeat(3,1fr);}
     @media(max-width:900px){#home .featured-grid{grid-template-columns:1fr 1fr;}}
     @media(max-width:560px){#home .featured-grid{grid-template-columns:1fr;}}
@@ -710,7 +709,6 @@ header{
   <div class="board-top"><div class="board-title">Departures · Two for the Row'd</div></div>
   <div class="board-cols"><span>Now boarding</span><span class="ctime">When</span><span>Status</span></div>
   <a class="brow" href="/budget-travel.html" data-d="BUDGET TRAVEL TIPS" data-t="ALWAYS" data-s="ON TIME"></a>
-  <a class="brow" href="/black-friday-travel-deals.html" data-end="2026-12-01" data-d="BLACK FRIDAY DEALS" data-t="27 NOV" data-s="BOARDING"></a>
   <a class="brow" href="/christmas-markets-europe.html" data-d="CHRISTMAS MARKETS" data-t="NOW" data-s="ON TIME"></a>
   <a class="brow" href="/christmas-gifts-for-travellers.html" data-d="TRAVEL GIFT GUIDE" data-t="DEC" data-s="BOARDING"></a>
   <a class="brow" href="/extreme-day-trips.html" data-d="EXTREME DAY TRIPS" data-t="DAWN" data-s="ON TIME"></a>
@@ -778,16 +776,6 @@ header{
 </div>
 -->
 
-<!-- BLACK FRIDAY 2026 BANNER: hides itself automatically from 1 December 2026 -->
-<div class="bf26-banner" data-bf-end="2026-12-01" style="margin:0 auto 18px;max-width:880px;box-sizing:border-box;background:linear-gradient(135deg,#14110a 0%,#2b2210 60%,#3a2c0c 100%);border:1px solid rgba(233,185,73,.45);border-radius:18px;padding:22px 24px;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 12px 32px rgba(0,0,0,.12);">
-  <div style="flex:1 1 380px;min-width:0;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#e9b949;margin-bottom:6px;">Black Friday 2026 · Friday 27 November</div>
-    <div style="font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:700;line-height:1.25;margin-bottom:6px;color:#fff;">Black Friday travel deals: our picks for winter and 2027 trips</div>
-    <div style="font-size:14px;line-height:1.5;color:rgba(255,255,255,.85);">TourRadar’s sale is already live, and we’ve rounded up the tour, experience and hotel deals worth looking at, plus the discount codes we actually use.</div>
-  </div>
-  <a href="/black-friday-travel-deals.html" onclick="if(window.gtag){gtag('event','black_friday_banner_click',{placement:'home'});}if(window.fbq){fbq('track','ViewContent');}" style="flex:0 0 auto;display:inline-block;background:#e9b949;color:#14110a;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:12px;border:1px solid #c9962b;white-space:nowrap;">See our Black Friday deals →</a>
-</div>
-<script>(function(){var b=document.currentScript.previousElementSibling;if(b&&new Date()>=new Date(b.getAttribute('data-bf-end')+'T00:00:00'))b.style.display='none';})();</script>
 
 <div class="card xmasCard" style="background:linear-gradient(135deg,#0d3029 0%,#1d5c4c 60%,#24705c 100%);border-color:rgba(16,60,50,.55);text-align:center;color:#fff;overflow:hidden;padding:34px 26px;">
   <div style="font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#f4d984;margin-bottom:6px;">Christmas Markets 2026 · Most open mid-November</div>
@@ -1015,7 +1003,7 @@ header{
     <button class="promoClose" type="button" onclick="closePromoModal()" aria-label="Close popup">×</button>
     <img src="img/byd4.jpeg" alt="Christmas lights at the Bydgoszcz Christmas market" style="display:block;width:100%;max-height:150px;object-fit:cover;margin:0 0 14px;border-radius:12px;border:1px solid #d9b45f;">
     <h2>Before you go — get our festive travel picks!</h2>
-    <p class="lead"><strong>Christmas market tips, Black Friday travel deals and the discount codes we actually rate, straight to your inbox.</strong></p>
+    <p class="lead"><strong>Christmas market tips, travel deals and the discount codes we actually rate, straight to your inbox.</strong></p>
     <p>Join our mailing list and you'll get our free Hidden Gems guide straight away, plus honest travel tips and deals we write ourselves. No spam, unsubscribe any time. </p>
     <div style="margin-top:16px;">
       <a class="btn-gold" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" onclick="closePromoModal();if(window.fbq){fbq('trackCustom','SignupClick');}" style="width:100%;justify-content:center;font-size:15px;padding:15px 22px;">Count me in →</a>
