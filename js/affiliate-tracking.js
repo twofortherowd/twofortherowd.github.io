@@ -43,7 +43,7 @@
   // Travelpayouts links (tp.media/r?campaign_id=…): partner worked out from campaign_id.
   var TP_CAMPAIGNS = {
     '84': 'Booking.com', '117': 'DiscoverCars', '91': 'Omio', '627': 'Welcome Pickups',
-    '209': 'Radical Storage', '86': 'Compensair'
+    '209': 'Radical Storage', '86': 'Compensair', '104': 'Agoda'
   };
 
   // Partner pages that are NOT affiliate links (e.g. TourRadar's testimonial page).
