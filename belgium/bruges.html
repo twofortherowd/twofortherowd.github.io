@@ -569,6 +569,49 @@ function nextImageCandidate(img){
       </p>
     </div>
 
+    <!-- ── PLAN YOUR TRIP (Travelpayouts) ─────────────────– -->
+    <style>
+      .tpGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+      .tpItem{display:flex;flex-direction:column;gap:4px;background:var(--white);border:1px solid var(--border-mid);border-radius:var(--radius-sm);padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}
+      .tpItem:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--gold-dark)}
+      .tpLabel{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)}
+      .tpTitle{font-family:var(--font-display);font-size:18px;line-height:1.25}
+      .tpText{font-size:13px;color:var(--ink-soft);line-height:1.5}
+      .tpGo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700}
+      @media(max-width:640px){.tpGrid{grid-template-columns:1fr}}
+    </style>
+    <div class="card">
+      <h2>Plan your Bruges trip</h2>
+      <p style="color:var(--ink-soft);font-size:14px;">The practical bits, sorted: where to stay, how to get there, your bags and your flights.</p>
+      <div class="tpGrid">
+        <a class="tpItem" href="https://tp.media/r?campaign_id=84&marker=817047&p=2076&sub_id=website&trs=611746&u=https%3A%2F%2Fwww.booking.com%2Fcity%2Fbe%2Fbrugge.html" target="_blank" rel="noopener sponsored">
+          <span class="tpLabel">Where to stay</span>
+          <span class="tpTitle">Bruges hotels on Booking.com</span>
+          <span class="tpText">Stay inside the old town to have the canals to yourself once the day-trippers leave.</span>
+          <span class="tpGo">Find a hotel →</span>
+        </a>
+        <a class="tpItem" href="https://tp.media/r?campaign_id=91&marker=817047&p=2078&sub_id=website&trs=611746&u=https%3A%2F%2Fwww.omio.com%2Ftrains%2Fbrussels%2Fbruges" target="_blank" rel="noopener sponsored">
+          <span class="tpLabel">Getting there</span>
+          <span class="tpTitle">Brussels to Bruges by train</span>
+          <span class="tpText">Around an hour on the direct intercity. Compare times and fares on Omio.</span>
+          <span class="tpGo">Check trains →</span>
+        </a>
+        <a class="tpItem" href="https://tp.media/r?campaign_id=209&marker=817047&p=5867&sub_id=website&trs=611746&u=https%3A%2F%2Fradicalstorage.com" target="_blank" rel="noopener sponsored">
+          <span class="tpLabel">Day trip?</span>
+          <span class="tpTitle">Leave your bags behind</span>
+          <span class="tpText">Drop your luggage near the station with Radical Storage and explore hands-free.</span>
+          <span class="tpGo">Find luggage storage →</span>
+        </a>
+        <a class="tpItem" href="https://tp.media/r?campaign_id=86&amp;marker=817047&amp;p=4129&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fcompensair.com" target="_blank" rel="noopener sponsored">
+          <span class="tpLabel">Flight delayed?</span>
+          <span class="tpTitle">Claim compensation</span>
+          <span class="tpText">Delayed or cancelled flight to or from Belgium? Under EU rules you could be owed up to €600. Compensair checks your flight for you.</span>
+          <span class="tpGo">Check your flight →</span>
+        </a>
+      </div>
+      <p class="disclosure"><strong>Disclosure:</strong> These are affiliate links. If you book through them we may earn a small commission at no extra cost to you.</p>
+    </div>
+
     <!-- ── KLOOK ──────────────────────────────────────────– -->
     <div class="card goldCard">
       <h2>Book your experiences on Klook</h2>
@@ -579,7 +622,6 @@ function nextImageCandidate(img){
         <a class="btn-gold" href="https://affiliate.klook.com/redirect?aid=119289&aff_adid=1262052&k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="noopener sponsored" onclick="fbq('track','ViewContent');">
           Browse Klook experiences →
         </a>
-        <a class="btn-outline" href="https://affiliate.klook.com/redirect?aid=119289&aff_adid=1507215&k_site=https%3A%2F%2Fwww.klook.com%2Fdestination%2Fc305-bruges%2F3-hotel%2F" target="_blank" rel="noopener sponsored" onclick="fbq('track','InitiateCheckout');">🏨 Find a Bruges hotel on Klook →</a>
       </div>
       <p class="disclosure"><strong>Disclosure:</strong> If you book through this link we may earn a small commission at no extra cost to you.</p>
     </div>
