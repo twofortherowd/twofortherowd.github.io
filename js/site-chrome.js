@@ -155,13 +155,14 @@
       '<div class="trr-fc"><h4>Book with our partners</h4><ul>' +
         PARTNERS.map(function (p) { return '<li><a href="' + p[1].replace(/&/g, '&amp;') + '" target="_blank" rel="noopener' + (p[2] ? ' ' + p[2] : '') + '">' + p[0] + '</a></li>'; }).join('') +
         '<li><a href="/#shop">Shop &amp; Tours</a></li>' +
+        '<li><a href="/travel-resources.html">Travel resources</a></li>' +
       '</ul></div>' +
       '<div class="trr-fc"><h4>Stay in touch</h4><ul><li><a href="/#newsletters">Past newsletters</a></li><li><a href="/#work">Work with us</a></li></ul>' +
         '<div class="trr-fsoc">' + icons('') + '</div>' +
         '<a class="trr-fsub" href="' + SUBSCRIBE + '" target="_blank" rel="noopener" data-trr="subscribe">Subscribe \u2192</a>' +
       '</div>' +
     '</div>' +
-    '<div class="trr-fbot"><p><strong>Affiliate disclosure:</strong> Some links on this website are affiliate links. If you book or buy through them, we may earn a small commission at no extra cost to you. We only recommend experiences and products we genuinely believe are useful.</p>' +
+    '<div class="trr-fbot"><p><strong>Affiliate disclosure:</strong> Some links on this website are affiliate links. If you book or buy through them, we may earn a small commission at no extra cost to you. We only recommend experiences and products we genuinely believe are useful. As an Amazon Associate we earn from qualifying purchases. <a href="/privacy-and-disclosure.html">Privacy &amp; disclosure</a></p>' +
       '<span>\u00a9 ' + new Date().getFullYear() + ' Two for the Row\'d \u00b7 Built with love, caffeine, and a bit of chaos</span></div>';
 
   function bleed(el, top, bottom) {
