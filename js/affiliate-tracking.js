@@ -37,7 +37,8 @@
     { name: 'DriveFromHome', test: /(^|\.)drivefromhome\.com$/i },
     { name: 'GigSky',        test: /^gigsky\.tpx\.lt$/i },
     { name: 'Booking.com',   test: /^booking\.tpx\.lt$/i },
-    { name: 'AirHelp',       test: /^airhelp\.tpx\.lt$/i }
+    { name: 'AirHelp',       test: /^airhelp\.tpx\.lt$/i },
+    { name: 'Etsy',          test: /(^|\.)etsy\.com$/i }  // our own Ireland in 14 Days guide
   ];
 
   // Travelpayouts links (tp.media/r?campaign_id=…): partner worked out from campaign_id.
