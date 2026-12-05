@@ -167,6 +167,31 @@
   });
 })();
 
+/* Time-limited offers: elements with data-show-until="YYYY-MM-DD" disappear after that
+   day, and links with data-promo-href / data-promo-until use the promo link (and show
+   their .tpPromo badge) only until that day. Dates are inclusive, Irish time. */
+(function () {
+  function endOf(d) { var p = (d || '').split('-'); return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2], 23, 59, 59) : 0; }
+  function run() {
+    var now = Date.now();
+    document.querySelectorAll('[data-show-until]').forEach(function (el) {
+      if (now > endOf(el.getAttribute('data-show-until'))) el.style.display = 'none';
+    });
+    document.querySelectorAll('a[data-promo-until]').forEach(function (a) {
+      if (now <= endOf(a.getAttribute('data-promo-until'))) {
+        a.setAttribute('href', a.getAttribute('data-promo-href'));
+        var b = a.querySelector('.tpPromo'); if (b) b.hidden = false;
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  // the homepage loads its tabs later, so check again when new content appears
+  if (window.MutationObserver) {
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 150); })
+      .observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
+
 /* Load the shared site header + footer (same top bar, menu and footer as the homepage).
    Edit js/site-chrome.js to change the menu or footer on every page at once. */
 (function () {
