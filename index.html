@@ -719,8 +719,9 @@ header{
   <div class="board-top"><div class="board-title">Departures · Two for the Row'd</div></div>
   <div class="board-cols"><span>Now boarding</span><span class="ctime">When</span><span>Status</span></div>
   <a class="brow" href="/budget-travel.html" data-d="BUDGET TRAVEL TIPS" data-t="ALWAYS" data-s="ON TIME"></a>
-  <a class="brow" href="/christmas-markets-europe.html" data-d="CHRISTMAS MARKETS" data-t="NOW" data-s="ON TIME"></a>
-  <a class="brow" href="/christmas-gifts-for-travellers.html" data-d="TRAVEL GIFT GUIDE" data-t="DEC" data-s="BOARDING"></a>
+  <a class="brow" href="#irelandGuides" data-d="IRELAND ROAD TRIPS" data-t="2027" data-s="BOARDING"></a>
+  <a class="brow" href="/christmas-markets-europe.html" data-d="CHRISTMAS MARKETS" data-t="NOW" data-s="ON TIME" data-end="2027-01-07"></a>
+  <a class="brow" href="/christmas-gifts-for-travellers.html" data-d="TRAVEL GIFT GUIDE" data-t="DEC" data-s="BOARDING" data-end="2026-12-25"></a>
   <a class="brow" href="/extreme-day-trips.html" data-d="EXTREME DAY TRIPS" data-t="DAWN" data-s="ON TIME"></a>
   <button type="button" class="brow" onclick="show('morocco')" data-d="MOROCCO SERIES" data-t="26 VIDS" data-s="ON TIME"></button>
   <p class="board-note">Tap any departure to jump straight in.</p>
@@ -752,6 +753,38 @@ header{
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting;})){ flip(); io.disconnect(); } },{threshold:.25}); io.observe(board); } else flip();
 })();
 </script>
+
+<!-- IRELAND PRINTABLE GUIDES (Etsy). Clicks tracked by js/affiliate-tracking.js -->
+<style>
+.igBox{max-width:1080px;margin:0 auto 16px;background:#fffaf0;border:1px solid rgba(201,150,43,.45);border-radius:16px;box-shadow:0 8px 24px rgba(26,18,8,.08);padding:24px 22px;text-align:left;color:#1a1208;scroll-margin-top:90px;}
+.igBox .igKicker{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#a07d12;margin:0 0 4px;}
+.igBox h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
+.igBox .igLead{font-size:14px;line-height:1.6;color:#4a3f28;margin:0 0 16px;max-width:720px;}
+.igGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;}
+.igCard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,18,8,.10);border-radius:12px;overflow:hidden;text-decoration:none!important;color:#1a1208!important;transition:transform .18s,box-shadow .18s;}
+.igCard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,18,8,.12);}
+.igCard .igPic{position:relative;display:block;width:100%;padding-top:100%;background:#f3ead2;overflow:hidden;}
+.igCard .igPic img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;display:block;margin:0!important;}
+@media(max-width:600px){.igGrid{grid-template-columns:1fr 1fr;gap:10px;}.igCard .igText{display:none;}.igBox{padding:20px 14px;}}
+.igCard .igBody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1;}
+.igCard .igTitle{font-weight:800;font-size:15px;line-height:1.25;}
+.igCard .igText{font-size:13px;line-height:1.45;color:#4a3f28;}
+.igCard .igGo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:#0d4b31;}
+.igFoot{font-size:13px;color:#4a3f28;margin:14px 0 0;}
+.igFoot a{color:#0d4b31;font-weight:700;}
+</style>
+<div class="igBox" id="irelandGuides">
+  <p class="igKicker">Planning a trip to Ireland in 2027?</p>
+  <h2>Our printable Ireland road trip guides</h2>
+  <p class="igLead">Day-by-day routes, driving times, maps and must-sees, put together by Nicola, an accredited Irish tour guide. Instant PDF download, so you can print it or keep it on your phone.</p>
+  <div class="igGrid">
+    <a class="igCard" href="https://www.etsy.com/listing/4633300487" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-7-days-guide.jpg" alt="Ireland in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 7 Days</span><span class="igText">A first-timer&#39;s week: Kilkenny, Kerry, the Cliffs of Moher and Galway.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://www.etsy.com/listing/4633299177" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-10-days-guide.jpg" alt="Ireland in 10 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 10 Days</span><span class="igText">The classic loop with time to slow down, including Connemara.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://www.etsy.com/listing/4633249696" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-14-days-guide.jpg" alt="Ireland in 14 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 14 Days</span><span class="igText">The whole island, north and south, planned day by day.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://www.etsy.com/listing/4633276032" target="_blank" rel="noopener"><span class="igPic"><img src="/img/wild-atlantic-way-7-days-guide.jpg" alt="Wild Atlantic Way in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Wild Atlantic Way in 7 Days</span><span class="igText">Kerry, Dingle, the Cliffs of Moher and Connemara from Shannon.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+  </div>
+  <p class="igFoot">Can&#39;t decide? <a href="https://www.etsy.com/listing/4633301847" target="_blank" rel="noopener">Get all four guides together</a> and save.</p>
+</div>
 
 <!-- FEATURED BY TOURRADAR (testimonial on tourradar.com/mlp/affiliates, Oct 2026) -->
 <style>
@@ -787,7 +820,7 @@ header{
 -->
 
 
-<div class="card xmasCard" style="background:linear-gradient(135deg,#0d3029 0%,#1d5c4c 60%,#24705c 100%);border-color:rgba(16,60,50,.55);text-align:center;color:#fff;overflow:hidden;padding:34px 26px;">
+<div class="card xmasCard" data-end="2027-01-07" style="background:linear-gradient(135deg,#0d3029 0%,#1d5c4c 60%,#24705c 100%);border-color:rgba(16,60,50,.55);text-align:center;color:#fff;overflow:hidden;padding:34px 26px;">
   <div style="font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#f4d984;margin-bottom:6px;">Christmas Markets 2026 · Most open mid-November</div>
   <h2 style="margin-bottom:8px;color:#fff;font-size:clamp(1.6rem,3.4vw,2.3rem);">Five European Christmas Markets We've Actually Visited</h2>
   <p style="color:rgba(255,255,255,.92);max-width:640px;margin:0 auto 20px;">Cologne, Copenhagen, Turin, Bydgoszcz and Wrocław: our honest first-hand verdicts, 2026 dates, which one we'd choose, and where to book the tours. Late-November and December weekends book up fast, so now's the time.</p>
@@ -838,6 +871,8 @@ header{
   </div>
   <p style="font-size:11px;color:rgba(255,255,255,.65);margin:14px 0 0;">Dates are the published 2026 dates; always recheck the official market site before booking.</p>
 </div>
+
+<script>(function(){var c=document.querySelector('#home .xmasCard[data-end]');if(c&&new Date()>=new Date(c.getAttribute('data-end')+'T00:00:00'))c.remove();})();</script>
 
 <div class="secHead"><span class="kicker">What we get up to</span><h2 style="text-wrap:balance;">Honest guides from two people who actually&nbsp;go</h2><p>Every guide is from a trip we took ourselves, with the good bits, the bad bits and what we'd do differently.</p></div>
 <div class="featured-grid">
