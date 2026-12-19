@@ -47,6 +47,11 @@
     '209': 'Radical Storage', '86': 'Compensair', '104': 'Agoda'
   };
 
+  // Travelpayouts links appear as tp.media/r?… in our HTML, but Travelpayouts' own script
+  // (emrldco.com/NjExNzQ2.js) rewrites them to emrldco.com/re?… when the page loads.
+  // Both carry the same campaign_id and u (destination) codes, so treat them the same.
+  var TP_HOST = /^(tp\.media|emrldco\.com)$/i;
+
   // Partner pages that are NOT affiliate links (e.g. TourRadar's testimonial page).
   var EXCLUDE = [/tourradar\.com\/mlp\/affiliates/i];
 
@@ -67,7 +72,8 @@
     if (!/^https?:$/.test(u.protocol)) return null;
     if (u.hostname === location.hostname) return null;
     for (var i = 0; i < EXCLUDE.length; i++) if (EXCLUDE[i].test(u.href)) return null;
-    if (/^tp\.media$/i.test(u.hostname)) {
+    if (TP_HOST.test(u.hostname)) {
+      if (!/^\/re?\/?$/i.test(u.pathname)) return null; // only redirect links (/r, /re)
       return { name: TP_CAMPAIGNS[u.searchParams.get('campaign_id')] || 'Travelpayouts', url: u };
     }
     for (var j = 0; j < PARTNERS.length; j++) {
@@ -80,7 +86,7 @@
   // carry the real Klook page in "k_site", so we use that instead.
   function destination(u) {
     var d = u;
-    var ks = u.searchParams.get('k_site') || (/^tp\.media$/i.test(u.hostname) && u.searchParams.get('u'));
+    var ks = u.searchParams.get('k_site') || (TP_HOST.test(u.hostname) && u.searchParams.get('u'));
     if (ks) { try { d = new URL(ks); } catch (e) {} }
     return clip(d.hostname.replace(/^www\./, '') + d.pathname, 100);
   }
@@ -137,7 +143,7 @@
       link_url: destination(p.url),
       link_campaign: clip(p.url.searchParams.get('utm_campaign') || p.url.searchParams.get('sub_id') || '(none)', 100),
       link_text: linkText(a),
-      link_domain: /^tp\.media$/i.test(p.url.hostname) ? destination(p.url).split('/')[0] : p.url.hostname.replace(/^www\./, ''),
+      link_domain: TP_HOST.test(p.url.hostname) ? destination(p.url).split('/')[0] : p.url.hostname.replace(/^www\./, ''),
       link_section: sectionFor(a),
       click_type: 'link'
     });
