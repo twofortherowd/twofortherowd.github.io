@@ -226,9 +226,26 @@
     display:block;
   }
 
+  #newsletter-page .latest-cover{
+    display:block;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(16,60,50,.18);
+    transition:transform .2s ease;
+  }
+  #newsletter-page .latest-cover:hover{transform:translateY(-3px)}
+  #newsletter-page .latest-cover img{
+    width:100%;
+    height:auto;
+    aspect-ratio:210/297;
+    object-fit:cover;
+    display:block;
+  }
+
   @media(max-width:820px){
     #newsletter-page .latest-grid{grid-template-columns:1fr}
-    #newsletter-page .latest-video{max-width:280px;margin:0 auto}
+    #newsletter-page .latest-video,
+    #newsletter-page .latest-cover{max-width:280px;margin:0 auto}
   }
 
   #newsletter-page .archive-grid{
@@ -339,41 +356,44 @@
 
         <div class="news-actions">
           <a class="news-btn gold" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener">Join the mailing list →</a>
-          <a class="news-btn white" href="/newsletter-ed-06.pdf" target="_blank" rel="noopener">Read the latest edition →</a>
+          <a class="news-btn white" href="/newsletter-ed-07.pdf" target="_blank" rel="noopener">Read the latest edition →</a>
         </div>
       </div>
     </div>
 
     <div class="news-proof">
-      <div class="proof"><strong>6 editions</strong><span>and counting</span></div>
+      <div class="proof"><strong>7 editions</strong><span>and counting</span></div>
       <div class="proof"><strong>Monthly-ish</strong><span>when we've something worth sending</span></div>
       <div class="proof"><strong>No waffle</strong><span>just trips, finds, plans & honest opinions</span></div>
     </div>
 
     <div class="news-section">
       <div class="news-eyebrow">Latest issue</div>
-      <h2>Start with November</h2>
-      <p>Our newest edition: Ireland's Ancient East, hidden gems in Carlow, Wexford and Laois — and a little Christmas market magic.</p>
+      <h2>Start with December</h2>
+      <p>Our Christmas edition: a look back at our 2026 travels, gift ideas for the travel lovers in your life — and some very exciting award news.</p>
     </div>
 
     <article class="latest">
       <div class="latest-grid">
       <div>
       <div class="issue-meta">
-        <span class="issue-pill gold">Edition 6</span>
-        <span class="issue-pill">November 2026</span>
+        <span class="issue-pill gold">Edition 7</span>
+        <span class="issue-pill">December 2026</span>
+        <span class="issue-pill">Christmas edition</span>
       </div>
 
-      <h2>Ireland's Ancient East, hidden gems & Christmas magic</h2>
-      <p>The gorgeous Delta Sensory Gardens in Carlow, Huntington Castle with its grand rooms, river walk and the extraordinary Temple of Isis, two beautiful country estates at Wells House and Stradbally Hall — plus festive inspiration from the Christmas markets in Wrocław, Kraków and Cologne.</p>
+      <h2>2026 in review, travel gift ideas & an award nomination</h2>
+      <p>From Jamaica to Morocco — our 2026 travel year in review, with Colmar and Alsace, Heritage Week in Ireland, an extreme day trip to Liverpool and our favourite Christmas markets. Plus Christmas gifts for travel lovers, a look ahead to 2027, and the news that we're nominated for Best Budget Traveller at The Passport Awards 2027.</p>
 
       <div class="news-actions">
-        <a class="news-btn green" href="/newsletter-ed-06.pdf" target="_blank" rel="noopener">Read Edition 6 (PDF) →</a>
-        <a class="news-btn white" href="/ireland-road-trip-checklist.html">Get the free 32 Counties checklist →</a>
+        <a class="news-btn green" href="/newsletter-ed-07.pdf" target="_blank" rel="noopener">Read Edition 7 (PDF) →</a>
+        <a class="news-btn white" href="https://thepassportawards.com/v/twofortherowd" target="_blank" rel="noopener">Vote for us by 14 Feb →</a>
       </div>
       </div>
 
-      <video class="latest-video" src="/video/newsletter-nov-2026.mp4" poster="/video/newsletter-nov-2026-poster.jpg" controls playsinline muted loop preload="metadata" aria-label="November 2026 newsletter preview video"></video>
+      <a class="latest-cover" href="/newsletter-ed-07.pdf" target="_blank" rel="noopener" aria-label="Read the December 2026 Christmas edition (PDF)">
+        <img src="/img/newsletter-ed-07-cover.jpg" alt="Cover of the Two for the Row'd Christmas Edition newsletter, Edition 7, December 2026" loading="lazy" width="600" height="848">
+      </a>
       </div>
     </article>
 
@@ -384,6 +404,19 @@
     </div>
 
     <div class="archive-grid">
+
+      <article class="issue-card">
+        <div class="issue-top"></div>
+        <div class="issue-body">
+          <div class="issue-meta">
+            <span class="issue-pill gold">Edition 6</span>
+            <span class="issue-pill">November 2026</span>
+          </div>
+          <h3>Ireland's Ancient East, hidden gems & Christmas magic</h3>
+          <p>Delta Sensory Gardens in Carlow, Huntington Castle and its Temple of Isis, Wells House and Stradbally Hall — plus festive inspiration from the Christmas markets in Wrocław, Kraków and Cologne.</p>
+          <a class="issue-link" href="/newsletter-ed-06.pdf" target="_blank" rel="noopener">Read Edition 6 →</a>
+        </div>
+      </article>
 
       <article class="issue-card">
         <div class="issue-top"></div>
@@ -455,7 +488,7 @@
 
     <div class="signup">
       <div class="news-eyebrow" style="color:#6b5319;">The next one lands in your inbox</div>
-      <h2>Don't miss Edition 7 ✈️</h2>
+      <h2>Don't miss Edition 8 ✈️</h2>
       <p>Join the Two for the Row'd mailing list for new trips, honest reviews, hidden gems and whatever we're plotting next.</p>
       <a class="news-btn green" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener">Get our newsletter →</a>
     </div>
