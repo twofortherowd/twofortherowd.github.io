@@ -52,6 +52,20 @@
 
   // Our own products (not affiliate commission): tracked as a separate "etsy_click" event.
   var OWN_SHOP = /(^|\.)etsy\.com$/i;
+  // Readable names for our Etsy guides, so GA4 shows which guide was clicked.
+  var ETSY_GUIDES = {
+    '4633249696': 'Ireland in 14 Days',
+    '4633276032': 'Wild Atlantic Way in 7 Days',
+    '4633283842': 'Bundle: 14 Days + Wild Atlantic Way',
+    '4633299177': 'Ireland in 10 Days',
+    '4633300487': 'Ireland in 7 Days from Dublin',
+    '4633301847': 'Collection of four guides'
+  };
+  function etsyProduct(path) {
+    var m = path.match(/\/listing\/(\d+)(?:\/([^/?]+))?/);
+    if (!m) return '(shop)';
+    return clip(ETSY_GUIDES[m[1]] || m[2] || ('listing ' + m[1]), 100);
+  }
 
   // Travelpayouts links (tp.media/r?campaign_id=…): partner worked out from campaign_id.
   var TP_CAMPAIGNS = {
@@ -170,7 +184,7 @@
         link_url: clip(etsy.hostname.replace(/^www\./, '') + etsy.pathname, 100),
         link_text: linkText(a),
         link_section: sectionFor(a),
-        product: clip((etsy.pathname.match(/\/listing\/\d+\/([^/?]+)/) || [])[1] || '(shop)', 100)
+        product: etsyProduct(etsy.pathname)
       }, 'etsy_click');
       return;
     }
