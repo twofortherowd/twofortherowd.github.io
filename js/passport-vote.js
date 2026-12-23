@@ -5,7 +5,7 @@
  *   1. A slim banner at the top of the page (closable; remembered per visitor)
  *   2. A "Found this guide useful?" vote card just above the footer
  * Both switch themselves off automatically when round-one voting closes
- * (end of Sunday 14 February 2027), so nothing needs removing by hand.
+ * (end of Sunday 28 February 2027), so nothing needs removing by hand.
  * The homepage already has its own banner, so this script never adds a second one.
  */
 (function () {
@@ -13,7 +13,7 @@
   if (window.__trrPassportVote) return;
   window.__trrPassportVote = true;
 
-  var CLOSES = Date.UTC(2027, 1, 15, 0, 0, 0); // 15 Feb 2027 00:00 UTC
+  var CLOSES = Date.UTC(2027, 2, 1, 0, 0, 0); // 1 Mar 2027 00:00 UTC
   if (Date.now() >= CLOSES) return;
 
   var VOTE_URL = 'https://thepassportawards.com/v/twofortherowd';

@@ -22,7 +22,7 @@
   var SITE = 'https://twofortherowd.com';
   var SUBSCRIBE = 'https://preview.mailerlite.io/forms/2378028/188440618450551814/share';
   var VOTE = 'https://thepassportawards.com/v/twofortherowd';
-  var VOTE_OPEN = Date.now() < Date.UTC(2027, 1, 15, 0, 0, 0);
+  var VOTE_OPEN = Date.now() < Date.UTC(2027, 2, 1, 0, 0, 0);
 
   var MENU = [
     ['Destinations', '/#destinations'],
