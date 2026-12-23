@@ -9,6 +9,11 @@
  *   affiliate_partner  TourRadar | GetYourGuide | Klook | Amazon | Spacegoods | DriveFromHome
  *                      | Booking.com | DiscoverCars | Omio | Welcome Pickups | Radical Storage
  *                      | Compensair | GigSky (Travelpayouts links, tp.media / *.tpx.lt)
+ *                      | Secret World (sworld.co.uk) | eSIM Prime (Awin, awinmid 131908)
+ *                      TourRadar includes tr.tours short links.
+ *
+ * Clicks to our OWN Etsy shop send a separate "etsy_click" event instead
+ * (parameters: link_url, link_text, link_section, product).
  *   link_url           the page/product/tour the link points to (without tracking codes;
  *                      for Klook redirect links, the real Klook page)
  *   link_campaign      the utm_campaign tag on the link, if it has one (e.g. TourRadar)
@@ -29,7 +34,7 @@
   window.__trrAffiliateTracking = true;
 
   var PARTNERS = [
-    { name: 'TourRadar',     test: /(^|\.)tourradar\.com$/i },
+    { name: 'TourRadar',     test: /(^|\.)(tourradar\.com|tr\.tours)$/i },  // tr.tours = TourRadar short links
     { name: 'GetYourGuide',  test: /(^|\.)(getyourguide\.[a-z.]+|gyg\.me)$/i },
     { name: 'Klook',         test: /(^|\.)klook\.(com|tpo\.?[a-z]*)$/i },
     { name: 'Amazon',        test: /(^|\.)(amzn\.to|amzn\.eu|link\.amazon|amazon\.[a-z.]+)$/i },
@@ -38,8 +43,15 @@
     { name: 'GigSky',        test: /^gigsky\.tpx\.lt$/i },
     { name: 'Booking.com',   test: /^booking\.tpx\.lt$/i },
     { name: 'AirHelp',       test: /^airhelp\.tpx\.lt$/i },
-    { name: 'Etsy',          test: /(^|\.)etsy\.com$/i }  // our own Ireland in 14 Days guide
+    { name: 'Secret World',  test: /(^|\.)sworld\.co\.uk$/i },   // Digistore24 affiliate (#aff=twofortherowd)
+    { name: 'Awin',          test: /(^|\.)awin1\.com$/i }        // partner refined from awinmid below
   ];
+
+  // Awin links (awin1.com/cread.php?awinmid=…): advertiser worked out from awinmid.
+  var AWIN_MERCHANTS = { '131908': 'eSIM Prime' };
+
+  // Our own products (not affiliate commission): tracked as a separate "etsy_click" event.
+  var OWN_SHOP = /(^|\.)etsy\.com$/i;
 
   // Travelpayouts links (tp.media/r?campaign_id=…): partner worked out from campaign_id.
   var TP_CAMPAIGNS = {
@@ -77,7 +89,11 @@
       return { name: TP_CAMPAIGNS[u.searchParams.get('campaign_id')] || 'Travelpayouts', url: u };
     }
     for (var j = 0; j < PARTNERS.length; j++) {
-      if (PARTNERS[j].test.test(u.hostname)) return { name: PARTNERS[j].name, url: u };
+      if (PARTNERS[j].test.test(u.hostname)) {
+        var name = PARTNERS[j].name;
+        if (name === 'Awin') name = AWIN_MERCHANTS[u.searchParams.get('awinmid')] || 'Awin';
+        return { name: name, url: u };
+      }
     }
     return null;
   }
@@ -86,9 +102,16 @@
   // carry the real Klook page in "k_site", so we use that instead.
   function destination(u) {
     var d = u;
-    var ks = u.searchParams.get('k_site') || (TP_HOST.test(u.hostname) && u.searchParams.get('u'));
+    var ks = u.searchParams.get('k_site') || (TP_HOST.test(u.hostname) && u.searchParams.get('u'))
+      || (/(^|\.)awin1\.com$/i.test(u.hostname) && u.searchParams.get('ued'));
     if (ks) { try { d = new URL(ks); } catch (e) {} }
     return clip(d.hostname.replace(/^www\./, '') + d.pathname, 100);
+  }
+
+  // Some partners (Secret World / Digistore24) put their codes after the # sign.
+  function hashParam(u, key) {
+    var m = (u.hash || '').match(new RegExp('[#&]' + key + '=([^&]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
   }
 
   function linkText(a) {
@@ -110,13 +133,21 @@
     return found ? clip(found.textContent, 100) : '(none)';
   }
 
-  function send(params) {
-    if (debug) { params.debug_mode = true; console.log('[affiliate_click]', params); }
+  function send(params, eventName) {
+    eventName = eventName || 'affiliate_click';
+    if (debug) { params.debug_mode = true; console.log('[' + eventName + ']', params); }
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'affiliate_click', params);
+      window.gtag('event', eventName, params);
     } else {
-      (window.dataLayer = window.dataLayer || []).push(['event', 'affiliate_click', params]);
+      (window.dataLayer = window.dataLayer || []).push(['event', eventName, params]);
     }
+  }
+
+  // Our own Etsy shop: its own event, so shop clicks aren't mixed with affiliate commission clicks.
+  function etsyFor(url) {
+    var u;
+    try { u = new URL(url, location.href); } catch (e) { return null; }
+    return /^https?:$/.test(u.protocol) && OWN_SHOP.test(u.hostname) ? u : null;
   }
 
   var lastSent = { key: '', t: 0 };
@@ -130,6 +161,20 @@
     if (!a && e.target && e.target.closest) a = e.target.closest('a[href]');
     if (!a) return;
 
+    var etsy = etsyFor(a.href);
+    if (etsy) {
+      var ekey = etsy.href, enow = Date.now();
+      if (lastSent.key === ekey && enow - lastSent.t < 1000) return;
+      lastSent = { key: ekey, t: enow };
+      send({
+        link_url: clip(etsy.hostname.replace(/^www\./, '') + etsy.pathname, 100),
+        link_text: linkText(a),
+        link_section: sectionFor(a),
+        product: clip((etsy.pathname.match(/\/listing\/\d+\/([^/?]+)/) || [])[1] || '(shop)', 100)
+      }, 'etsy_click');
+      return;
+    }
+
     var p = partnerFor(a.href);
     if (!p) return;
 
@@ -141,7 +186,7 @@
     send({
       affiliate_partner: p.name,
       link_url: destination(p.url),
-      link_campaign: clip(p.url.searchParams.get('utm_campaign') || p.url.searchParams.get('sub_id') || '(none)', 100),
+      link_campaign: clip(p.url.searchParams.get('utm_campaign') || p.url.searchParams.get('sub_id') || hashParam(p.url, 'cam') || '(none)', 100),
       link_text: linkText(a),
       link_domain: TP_HOST.test(p.url.hostname) ? destination(p.url).split('/')[0] : p.url.hostname.replace(/^www\./, ''),
       link_section: sectionFor(a),
