@@ -58,6 +58,20 @@
   #deals-page .dNews p{margin:0;font-size:14px;color:var(--ink-soft);}
   #deals-page .dNews a{display:inline-block;background:#1a1208;color:#fff!important;border-radius:10px;padding:12px 18px;font-weight:800;font-size:14px;text-decoration:none!important;white-space:nowrap;}
   #deals-page .feat-tag{align-self:flex-start;}
+  /* brand badges + stronger offer cards */
+  #deals-page .oHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  #deals-page .bMark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#fff;font:800 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.02em;flex:0 0 auto;}
+  #deals-page .bName{font-weight:800;font-size:16px;color:var(--ink);}
+  #deals-page .offer .oSave{font-size:2.5rem;margin:10px 0 2px;}
+  #deals-page .offer .oBtn{padding:13px 12px;font-size:15px;border-radius:999px;}
+  #deals-page .trip .tSoon{display:inline-block;align-self:flex-start;background:#fdf0d5;color:#7a5a12;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;}
+  #deals-page .tCredit{font-size:10.5px;color:var(--muted);margin:0;}
+  #deals-page .tCredit a{color:var(--muted);}
+  /* photo holiday tiles */
+  #deals-page .hol{padding:0;overflow:hidden;border-left:0;display:flex;flex-direction:column;}
+  #deals-page .hol img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/2;object-fit:cover;margin:0!important;max-height:none!important;}
+  #deals-page .hol .hBody{padding:12px 14px 14px;}
+  #deals-page .hol small{display:block;font-size:10.5px;color:var(--muted);margin-top:6px;}
   @media(max-width:700px){#deals-page .promise{grid-template-columns:1fr;}#deals-page .deals-hero{padding:24px 20px;}}
 </style>
 
@@ -90,7 +104,7 @@
     <div class="offers">
 
       <div class="offer" data-show-until="2027-01-07">
-        <span class="oBrand">Booking.com</span>
+        <div class="oHead"><span class="bMark" style="background:#003580">B.</span><span class="bName">Booking.com</span></div>
         <div class="oSave">15%+ off</div>
         <p class="oWhat">Late Escape Deals on hotel stays</p>
         <p class="oText">At least 15% off the room price at hotels showing the Late Escape Deal label, applied before taxes and fees.</p>
@@ -99,7 +113,7 @@
       </div>
 
       <div class="offer" data-show-until="2027-02-28">
-        <span class="oBrand">GigSky <span class="oFlag tested">Tried &amp; tested</span></span>
+        <div class="oHead"><span class="bMark" style="background:#1565d8">G</span><span class="bName">GigSky</span><span class="oFlag tested">Tried &amp; tested</span></div>
         <div class="oSave">15% off</div>
         <p class="oWhat">Travel eSIMs, no roaming bills</p>
         <p class="oText">We used GigSky on our Alaska cruise. One order per customer; inflight plans excluded.</p>
@@ -108,7 +122,7 @@
       </div>
 
       <div class="offer new">
-        <span class="oBrand">eSIM Prime <span class="oFlag newp">New partner, not yet tested</span></span>
+        <div class="oHead"><span class="bMark" style="background:#d9342b">EP</span><span class="bName">eSIM Prime</span><span class="oFlag newp">New partner, not yet tested</span></div>
         <div class="oSave">10% off</div>
         <p class="oWhat">Travel eSIMs with our code</p>
         <div class="oCode"><code>TWOFORTHEROWD10</code><button type="button" data-cta="deals-copy-esimprime" onclick="var b=this;try{navigator.clipboard.writeText('TWOFORTHEROWD10');b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);}catch(e){}">Copy</button></div>
@@ -117,7 +131,7 @@
       </div>
 
       <div class="offer">
-        <span class="oBrand">TourRadar <span class="oFlag tested">Tried &amp; tested</span></span>
+        <div class="oHead"><span class="bMark" style="background:#00897b">TR</span><span class="bName">TourRadar</span><span class="oFlag tested">Tried &amp; tested</span></div>
         <div class="oSave">Up to 3% off</div>
         <p class="oWhat">Your first tour, automatically</p>
         <p class="oText">No code needed: TourRadar+ takes up to 3% off a first booking when you're signed in, rising to 5% and then 7% as you book more. We booked our Morocco tour through TourRadar.</p>
@@ -126,7 +140,7 @@
       </div>
 
       <div class="offer">
-        <span class="oBrand">Klook</span>
+        <div class="oHead"><span class="bMark" style="background:#ff5722">K</span><span class="bName">Klook</span></div>
         <div class="oSave">Promo codes</div>
         <p class="oWhat">Attractions, day tours and hotels</p>
         <p class="oText">Klook releases new codes every month. We list the working ones on our Klook page.</p>
@@ -176,6 +190,31 @@
         </div>
       </div>
 
+      <div class="trip">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/The_Albert_Dock_-_geograph.org.uk_-_7527.jpg" alt="The Royal Albert Dock in Liverpool" loading="lazy" width="800" height="600">
+        <div class="tBody">
+          <span class="tName">Liverpool extreme day trip</span>
+          <div class="tCost">€170 <small>each, everything included</small></div>
+          <ul><li>Early flight out from Dublin, late flight home</li><li>No hotel needed: a whole city in one day</li></ul>
+          <p class="tWhen">What we spent in September 2026.</p>
+          <div class="tLinks"><a href="/extreme-day-trips.html" data-cta="deals-trip-liverpool">See how we did it</a></div>
+          <p class="tCredit">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Albert_Dock_-_geograph.org.uk_-_7527.jpg" target="_blank" rel="noopener">Eleanor Hurlock</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></p>
+        </div>
+      </div>
+
+      <div class="trip" data-show-until="2027-02-28">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Cathedral_%28Palermo%29-2025-09-msu-4312-4336.jpg/960px-Cathedral_%28Palermo%29-2025-09-msu-4312-4336.jpg" alt="Palermo Cathedral, Sicily" loading="lazy" width="800" height="533">
+        <div class="tBody">
+          <span class="tSoon">Coming in January</span>
+          <span class="tName">Five days in Palermo</span>
+          <div class="tCost">Full costs <small>after our trip</small></div>
+          <ul><li>We're there from 27 to 31 December</li><li>Flights, hotel, food, transport and day trips, all in euro</li></ul>
+          <p class="tWhen">Join the newsletter to get the breakdown first.</p>
+          <div class="tLinks"><a href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="deals-trip-palermo-signup">Get the Palermo costs</a></div>
+          <p class="tCredit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cathedral_(Palermo)-2025-09-msu-4312-4336.jpg" target="_blank" rel="noopener">Matthias Süßen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -184,10 +223,10 @@
     <h3>Travel by school holiday</h3>
     <p class="dLead">Nicola is a teacher, so every trip we take happens when the schools are off. This is how we plan around each break.</p>
     <div class="hols">
-      <a class="hol" href="/teacher-travel.html#school-year" data-cta="deals-hol-midterm"><strong>February mid-term</strong><span>Short city breaks and extreme day trips, booked early before the mid-term price jump.</span><em>Our mid-term ideas →</em></a>
-      <a class="hol" href="/teacher-travel.html#school-year" data-cta="deals-hol-easter"><strong>Easter</strong><span>Spring city breaks and the first of the sun, without the summer prices.</span><em>Our Easter ideas →</em></a>
-      <a class="hol" href="/where-were-going-2027.html" data-cta="deals-hol-summer"><strong>Summer</strong><span>The big trip of the year, often a tour that includes food, transport and a guide.</span><em>Our summer 2027 plans →</em></a>
-      <a class="hol" href="/christmas-markets-europe.html" data-cta="deals-hol-christmas"><strong>Christmas</strong><span>Christmas markets we've actually visited, from Cologne to Bydgoszcz.</span><em>Our Christmas market guide →</em></a>
+      <a class="hol" href="/teacher-travel.html#school-year" data-cta="deals-hol-midterm"><img src="/img/deals-hol-midterm.jpg" alt="The Colosseum in Rome" loading="lazy"><span class="hBody"><strong>February mid-term</strong><span>Short European breaks, cheap flights and 3 to 5-day tours, booked early before the mid-term price jump.</span><em>Our mid-term ideas &rarr;</em></span></a>
+      <a class="hol" href="/teacher-travel.html#school-year" data-cta="deals-hol-easter"><img src="/img/deals-hol-easter.jpg" alt="Basilica of Notre-Dame de Fourvi&egrave;re in Lyon" loading="lazy"><span class="hBody"><strong>Easter</strong><span>Spring city breaks and the first of the sun, without the summer prices.</span><em>Our Easter ideas &rarr;</em></span></a>
+      <a class="hol" href="/where-were-going-2027.html" data-cta="deals-hol-summer"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Nine_Arches_Bridge_in_Ella.jpg/1280px-Nine_Arches_Bridge_in_Ella.jpg" alt="The Nine Arch Bridge in Ella, Sri Lanka" loading="lazy"><span class="hBody"><strong>Summer</strong><span>The big trip of the year, often a tour that includes food, transport and a guide.</span><em>Our summer 2027 plans &rarr;</em><small>Photo: Knthabrew, CC BY-SA 4.0</small></span></a>
+      <a class="hol" href="/christmas-markets-europe.html" data-cta="deals-hol-christmas"><img src="/img/deals-hol-christmas.jpg" alt="Nicola and P&aacute;draig at a Christmas market in Pozna&nacute;" loading="lazy"><span class="hBody"><strong>Christmas</strong><span>Christmas markets we've actually visited, from Cologne to Bydgoszcz.</span><em>Our Christmas market guide &rarr;</em></span></a>
     </div>
   </div>
 
