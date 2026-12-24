@@ -20,16 +20,16 @@
   #shop-page .shop-wrap{max-width:960px;margin:0 auto;}
 
   #shop-page .shop-hero{
-    min-height:440px;
+    min-height:0;
     display:flex;
     align-items:flex-end;
-    padding:44px;
+    padding:34px 40px;
     border-radius:26px;
     color:#fff;
     background:
       linear-gradient(90deg,rgba(11,28,24,.84),rgba(11,28,24,.58) 58%,rgba(11,28,24,.28)),
       radial-gradient(circle at 85% 18%,rgba(244,217,132,.16),transparent 34%),
-      url('/img/tours-pic.jpg') center/cover no-repeat,
+      url('/img/shop-hero-ireland.jpg') center/cover no-repeat,
       linear-gradient(135deg,#103c32 0%,#1d5c4c 58%,#327563 100%);
     box-shadow:var(--shop-shadow);
     overflow:hidden;
@@ -53,7 +53,7 @@
 
   #shop-page .shop-hero h1{
     color:#fff;
-    font-size:clamp(2.5rem,6vw,4.9rem);
+    font-size:clamp(2rem,4.6vw,3.4rem);
     line-height:1.02;
     letter-spacing:-.035em;
     margin:0 0 14px;
@@ -356,7 +356,7 @@
       padding:28px 22px;
       border-radius:20px;
     }
-    #shop-page .shop-hero h1{font-size:3rem}
+    #shop-page .shop-hero h1{font-size:2.2rem}
     #shop-page .shop-quick,
     #shop-page .shop-grid{grid-template-columns:1fr}
     #shop-page .shop-actions{flex-direction:column}
@@ -369,11 +369,15 @@
 
     <div class="shop-hero">
       <div>
-        <div class="shop-kicker">🧳 Plan it · book it · pack for it</div>
-        <h1>Travel Shop
+        <div class="shop-kicker">Travel Shop</div>
+        <h1>Travel smarter with Two for the Row'd
           <em>our own Ireland guides, plus the tours and gear we genuinely use</em>
         </h1>
-        <p>Our printable Ireland road trip guides, our own private Carlow walking tour, organised multi-day trips, day tours, hotel searches and travel gear, all in one place. No random links for the sake of it: these are the partners and products that actually make sense for how we travel.</p>
+        <p>Plan Ireland with our road trip guides, book the experiences we rate, and pick up the travel essentials we actually pack. No random links for the sake of it: these are the partners and products that actually make sense for how we travel.</p>
+        <div class="shop-hero-ctas" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <a class="shop-btn gold" href="#shop-guides" data-cta="shop-hero-guides" onclick="document.getElementById('shop-guides').scrollIntoView({behavior:'smooth',block:'start'});return false;">Shop Ireland guides →</a>
+          <a class="shop-btn white" href="/#deals" data-cta="shop-hero-deals" onclick="show('deals');return false;">Explore travel deals</a>
+        </div>
       </div>
     </div>
 
@@ -385,18 +389,82 @@
       <a class="quick" href="#shop-gear" onclick="document.getElementById('shop-gear').scrollIntoView({behavior:'smooth',block:'start'});return false;"><div>📦</div><strong>Travel gear</strong><span>30+ products we've actually used</span></a>
     </div>
 
-<div class="igBox" id="shop-guides" data-section="Travel Shop: Ireland guides">
-  <p class="igKicker">Two for the Row&#39;d originals</p>
-  <h2>Our printable Ireland road trip guides</h2>
-  <p class="igLead">Day-by-day routes, driving times, maps and must-sees, put together by Nicola, an accredited Irish tour guide. Instant PDF download, so you can print it or keep it on your phone.</p>
-  <div class="igGrid">
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633300487" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-7-days-guide.jpg" alt="Ireland in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 7 Days</span><span class="igPrice">€7.37</span><span class="igText">A first-timer&#39;s week: Kilkenny, Kerry, the Cliffs of Moher and Galway.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633299177" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-10-days-guide.jpg" alt="Ireland in 10 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 10 Days</span><span class="igPrice">€8.60</span><span class="igText">The classic loop with time to slow down, including Connemara.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633249696" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-14-days-guide.jpg" alt="Ireland in 14 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 14 Days</span><span class="igPrice">€9.83</span><span class="igText">The whole island, north and south, planned day by day.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633276032" target="_blank" rel="noopener"><span class="igPic"><img src="/img/wild-atlantic-way-7-days-guide.jpg" alt="Wild Atlantic Way in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Wild Atlantic Way in 7 Days</span><span class="igPrice">€7.37</span><span class="igText">Kerry, Dingle, the Cliffs of Moher and Connemara from Shannon.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+<style>
+.pg{max-width:960px;margin:0 auto 22px;color:#1a1208;text-align:left;scroll-margin-top:90px;}
+.pg .pgKick{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#a07d12;margin:0 0 4px;}
+.pg h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
+.pg .pgLead{font-size:14.5px;line-height:1.6;color:#4a3f28;margin:0 0 16px;max-width:740px;}
+.pgStar{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:linear-gradient(135deg,#fffaf0 0%,#fff3c4 100%);border:2px solid #e9b949;border-radius:18px;box-shadow:0 12px 30px rgba(201,150,43,.18);padding:20px;margin:0 0 16px;}
+.pgStar img{width:240px!important;max-width:100%!important;height:auto!important;border-radius:12px;flex:0 0 auto;margin:0!important;box-shadow:0 8px 20px rgba(26,18,8,.15);}
+.pgStar .pgStarBody{flex:1 1 300px;min-width:0;}
+.pgTag{display:inline-block;background:#1a1208;color:#e9b949;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px;margin:0 6px 8px 0;}
+.pgTag.gold{background:#e9b949;color:#1a1208;}
+.pgStar h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.35rem,2.8vw,1.7rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
+.pgPrice{font-size:26px;font-weight:800;color:#1a1208;margin:6px 0 2px;}
+.pgPrice s{font-size:15px;font-weight:600;color:#7a6e58;margin-left:8px;}
+.pgSmall{font-size:12.5px;color:#7a6e58;margin:0 0 10px;}
+.pgTicks{list-style:none;margin:8px 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:5px 14px;}
+.pgTicks li{position:relative;padding-left:20px;font-size:14px;color:#4a3f28;line-height:1.45;}
+.pgTicks li::before{content:"\2713";position:absolute;left:0;color:#0d4b31;font-weight:800;}
+.pgBuy{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:#1a1208;color:#fff!important;border-radius:10px;font-weight:800;font-size:14.5px;text-decoration:none!important;box-shadow:0 6px 18px rgba(26,18,8,.2);}
+.pgBuy:hover{background:#2e2410;}
+.pgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;}
+.pgCard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,18,8,.10);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(26,18,8,.07);}
+.pgCard img{display:block;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;margin:0!important;max-height:none!important;}
+.pgCard .pgBody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1;}
+.pgCard .pgName{font-weight:800;font-size:16px;line-height:1.25;}
+.pgCard .pgFor{font-size:13.5px;line-height:1.5;color:#4a3f28;margin:0;}
+.pgCard .pgCardPrice{font-size:18px;font-weight:800;color:#a07d12;margin-top:auto;padding-top:6px;}
+.pgCard .pgBuy{justify-content:center;padding:10px 12px;font-size:13.5px;}
+.pgDuo{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#fff;border:1px solid rgba(201,150,43,.45);border-radius:16px;padding:16px;margin:16px 0 0;}
+.pgDuo img{width:140px!important;height:auto!important;border-radius:10px;flex:0 0 auto;margin:0!important;}
+.pgDuo .pgDuoBody{flex:1 1 280px;min-width:0;}
+.pgDuo h3{font-size:18px;font-weight:800;margin:0 0 4px;color:#1a1208;font-family:'DM Sans',sans-serif;}
+.pgAuthor{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px 16px;background:#fffaf0;border-left:4px solid #e9b949;border-radius:10px;font-size:14px;line-height:1.55;color:#4a3f28;}
+.pgAuthor img{width:64px!important;height:64px!important;border-radius:50%;object-fit:cover;flex:0 0 auto;margin:0!important;}
+@media(max-width:600px){.pgStar{padding:16px;}.pgStar img{width:100%!important;}.pgGrid{grid-template-columns:1fr 1fr;gap:10px;}.pgCard .pgFor{display:none;}.pgCard .pgBuy{font-size:12.5px;padding:9px 8px;}}
+</style>
+<div class="pg" id="shop-guides" data-section="Travel Shop: Ireland guides">
+  <p class="pgKick">Two for the Row'd originals · planned by an accredited Irish tour guide</p>
+  <h2>Our Ireland road trip guides</h2>
+  <p class="pgLead">Printable, day-by-day road trips with routes, driving times and the must-sees, written by Nicola, an accredited Irish tour guide. Instant PDF download in A4 and US Letter, with tap-to-open Google Maps routes for every day.</p>
+
+  <div class="pgStar">
+    <img src="/img/ireland-guide-collection.jpg" alt="All four Ireland road trip guides together" loading="lazy" width="560" height="560">
+    <div class="pgStarBody">
+      <span class="pgTag gold">Best value</span><span class="pgTag">Save 26%</span>
+      <h3>The complete Ireland road trip collection</h3>
+      <p class="pgFor" style="font-size:14.5px;color:#4a3f28;margin:0;">All four guides: 7, 10 and 14 days plus the Wild Atlantic Way. Pick the one that fits once you know how long you have.</p>
+      <div class="pgPrice">€24.59<s>€33.17</s><span style="font-size:13px;font-weight:600;color:#7a6e58;margin-left:6px;">if bought separately</span></div>
+      <ul class="pgTicks">
+        <li>Four complete road trip itineraries</li>
+        <li>Day-by-day routes and driving times</li>
+        <li>Google Maps routes for every day</li>
+        <li>Instant PDF download, A4 and US Letter</li>
+      </ul>
+      <a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633301847" target="_blank" rel="noopener">Get all four guides on Etsy →</a>
+    </div>
   </div>
-  <p class="igFoot"><span class="igBest">Best value</span> Can&#39;t decide? <a href="https://twofortherowd.etsy.com/listing/4633301847" target="_blank" rel="noopener">Get all four guides for €24.59</a>, a saving of over €8. Prices shown are Etsy&#39;s list prices in euro.</p>
+
+  <div class="pgGrid">
+    <div class="pgCard"><img src="/img/ireland-7-days-guide.jpg" alt="Ireland in 7 Days printable guide" loading="lazy" width="560" height="560"><div class="pgBody"><span class="pgName">Ireland in 7 Days</span><p class="pgFor">Best for a first visit with one week: Kilkenny, Kerry, the Cliffs of Moher and Galway, starting from Dublin.</p><span class="pgCardPrice">€7.37</span><a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633300487" target="_blank" rel="noopener">See inside &amp; buy →</a></div></div>
+    <div class="pgCard"><img src="/img/ireland-10-days-guide.jpg" alt="Ireland in 10 Days printable guide" loading="lazy" width="560" height="560"><div class="pgBody"><span class="pgName">Ireland in 10 Days</span><p class="pgFor">Best if you want the classic loop at a slower pace, with time for Connemara.</p><span class="pgCardPrice">€8.60</span><a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633299177" target="_blank" rel="noopener">See inside &amp; buy →</a></div></div>
+    <div class="pgCard"><img src="/img/ireland-14-days-guide.jpg" alt="Ireland in 14 Days printable guide" loading="lazy" width="560" height="560"><div class="pgBody"><span class="pgName">Ireland in 14 Days</span><p class="pgFor">Best for two weeks: the whole island, north and south, planned day by day.</p><span class="pgCardPrice">€9.83</span><a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633249696" target="_blank" rel="noopener">See inside &amp; buy →</a></div></div>
+    <div class="pgCard"><img src="/img/wild-atlantic-way-7-days-guide.jpg" alt="Wild Atlantic Way in 7 Days printable guide" loading="lazy" width="560" height="560"><div class="pgBody"><span class="pgName">Wild Atlantic Way in 7 Days</span><p class="pgFor">Best for flying into Shannon: Kerry, Dingle, the Cliffs of Moher and Connemara.</p><span class="pgCardPrice">€7.37</span><a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633276032" target="_blank" rel="noopener">See inside &amp; buy →</a></div></div>
   </div>
+
+  <div class="pgDuo">
+    <img src="/img/ireland-guide-bundle.jpg" alt="Ireland in 14 Days and Wild Atlantic Way guides together" loading="lazy" width="560" height="560">
+    <div class="pgDuoBody">
+      <h3>Two-guide bundle: 14 Days + Wild Atlantic Way · €14.75</h3>
+      <p class="pgFor" style="font-size:14px;color:#4a3f28;margin:0 0 10px;">The full-island trip plus a week on the west coast, for €2.45 less than buying them separately.</p>
+      <a class="pgBuy" href="https://twofortherowd.etsy.com/listing/4633283842" target="_blank" rel="noopener">Get the two-guide bundle →</a>
+    </div>
+  </div>
+
+  <div class="pgAuthor"><img src="/img/home-tile-destinations.jpg" alt="Nicola and Pádraig" loading="lazy" width="64" height="64"><span><strong>Written by Nicola</strong>, an accredited Irish tour guide from Carlow. Questions before you buy? Email <a href="mailto:twofortherowd@gmail.com">twofortherowd@gmail.com</a>.</span></div>
+  <p class="pgSmall" style="margin-top:10px;">Prices are Etsy's list prices in euro and may show in your own currency at checkout. Each "See inside" link opens the Etsy listing, where you can view sample pages. <a href="/ireland-road-trip-guides.html">Compare all the guides →</a></p>
+</div>
 
     <div class="shop-section" id="shop-carlow">
       <div class="shop-eyebrow">Two for the Row'd original</div>
@@ -436,6 +504,7 @@
       <div class="badge-row">
         <span class="shop-badge gold">Our #1 tour recommendation</span>
         <span class="shop-badge">How we booked Morocco</span>
+        <span class="shop-badge" style="background:#e7f3ec;color:#0d4b31;">Tried &amp; tested</span>
       </div>
       <h3>Search 50,000+ organised tours with TourRadar</h3>
       <p>TourRadar brings together multi-day tours from operators worldwide — escorted holidays, small-group adventures, active trips and everything in between. It's how we booked our own Morocco trip, and we loved not having to juggle the hotels, transfers and day-to-day logistics ourselves.</p>
@@ -493,7 +562,7 @@
       </div>
 
       <div class="feature-card green">
-        <div class="badge-row"><span class="shop-badge">🎟 GetYourGuide</span></div>
+        <div class="badge-row"><span class="shop-badge">🎟 GetYourGuide</span><span class="shop-badge" style="background:#e7f3ec;color:#0d4b31;">Tried &amp; tested</span></div>
         <h3>Brilliant things to do wherever you're going</h3>
         <p>Walking tours, food experiences, cultural activities, attraction tickets and day trips. We use GetYourGuide when we want to add one or two specific experiences to a city break.</p>
 
@@ -504,7 +573,7 @@
         <p class="disclosure"><strong>Disclosure:</strong> If you book through these links we may earn a small commission at no extra cost to you.</p>
       </div>
       <div class="feature-card gold" style="grid-column:1/-1">
-        <div class="badge-row"><span class="shop-badge">📱 Secret World</span></div>
+        <div class="badge-row"><span class="shop-badge">📱 Secret World</span><span class="shop-badge" style="background:#e7f3ec;color:#0d4b31;">Tried &amp; tested</span></div>
         <h3>The travel app we used in Poznań</h3>
         <p>Hidden spots pinned on a map, the stories behind them, audio guides and an AI planner that built us a full day in Poznań in seconds. Premium is a one-off €29.99 for life, no subscription, with a 60-day refund guarantee.</p>
 
@@ -516,7 +585,7 @@
       </div>
 
       <div class="feature-card" style="grid-column:1/-1">
-        <div class="badge-row"><span class="shop-badge">📶 eSIM Prime</span></div>
+        <div class="badge-row"><span class="shop-badge">📶 eSIM Prime</span><span class="shop-badge" style="background:#fdf0d5;color:#7a5a12;">New partner offer</span></div>
         <h3>10% off travel eSIMs for our readers</h3>
         <p>We've just joined the eSIM Prime programme, so we haven't tried it yet. We'll share our honest verdict once we have. In the meantime, use code <strong>TWOFORTHEROWD10</strong> for 10% off at checkout, after clicking through our link.</p>
 
