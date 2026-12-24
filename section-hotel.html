@@ -8,6 +8,10 @@
 #hotel-page .rv strong{color:#1a1208}
 #hotel-page .hotel-guide{font-size:13.5px;font-weight:700;color:#8a5700;text-decoration:underline;text-underline-offset:3px;margin:0 0 4px}
 #hotel-page .hotel-book{margin-top:auto!important}
+#hotel-page .hotel-mp4{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#hotel-page .rvS{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+#hotel-page .rvS span{background:#1a1208;color:#fff9e0;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+#hotel-page .rvS b{color:#e9b949}
 #hotel-page .hotel-photo{position:relative;height:240px;background:#1a1208 center/cover no-repeat}
 #hotel-page .hotel-new{align-self:flex-start;display:inline-block;background:#e9b949;color:#1a1208;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-bottom:6px}
 #hotel-page .hotel-book{display:block;margin-top:12px;text-align:center;background:#1a1208;color:#fff!important;border-radius:999px;padding:10px 12px;font-weight:800;font-size:13.5px;text-decoration:none!important}
@@ -365,14 +369,14 @@
 
     <div class="hotel-grid">
       <article class="hotel-card" data-section="Hotel: Altus Poznań Old Town">
-        <div class="hotel-photo" style="background-image:url('/img/home-trip-poznan.jpg')" role="img" aria-label="Nicola and Pádraig at the Poznań Christmas market"></div>
+        <div class="hotel-video"><video class="hotel-mp4" controls playsinline preload="none" poster="/img/hotel-altus-poster.jpg" aria-label="Our video review of Hotel Altus Poznań" onplay="if(window.gtag&&!this.dataset.p){this.dataset.p=1;gtag('event','cta_click',{cta:'hotel-video-altus',link_text:'Hotel Altus video',link_section:'Hotel: Altus Poznań Old Town'});}"><source src="/video/hotel-altus-poznan.mp4" type="video/mp4"></video></div>
         <div class="hotel-card-body">
           <span class="hotel-new">Latest stay</span>
           <div class="hotel-place">Poznań · Poland 🇵🇱</div>
           <h3>Altus Poznań Old Town</h3>
           <div class="hotel-meta">11–13 December 2026 · 2 nights · €110 for the room, breakfast included</div>
-          <p class="hotel-review">Our base for a Christmas market weekend in Poznań. Central, handy for exploring the Old Town on foot, and a great example of how affordable a city-break hotel can be: €110 for the two of us for both nights.</p>
-          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> The central location and the price, with breakfast included.</p></div>
+          <p class="hotel-review">Our base for a Christmas market weekend in Poznań. The rooms are small, but the location is brilliant for exploring the Old Town on foot, there are city views from the upper floors, and it's a great example of how affordable a city-break hotel can be: €110 for the two of us for both nights.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><div class="rvS"><span>Breakfast <b>9/10</b></span><span>Value for money <b>10/10</b></span></div><p><strong>👍 What we liked</strong> A brilliant location, the price and a great breakfast included.</p><p><strong>👎 Not so keen</strong> The rooms are small.</p><p><strong>🔁 Would we stay again?</strong> Yes!</p></div>
           <a class="hotel-guide" href="/poland/poznan.html" data-cta="hotel-guide-altus">Our Poznań guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DAltus%2520Pozna%25C5%2584%2520Old%2520Town" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
