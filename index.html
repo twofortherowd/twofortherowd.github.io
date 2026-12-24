@@ -1216,6 +1216,7 @@ header{
 </div>
 
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ytLite");if(!b)return;var f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+b.dataset.id+"?autoplay=1&rel=0";f.title=b.title;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f);});</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".igLite");if(!b)return;var f=document.createElement("iframe");f.src=b.dataset.src;f.title=b.title;f.allowFullscreen=true;f.setAttribute("scrolling","no");b.replaceWith(f);if(window.gtag){gtag("event","cta_click",{cta:"hotel-instagram-play",link_text:b.title,link_section:"Hotel: "+b.title});}});</script>
 <script src="/js/suitcase-opener.js" defer></script>
 </body>
 </html>
