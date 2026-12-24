@@ -104,7 +104,7 @@
     .play { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
     .tactic { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
     .tactic .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--euro); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
-    .tactic p { font-size: 14px; color: var(--ink-soft); flex: 1; }
+    .tactic p { font-size: 15px; color: var(--ink-soft); flex: 1; }
     .tactic a.more { font-size: 13.5px; font-weight: 700; color: #8a5700; text-decoration: none; margin-top: 6px; }
     .tactic a.more:hover { text-decoration: underline; }
     .tactic.feature { grid-column: 1 / -1; background: linear-gradient(160deg,#fffdf4 0%,#fff6d6 100%); border-color: var(--gold-dark); }
@@ -137,19 +137,24 @@
     footer a { color: var(--muted); font-weight: 600; }
 
     .hero .heroGhost, .rf .heroGhost { background:rgba(255,255,255,.08)!important; color:#fff!important; border:1.5px solid rgba(255,255,255,.7)!important; }
+    .author { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 18px; margin:0 0 16px; }
+    .author img { width:64px; height:64px; border-radius:50%; flex:0 0 auto; object-fit:cover; }
+    .author strong { display:block; font-family:var(--font-display); font-size:1.05rem; }
+    .author span { display:block; font-size:14px; color:var(--ink-soft); line-height:1.55; }
+    .author .upd { font-size:12.5px; color:var(--muted); margin-top:4px; }
     .heroBtns { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; position:relative; z-index:2; }
     .costs { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
     .cost { display:flex; flex-direction:column; background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); text-decoration:none; color:var(--ink); }
     .cost img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
-    .cost .cb { padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px; flex:1; }
+    .cost .cb { padding:14px 16px 16px; display:flex; flex-direction:column; gap:5px; flex:1; }
     .cost .cn { font-family:var(--font-display); font-weight:700; font-size:1.05rem; }
-    .cost .cp { font-family:var(--font-display); font-weight:800; font-size:1.45rem; color:var(--euro); line-height:1.1; }
-    .cost .cp small { font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--muted); }
-    .cost .ci { font-size:12.5px; color:var(--ink-soft); line-height:1.5; }
-    .cost .cw { font-size:11.5px; color:var(--muted); }
-    .cost .cg { margin-top:auto; padding-top:6px; font-size:13px; font-weight:700; color:#8a5700; }
+    .cost .cp { font-family:var(--font-display); font-weight:800; font-size:1.7rem; color:var(--euro); line-height:1.1; }
+    .cost .cp small { font-family:var(--font-body); font-size:13px; font-weight:600; color:var(--muted); }
+    .cost .ci { font-size:14px; color:var(--ink-soft); line-height:1.5; }
+    .cost .cw { font-size:13px; color:var(--muted); }
+    .cost .cg { margin-top:auto; padding-top:8px; font-size:14.5px; font-weight:700; color:#8a5700; }
     .cost .cc { font-size:10px; color:var(--muted); }
-    .costNote { font-size:12.5px; color:var(--muted); margin:10px 0 0; }
+    .costNote { font-size:14px; color:var(--muted); margin:10px 0 0; }
     .irl, .news { margin-bottom:16px; }
     .irl { display:grid; grid-template-columns:1fr 1.2fr; gap:0; padding:0; overflow:hidden; }
     .irl img { width:100%; height:100%; object-fit:cover; min-height:220px; display:block; }
@@ -160,7 +165,8 @@
     .news small { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
     @media (max-width: 860px) { .costs { grid-template-columns:repeat(2,1fr); } }
     @media (max-width: 700px) {
-      .costs { grid-template-columns:1fr; }
+      .costs { grid-template-columns:1fr; gap:16px; }
+      .cost .ci, .tpText, .tactic p { font-size:15.5px; line-height:1.6; }
       .cost img { aspect-ratio:16/9; }
       .irl { grid-template-columns:1fr; }
       .irl img { min-height:180px; max-height:220px; }
@@ -225,6 +231,7 @@
 
   <!-- PLAYBOOK -->
   <div id="playbook" class="section-divider">💶 Our 10 money-saving habits</div>
+  <p style="font-size:13px;color:var(--muted);margin:-6px 0 12px;text-align:center;">Some links below are affiliate links. If you book through them, we may earn a small commission at no extra cost to you.</p>
   <div class="play" data-section="Budget: money-saving playbook">
 
     <div class="tactic feature">
@@ -325,7 +332,7 @@
   <div class="news" data-section="Budget: newsletter" style="background:linear-gradient(135deg,#fffaf0 0%,#fff3c4 100%);border:1px solid rgba(201,150,43,.5);border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(26,18,8,.08);">
     <div>
       <h2 style="margin-bottom:4px;">Want to travel more without spending a fortune?</h2>
-      <p>Get our real trip budgets, affordable destination ideas, discount codes and honest recommendations by email.<small>Free to join. No spam.</small></p>
+      <p>Get our real trip budgets, cheap-flight discoveries and practical travel tips straight to your inbox.<small>Free to join. No spam.</small></p>
     </div>
     <a class="btn-primary" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="budget-newsletter">Send me the budgets →</a>
   </div>
@@ -338,8 +345,8 @@
       .tpItem:hover{transform:translateY(-2px);box-shadow:var(--shadow-md,0 8px 24px rgba(26,18,8,.1));border-color:var(--gold-dark,#c9962b)}
       .tpLabel{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark,#c9962b)}
       .tpTitle{font-family:var(--font-display,Georgia,serif);font-size:18px;line-height:1.25}
-      .tpText{font-size:13px;color:var(--ink-soft,#4a3f28);line-height:1.5}
-      .tpGo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700}
+      .tpText{font-size:14.5px;color:var(--ink-soft,#4a3f28);line-height:1.5}
+      .tpGo{margin-top:auto;padding-top:6px;font-size:14px;font-weight:700}
       @media(max-width:640px){.tpGrid{grid-template-columns:1fr}}
           .tpStay{position:relative;display:flex}.tpStay>.tpItem{flex:1;padding-bottom:16px}.tpAlt{position:absolute;right:18px;bottom:16px;font-size:12.5px;font-weight:600;color:var(--ink-soft,#4a3f28);text-decoration:underline;text-underline-offset:2px}.tpAlt:hover{color:var(--gold-dark,#c9962b)}
     </style>
@@ -376,7 +383,8 @@
           <span class="tpGo">Check your flight &rarr;</span>
         </a>
       </div>
-      <p style="font-size:13px;margin-top:12px;">Not sure if you need an eSIM at all? <a href="/do-i-need-an-esim.html" style="font-weight:700;color:#8a5700;">Read our honest eSIM guide &rarr;</a></p>
+      <p style="font-size:14px;margin-top:12px;">Want to see where we've actually stayed? <a href="/#hotel" data-cta="budget-hotel-reviews" style="font-weight:700;color:#8a5700;">Read our honest hotel reviews &rarr;</a></p>
+      <p style="font-size:14px;margin-top:6px;">Not sure if you need an eSIM at all? <a href="/do-i-need-an-esim.html" style="font-weight:700;color:#8a5700;">Read our honest eSIM guide &rarr;</a></p>
       <p class="disclosure" style="font-size:12px;color:var(--muted,#7a6e58);margin-top:14px"><strong>Disclosure:</strong> These are affiliate links. If you book through them we may earn a small commission at no extra cost to you.</p>
 </div>
 <div id="faq" class="section-divider">❓ Budget travel FAQ</div>
@@ -392,14 +400,19 @@
     <div class="faqItem"><div class="faqQ" onclick="this.closest('.faqItem').classList.toggle('open')">How can I travel gluten-free on a budget?</div><div class="faqA">Nicola is coeliac, so we plan food before we go: we look up dedicated gluten-free restaurants and bakeries in advance, so we're not stuck paying for meals she can't eat. Italian cities like Turin have been some of the easiest for us.</div></div>
   </div>
 
+  <!-- AUTHOR -->
+  <div class="author" data-section="Budget: author">
+    <img src="/img/tftr-logo-round-320.jpg" alt="Two for the Row'd" width="64" height="64" loading="lazy">
+    <div><strong>Written by Nicola and Pádraig</strong><span>Irish travellers from Carlow with full-time jobs and 60+ countries and territories between us. Nicola is a teacher and an accredited Irish tour guide. Every price on this page comes from our own bookings.</span><span class="upd">Last updated: 24 December 2026</span></div>
+  </div>
+
   <!-- CLOSING -->
   <div class="card closing">
     <h2>Proof you don't need to quit your job to see the world. ✈️</h2>
-    <p style="color:var(--ink-soft);">If our trips have helped you travel more for less, we'd love your vote for Best Budget Traveller at The Passport Awards 2027. It's free and takes a minute.</p>
+    <p style="color:var(--ink-soft);">Join our newsletter for every new trip budget, starting with Palermo in January.</p>
     <div class="links">
-      <a class="btn-gold" href="https://thepassportawards.com/v/twofortherowd" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','passport_vote_click',{placement:'budget_closing'});}">🛂 Vote for us →</a>
-      <a class="btn-primary" href="https://twofortherowd.com/#deals">See our deals →</a>
-      <a class="btn-outline" href="https://twofortherowd.com/">Back to Two for the Row'd</a>
+      <a class="btn-primary" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="budget-closing-newsletter">Get our trip budgets by email →</a>
+      <a class="btn-outline" href="https://twofortherowd.com/#deals" data-cta="budget-closing-deals">See our deals</a>
     </div>
   </div>
 
