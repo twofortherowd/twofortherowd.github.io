@@ -142,6 +142,23 @@
     .author strong { display:block; font-family:var(--font-display); font-size:1.05rem; }
     .author span { display:block; font-size:14px; color:var(--ink-soft); line-height:1.55; }
     .author .upd { font-size:12.5px; color:var(--muted); margin-top:4px; }
+    .cost .cLinks { margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:8px; }
+    .cost .cLinks .cg { margin:0; padding:0; text-decoration:none; }
+    .cost .cBook { display:block; text-align:center; background:var(--ink); color:#fff; border-radius:999px; padding:10px 12px; font-size:14px; font-weight:700; text-decoration:none; }
+    .cost .cBook:hover { background:#2e2410; }
+    .calc { background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:22px 24px; margin:0 0 16px; box-shadow:var(--shadow-sm); }
+    .calc .cf { align-items:end; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:14px 0; }
+    .calc label { display:flex; flex-direction:column; gap:4px; font-size:13.5px; font-weight:700; color:var(--ink-soft); }
+    .calc label { min-width:0; }
+    .calc input { width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:16px; padding:9px 11px; border:1.5px solid var(--border-mid); border-radius:10px; background:var(--cream); color:var(--ink); }
+    .calc .cr { display:flex; flex-wrap:wrap; gap:12px; }
+    .calc .cr div { flex:1; min-width:180px; background:#f1f7f3; border:1px solid rgba(31,122,77,.25); border-radius:12px; padding:12px 14px; }
+    .calc .cr span { display:block; font-size:13px; color:var(--muted); font-weight:700; }
+    .calc .cr strong { font-family:var(--font-display); font-size:1.7rem; color:var(--euro); }
+    .calc .cn2 { font-size:13px; color:var(--muted); margin:10px 0 0; }
+    .calc .cl { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .calc .cl a { font-size:13.5px; font-weight:700; color:var(--ink); text-decoration:none; border:1.5px solid var(--border-mid); border-radius:999px; padding:8px 14px; background:#fff; }
+    @media (max-width: 700px) { .calc .cf { grid-template-columns:1fr 1fr; } }
     .heroBtns { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; position:relative; z-index:2; }
     .costs { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
     .cost { display:flex; flex-direction:column; background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); text-decoration:none; color:var(--ink); }
@@ -220,14 +237,52 @@
   <!-- REAL COSTS -->
   <div id="real-costs" class="section-divider" data-section="Budget: real trip costs">🧾 Real trips. Real prices.</div>
   <div class="costs" data-section="Budget: real trip costs">
-    <a class="cost" href="/uk/england/liverpool.html#what-our-day-cost" data-cta="budget-cost-liverpool"><img src="/img/liverpool-us.jpg" alt="Nicola and Pádraig at the Royal Albert Dock in Liverpool" loading="lazy"><span class="cb"><span class="cn">Liverpool</span><span class="cp">€170 <small>each, day trip, no hotel</small></span><span class="ci">Flights, airport parking, two tours, afternoon tea and dinner</span><span class="cw">What we paid, September 2026</span><span class="cg">See our full budget →</span></span></a>
-    <a class="cost" href="/poland/poznan.html" data-cta="budget-cost-poznan"><img src="/img/home-trip-poznan.jpg" alt="Nicola and Pádraig at the Poznań Christmas market" loading="lazy"><span class="cb"><span class="cn">Poznań, Poland</span><span class="cp">€151 <small>each, 2 nights</small></span><span class="ci">Return flights (cabin bags) and a central hotel with breakfast</span><span class="cw">What we paid, December 2026</span><span class="cg">See our full budget →</span></span></a>
-    <a class="cost" href="/bydgoszcz.html" data-cta="budget-cost-bydgoszcz"><img src="/img/byd3.jpeg" alt="Christmas lights in Bydgoszcz" loading="lazy"><span class="cb"><span class="cn">Bydgoszcz, Poland</span><span class="cp">about €254 <small>each, 2 nights</small></span><span class="ci">Return flights with extras and 2 nights at the Mercure Bydgoszcz Sepia</span><span class="cw">What we paid, November 2024</span><span class="cg">See our full budget →</span></span></a>
-    <a class="cost" href="/turin.html" data-cta="budget-cost-turin"><img src="/img/home-trip-turin.jpg" alt="Piazza Castello in Turin" loading="lazy"><span class="cb"><span class="cn">Turin, Italy</span><span class="cp">€271 <small>each, 1 night</small></span><span class="ci">Return flights with bags and seats, and a central hotel</span><span class="cw">What we paid, December 2023</span><span class="cg">See our full budget →</span></span></a>
-    <a class="cost" href="/morocco-tour-review.html#what-it-cost" data-cta="budget-cost-morocco"><img src="/img/home-trip-morocco.jpg" alt="Our Morocco tour" loading="lazy"><span class="cb"><span class="cn">Morocco</span><span class="cp">about €910 <small>each, 4-day tour + 3 nights in Marrakech</small></span><span class="ci">Flights with checked bags, a tour with all meals, a night at the Grand Mogador and two in a riad</span><span class="cw">What we paid, our TourRadar trip</span><span class="cg">See our full budget →</span></span></a>
+    <div class="cost"><img src="/img/liverpool-us.jpg" alt="Nicola and Pádraig at the Royal Albert Dock in Liverpool" loading="lazy"><span class="cb"><span class="cn">Liverpool</span><span class="cp">€170 <small>each, day trip, no hotel</small></span><span class="ci">Flights, airport parking, two tours, afternoon tea and dinner</span><span class="cw">What we paid, September 2026</span><span class="cLinks"><a class="cg" href="/uk/england/liverpool.html#what-our-day-cost" data-cta="budget-cost-liverpool">See our full budget →</a><a class="cBook" href="https://www.getyourguide.com/s/?q=Liverpool%20Beatles&amp;partner_id=VYORXUN" target="_blank" rel="noopener sponsored">Beatles tours in Liverpool →</a></span></span></div>
+    <div class="cost"><img src="/img/home-trip-poznan.jpg" alt="Nicola and Pádraig at the Poznań Christmas market" loading="lazy"><span class="cb"><span class="cn">Poznań, Poland</span><span class="cp">€151 <small>each, 2 nights</small></span><span class="ci">Return flights (cabin bags) and a central hotel with breakfast</span><span class="cw">What we paid, December 2026</span><span class="cLinks"><a class="cg" href="/poland/poznan.html" data-cta="budget-cost-poznan">See our full budget →</a><a class="cBook" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DAltus%2520Pozna%25C5%2584%2520Old%2520Town" target="_blank" rel="noopener sponsored">Check Hotel Altus prices →</a></span></span></div>
+    <div class="cost"><img src="/img/byd3.jpeg" alt="Christmas lights in Bydgoszcz" loading="lazy"><span class="cb"><span class="cn">Bydgoszcz, Poland</span><span class="cp">about €254 <small>each, 2 nights</small></span><span class="ci">Return flights with extras and 2 nights at the Mercure Bydgoszcz Sepia</span><span class="cw">What we paid, November 2024</span><span class="cLinks"><a class="cg" href="/bydgoszcz.html" data-cta="budget-cost-bydgoszcz">See our full budget →</a><a class="cBook" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DMercure%2520Bydgoszcz%2520Sepia" target="_blank" rel="noopener sponsored">Check Mercure Sepia prices →</a></span></span></div>
+    <div class="cost"><img src="/img/home-trip-turin.jpg" alt="Piazza Castello in Turin" loading="lazy"><span class="cb"><span class="cn">Turin, Italy</span><span class="cp">€271 <small>each, 1 night</small></span><span class="ci">Return flights with bags and seats, and a central hotel</span><span class="cw">What we paid, December 2023</span><span class="cLinks"><a class="cg" href="/turin.html" data-cta="budget-cost-turin">See our full budget →</a><a class="cBook" href="https://www.getyourguide.com/turin-l390/?partner_id=VYORXUN" target="_blank" rel="noopener sponsored">Turin tours →</a></span></span></div>
+    <div class="cost"><img src="/img/home-trip-morocco.jpg" alt="Our Morocco tour" loading="lazy"><span class="cb"><span class="cn">Morocco</span><span class="cp">about €910 <small>each, 4-day tour + 3 nights in Marrakech</small></span><span class="ci">Flights with checked bags, a tour with all meals, a night at the Grand Mogador and two in a riad</span><span class="cw">What we paid, our TourRadar trip</span><span class="cLinks"><a class="cg" href="/morocco-tour-review.html#what-it-cost" data-cta="budget-cost-morocco">See our full budget →</a><a class="cBook" href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&amp;utm_medium=ambassador&amp;utm_campaign=budget-travel" target="_blank" rel="noopener sponsored">See our exact Morocco tour →</a></span></span></div>
     <div class="cost" style="background:linear-gradient(160deg,#fffdf4 0%,#fff6d6 100%);border-color:var(--gold-dark);" data-show-until="2027-02-28"><span class="cb" style="justify-content:center;"><span class="cn">Palermo, Sicily</span><span class="cp" style="font-size:1.15rem;">Coming in January</span><span class="ci">Our full five-day budget, from flights and hotel to food and day trips.</span><a class="cg" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="budget-cost-palermo-signup">Get it first by email →</a></span></div>
   </div>
   <p class="costNote">All prices are per person, from our own bookings, and food and spending money are extra unless we say otherwise. Fares change, so treat these as a guide to what's possible rather than today's prices.</p>
+
+  <!-- BUDGET CALCULATOR -->
+  <div class="calc" id="budget-calculator" data-section="Budget: holiday budget calculator">
+    <h2 style="margin-bottom:4px;">The Row'd holiday budget calculator</h2>
+    <p style="font-size:14.5px;color:var(--ink-soft);margin:0;">Plug in your own numbers to see roughly what a trip will cost before you book. We've filled in the flight and hotel prices from our Poznań weekend. Food and extras are just examples, so swap in your own.</p>
+    <div class="cf">
+      <label>Travellers<input type="number" min="1" step="1" value="2" data-k="people"></label>
+      <label>Nights<input type="number" min="0" step="1" value="2" data-k="nights"></label>
+      <label>Flights per person (€)<input type="number" min="0" step="1" value="97" data-k="flights"></label>
+      <label>Hotel per night, whole room (€)<input type="number" min="0" step="1" value="55" data-k="hotel"></label>
+      <label>Food per person per day (€)<input type="number" min="0" step="1" value="40" data-k="food"></label>
+      <label>Activities &amp; extras per person (€)<input type="number" min="0" step="1" value="30" data-k="extras"></label>
+    </div>
+    <div class="cr"><div><span>Total trip cost</span><strong id="calcTotal">€0</strong></div><div><span>Cost per person</span><strong id="calcPP">€0</strong></div></div>
+    <p class="cn2">Assumes one room, and food for one more day than the number of nights. It's a rough guide, not a quote.</p>
+    <div class="cl">
+      <a href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com" target="_blank" rel="noopener sponsored">Compare hotels on Booking.com</a>
+      <a href="https://gyg.me/JeeARAr9" target="_blank" rel="noopener sponsored">Find tours on GetYourGuide</a>
+      <a href="/#deals" data-cta="budget-calc-deals">See our current deals</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById('budget-calculator'); if(!box) return;
+    var used=false;
+    function v(k){var x=parseFloat(box.querySelector('[data-k="'+k+'"]').value);return isNaN(x)||x<0?0:x;}
+    function f(n){return '€'+n.toLocaleString('en-IE',{minimumFractionDigits:0,maximumFractionDigits:0});}
+    function calc(){
+      var p=Math.max(1,v('people')),n=v('nights');
+      var total=p*v('flights')+n*v('hotel')+p*(n+1)*v('food')+p*v('extras');
+      document.getElementById('calcTotal').textContent=f(total);
+      document.getElementById('calcPP').textContent=f(total/p);
+    }
+    box.addEventListener('input',function(){calc(); if(!used&&window.gtag){used=true;gtag('event','cta_click',{cta:'budget-calculator-used',link_section:'Budget: holiday budget calculator'});}});
+    calc();
+  })();
+  </script>
+
 
   <!-- PLAYBOOK -->
   <div id="playbook" class="section-divider">💶 Our 10 money-saving habits</div>
