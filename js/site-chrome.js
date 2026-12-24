@@ -37,7 +37,7 @@
     ['Morocco Series', '/#morocco'],
     ['Christmas Markets', '/christmas-markets-europe.html'],
     ['Extreme Day Trips', '/extreme-day-trips.html'],
-    ['Shop &amp; Tours', '/#shop'],
+    ['Travel Shop', '/#shop'],
     ['Past Newsletters', '/#newsletters'],
     ['Work With Us', '/#work']
   ];
@@ -154,7 +154,7 @@
       '</ul></div>' +
       '<div class="trr-fc"><h4>Book with our partners</h4><ul>' +
         PARTNERS.map(function (p) { return '<li><a href="' + p[1].replace(/&/g, '&amp;') + '" target="_blank" rel="noopener' + (p[2] ? ' ' + p[2] : '') + '">' + p[0] + '</a></li>'; }).join('') +
-        '<li><a href="/#shop">Shop &amp; Tours</a></li>' +
+        '<li><a href="/#shop">Travel Shop</a></li>' +
         '<li><a href="/travel-resources.html">Travel resources</a></li>' +
       '</ul></div>' +
       '<div class="trr-fc"><h4>Stay in touch</h4><ul><li><a href="/#newsletters">Past newsletters</a></li><li><a href="/#work">Work with us</a></li></ul>' +

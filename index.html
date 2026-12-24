@@ -653,7 +653,7 @@ header{
           <button class="tabBtn" role="tab" id="tab-brew"         aria-controls="brew"         data-tab="brew"         onclick="show('brew')"         aria-selected="false" tabindex="-1">Brew for Two</button>
           <button class="tabBtn" role="tab" id="tab-morocco"     aria-controls="morocco"     data-tab="morocco"     onclick="show('morocco')"     aria-selected="false" tabindex="-1">Morocco Series</button>
           <button class="tabBtn" role="tab" id="tab-carlow"      aria-controls="carlow"      data-tab="carlow"      onclick="show('carlow')"      aria-selected="false" tabindex="-1">Carlow</button>
-          <button class="tabBtn" role="tab" id="tab-shop"        aria-controls="shop"        data-tab="shop"        onclick="show('shop')"        aria-selected="false" tabindex="-1">Shop &amp; Tours</button>
+          <button class="tabBtn" role="tab" id="tab-shop"        aria-controls="shop"        data-tab="shop"        onclick="show('shop')"        aria-selected="false" tabindex="-1">Travel Shop</button>
           <button class="tabBtn" role="tab" id="tab-newsletters" aria-controls="newsletters" data-tab="newsletters" onclick="show('newsletters')" aria-selected="false" tabindex="-1">Past Newsletters</button>
           <button class="tabBtn" role="tab" id="tab-work"        aria-controls="work"        data-tab="work"        onclick="show('work')"        aria-selected="false" tabindex="-1">Work With Us</button>
         </div>
@@ -686,16 +686,16 @@ header{
 <main class="wrap">
   <section id="home" class="active" role="tabpanel" aria-labelledby="tab-home">
 <div class="homeWide">
-<div class="hero2">
+<div class="hero2" data-section="Home: hero">
   <div class="hero2-copy">
     <svg class="flightpath" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 150 10, 330 130, 600 20" fill="none" stroke="#b8780a" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".55"/><g transform="translate(548 22) rotate(62 12 12)" fill="#b8780a"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g></svg>
-    <span class="kicker">Budget travel from Ireland · 60+ countries</span>
+    <span class="kicker">Big trips. Real jobs. Honest budgets.</span>
     <h1>We're Nicola &amp; Pádraig. <span>Proof you don't need to quit your job to see the world.</span></h1>
     <p class="lead">We're from Carlow. We hold down real jobs, travel on real budgets and have still made it to 60+ countries &amp; territories, with cheap flights, deals worth booking and a lot of early starts. We share exactly how we do it, and the honest version of every trip.</p>
     <div class="hero2-ctas">
-      <a class="btn-primary" href="/budget-travel.html" onclick="if(window.gtag){gtag('event','budget_guide_click',{placement:'home_hero'});}">How we travel on a budget →</a>
-      <button type="button" class="btn-outline" onclick="show('destinations')">Explore our destinations</button>
-      <a class="btn-outline" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" onclick="if(window.fbq){fbq('trackCustom','SignupClick');}">Get our newsletter</a>
+      <a class="btn-primary" href="#irelandGuides" data-cta="hero-ireland-guides">Plan Ireland with our guides →</a>
+      <a class="btn-outline" href="#planBook" data-cta="hero-plan-book">Plan and book your trip</a>
+      <a class="btn-outline" href="/budget-travel.html" data-cta="hero-budget-travel" onclick="if(window.gtag){gtag('event','budget_guide_click',{placement:'home_hero'});}">How we travel on a budget</a>
     </div>
   </div>
   <div class="tiles">
@@ -704,6 +704,42 @@ header{
     <a class="tile" href="/ireland.html"><span class="tile-tab">Ireland</span><img src="img/home-tile-ireland.jpg" alt="Green Irish countryside with mountains" loading="lazy"><span class="tile-label">Ireland, from locals<small>County guides &amp; videos →</small></span></a>
     <button type="button" class="tile" onclick="show('hotel')"><span class="tile-tab">Hotel Stays</span><img src="img/home-tile-hotels.jpg" alt="Hotel reception desk with a service bell" loading="lazy"><span class="tile-label">Honest hotel reviews<small>The real verdict →</small></span></button>
   </div>
+</div>
+
+<!-- IRELAND PRINTABLE GUIDES (Etsy). Clicks tracked by js/affiliate-tracking.js -->
+<style>
+.igBox{max-width:1080px;margin:0 auto 16px;background:#fffaf0;border:1px solid rgba(201,150,43,.45);border-radius:16px;box-shadow:0 8px 24px rgba(26,18,8,.08);padding:24px 22px;text-align:left;color:#1a1208;scroll-margin-top:90px;}
+.igBox .igKicker{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#a07d12;margin:0 0 4px;}
+.igBox h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
+.igBox .igLead{font-size:14px;line-height:1.6;color:#4a3f28;margin:0 0 16px;max-width:720px;}
+.igGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;}
+.igCard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,18,8,.10);border-radius:12px;overflow:hidden;text-decoration:none!important;color:#1a1208!important;transition:transform .18s,box-shadow .18s;}
+.igCard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,18,8,.12);}
+.igCard .igPic{position:relative;display:block;width:100%;padding-top:100%;background:#f3ead2;overflow:hidden;}
+.igCard .igPic img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;display:block;margin:0!important;}
+@media(max-width:600px){.igGrid{grid-template-columns:1fr 1fr;gap:10px;}.igCard .igText{display:none;}.igBox{padding:20px 14px;}}
+.igCard .igBody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1;}
+.igCard .igTitle{font-weight:800;font-size:15px;line-height:1.25;}
+.igCard .igText{font-size:13px;line-height:1.45;color:#4a3f28;}
+.igCard .igGo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:#0d4b31;}
+.igFoot{font-size:13px;color:#4a3f28;margin:14px 0 0;}
+.igFoot a{color:#0d4b31;font-weight:700;}
+.igCard .igPrice{font-size:14px;font-weight:800;color:#a07d12;}
+.igBest{display:inline-block;background:#e9b949;color:#1a1208;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-right:6px;}
+.igNews{font-size:13px;color:#4a3f28;margin:8px 0 0;}.igNews a{color:#0d4b31;font-weight:700;}
+</style>
+<div class="igBox" id="irelandGuides" data-section="Home: Ireland guides">
+  <p class="igKicker">Planning a trip to Ireland in 2027? · Planned by an accredited Irish tour guide</p>
+  <h2>Our printable Ireland road trip guides</h2>
+  <p class="igLead">Day-by-day routes, driving times, maps and must-sees, put together by Nicola, an accredited Irish tour guide. Instant PDF download, so you can print it or keep it on your phone.</p>
+  <div class="igGrid">
+    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633300487" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-7-days-guide.jpg" alt="Ireland in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 7 Days</span><span class="igPrice">€7.37</span><span class="igText">A first-timer&#39;s week: Kilkenny, Kerry, the Cliffs of Moher and Galway.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633299177" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-10-days-guide.jpg" alt="Ireland in 10 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 10 Days</span><span class="igPrice">€8.60</span><span class="igText">The classic loop with time to slow down, including Connemara.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633249696" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-14-days-guide.jpg" alt="Ireland in 14 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 14 Days</span><span class="igPrice">€9.83</span><span class="igText">The whole island, north and south, planned day by day.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633276032" target="_blank" rel="noopener"><span class="igPic"><img src="/img/wild-atlantic-way-7-days-guide.jpg" alt="Wild Atlantic Way in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Wild Atlantic Way in 7 Days</span><span class="igPrice">€7.37</span><span class="igText">Kerry, Dingle, the Cliffs of Moher and Connemara from Shannon.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
+  </div>
+  <p class="igFoot"><span class="igBest">Best value</span> Can&#39;t decide? <a href="https://twofortherowd.etsy.com/listing/4633301847" target="_blank" rel="noopener">Get all four guides for €24.59</a>, a saving of over €8. Prices shown are Etsy&#39;s list prices in euro.</p>
+  <p class="igNews">Not ready to buy? <a href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" onclick="if(window.fbq){fbq('trackCustom','SignupClick');}if(window.gtag){gtag('event','signup_click',{form:'home-after-guides'});}">Get our honest trip budgets by email</a>, free.</p>
 </div>
 
 <div class="stamps">
@@ -719,10 +755,12 @@ header{
   <div class="board-top"><div class="board-title">Departures · Two for the Row'd</div></div>
   <div class="board-cols"><span>Now boarding</span><span class="ctime">When</span><span>Status</span></div>
   <a class="brow" href="/budget-travel.html" data-d="BUDGET TRAVEL TIPS" data-t="ALWAYS" data-s="ON TIME"></a>
-  <a class="brow" href="/where-were-going-2027.html" data-d="OUR 2027 TRIPS" data-t="FEB+JUN" data-s="BOARDING"></a>
+  <a class="brow" href="/where-were-going-2027.html" data-d="OUR 2027 TRIPS" data-t="2027" data-s="BOARDING"></a>
   <a class="brow" href="#irelandGuides" data-d="IRELAND ROAD TRIPS" data-t="2027" data-s="BOARDING"></a>
   <a class="brow" href="/christmas-markets-europe.html" data-d="CHRISTMAS MARKETS" data-t="NOW" data-s="ON TIME" data-end="2027-01-07"></a>
   <a class="brow" href="/christmas-gifts-for-travellers.html" data-d="TRAVEL GIFT GUIDE" data-t="DEC" data-s="BOARDING" data-end="2026-12-25"></a>
+  <a class="brow" href="#glutenFree" data-d="GLUTEN-FREE TRAVEL" data-t="ALWAYS" data-s="ON TIME"></a>
+  <button type="button" class="brow" onclick="show('shop')" data-d="TRAVEL SHOP" data-t="OPEN" data-s="BOARDING"></button>
   <a class="brow" href="/extreme-day-trips.html" data-d="EXTREME DAY TRIPS" data-t="DAWN" data-s="ON TIME"></a>
   <button type="button" class="brow" onclick="show('morocco')" data-d="MOROCCO SERIES" data-t="26 VIDS" data-s="ON TIME"></button>
   <p class="board-note">Tap any departure to jump straight in.</p>
@@ -754,38 +792,6 @@ header{
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting;})){ flip(); io.disconnect(); } },{threshold:.25}); io.observe(board); } else flip();
 })();
 </script>
-
-<!-- IRELAND PRINTABLE GUIDES (Etsy). Clicks tracked by js/affiliate-tracking.js -->
-<style>
-.igBox{max-width:1080px;margin:0 auto 16px;background:#fffaf0;border:1px solid rgba(201,150,43,.45);border-radius:16px;box-shadow:0 8px 24px rgba(26,18,8,.08);padding:24px 22px;text-align:left;color:#1a1208;scroll-margin-top:90px;}
-.igBox .igKicker{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#a07d12;margin:0 0 4px;}
-.igBox h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
-.igBox .igLead{font-size:14px;line-height:1.6;color:#4a3f28;margin:0 0 16px;max-width:720px;}
-.igGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px;}
-.igCard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,18,8,.10);border-radius:12px;overflow:hidden;text-decoration:none!important;color:#1a1208!important;transition:transform .18s,box-shadow .18s;}
-.igCard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,18,8,.12);}
-.igCard .igPic{position:relative;display:block;width:100%;padding-top:100%;background:#f3ead2;overflow:hidden;}
-.igCard .igPic img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;display:block;margin:0!important;}
-@media(max-width:600px){.igGrid{grid-template-columns:1fr 1fr;gap:10px;}.igCard .igText{display:none;}.igBox{padding:20px 14px;}}
-.igCard .igBody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1;}
-.igCard .igTitle{font-weight:800;font-size:15px;line-height:1.25;}
-.igCard .igText{font-size:13px;line-height:1.45;color:#4a3f28;}
-.igCard .igGo{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:#0d4b31;}
-.igFoot{font-size:13px;color:#4a3f28;margin:14px 0 0;}
-.igFoot a{color:#0d4b31;font-weight:700;}
-</style>
-<div class="igBox" id="irelandGuides">
-  <p class="igKicker">Planning a trip to Ireland in 2027?</p>
-  <h2>Our printable Ireland road trip guides</h2>
-  <p class="igLead">Day-by-day routes, driving times, maps and must-sees, put together by Nicola, an accredited Irish tour guide. Instant PDF download, so you can print it or keep it on your phone.</p>
-  <div class="igGrid">
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633300487" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-7-days-guide.jpg" alt="Ireland in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 7 Days</span><span class="igText">A first-timer&#39;s week: Kilkenny, Kerry, the Cliffs of Moher and Galway.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633299177" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-10-days-guide.jpg" alt="Ireland in 10 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 10 Days</span><span class="igText">The classic loop with time to slow down, including Connemara.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633249696" target="_blank" rel="noopener"><span class="igPic"><img src="/img/ireland-14-days-guide.jpg" alt="Ireland in 14 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Ireland in 14 Days</span><span class="igText">The whole island, north and south, planned day by day.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-    <a class="igCard" href="https://twofortherowd.etsy.com/listing/4633276032" target="_blank" rel="noopener"><span class="igPic"><img src="/img/wild-atlantic-way-7-days-guide.jpg" alt="Wild Atlantic Way in 7 Days printable guide" loading="lazy" width="560" height="560"></span><span class="igBody"><span class="igTitle">Wild Atlantic Way in 7 Days</span><span class="igText">Kerry, Dingle, the Cliffs of Moher and Connemara from Shannon.</span><span class="igGo">See it on Etsy &rarr;</span></span></a>
-  </div>
-  <p class="igFoot">Can&#39;t decide? <a href="https://twofortherowd.etsy.com/listing/4633301847" target="_blank" rel="noopener">Get all four guides together</a> and save.</p>
-</div>
 
 <!-- FEATURED BY TOURRADAR (testimonial on tourradar.com/mlp/affiliates, Oct 2026) -->
 <style>
@@ -820,6 +826,114 @@ header{
 </div>
 -->
 
+
+
+<!-- HOMEPAGE 2027 SECTIONS (Dec 2026): trips taken, gluten-free, 2027 trips -->
+<style>
+.hsec{max-width:1080px;margin:0 auto 18px;text-align:left;color:#1a1208;scroll-margin-top:90px;}
+.hsec .hKicker{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#a07d12;margin:0 0 4px;}
+.hsec h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:0 0 6px;color:#1a1208;}
+.hsec .hLead{font-size:14px;line-height:1.6;color:#4a3f28;margin:0 0 16px;max-width:720px;}
+.hGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;}
+.hCard{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,18,8,.10);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(26,18,8,.07);}
+.hCard img{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover;margin:0!important;max-height:none!important;}
+.hCard .hBody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.hCard .hTitle{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:19px;line-height:1.2;}
+.hCard .hText{font-size:13.5px;line-height:1.5;color:#4a3f28;margin:0;}
+.hCard .hLinks{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;padding-top:6px;}
+.hCard .hLinks a{font-size:13.5px;font-weight:700;color:#0d4b31;text-decoration:underline;text-underline-offset:3px;}
+.hCard.noimg{background:linear-gradient(160deg,#1a1208 0%,#3a2a12 100%);color:#fdf8ef;justify-content:center;}
+.hCard.noimg .hTitle{color:#fdf8ef;}.hCard.noimg .hText{color:rgba(253,248,239,.85);}.hCard.noimg .hLinks a{color:#e9b949;}
+.hBand{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#fffaf0;border:1px solid rgba(201,150,43,.45);border-radius:16px;box-shadow:0 8px 24px rgba(26,18,8,.08);padding:18px;}
+.hBand img{width:260px!important;max-width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover;border-radius:12px;flex:0 0 auto;margin:0!important;}
+.hBand .hBandBody{flex:1 1 300px;min-width:0;}
+.hChips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;}
+.hChips a{display:inline-block;background:#fff;border:1px solid rgba(26,18,8,.14);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#1a1208;text-decoration:none;}
+.hChips a:hover{border-color:#c9962b;}
+.hNote{font-size:12px;color:#7a6e58;margin:10px 0 0;}
+</style>
+
+<div class="hsec" id="tripsTaken" data-section="Home: trips we've actually taken">
+  <p class="hKicker">Honest reviews, real bookings</p>
+  <h2>Trips we've actually taken</h2>
+  <p class="hLead">Every guide comes from a trip we went on ourselves. Read what it was really like, then book the same thing if it suits you.</p>
+  <div class="hGrid">
+    <div class="hCard">
+      <img src="/img/home-trip-turin.jpg" alt="Piazza Castello and the Royal Palace in Turin" loading="lazy" width="800" height="600">
+      <div class="hBody">
+        <span class="hTitle">Turin in winter</span>
+        <p class="hText">Our most-read guide: the Christmas lights, the food, the real costs, and why the city is worth it beyond the markets.</p>
+        <div class="hLinks"><a href="/turin.html" data-cta="trips-turin-guide">Read the guide</a><a href="https://www.getyourguide.com/turin-l390/?partner_id=VYORXUN" target="_blank" rel="noopener sponsored">Turin tours</a></div>
+      </div>
+    </div>
+    <div class="hCard">
+      <img src="/img/home-trip-morocco.jpg" alt="Jemaa el-Fnaa square in Marrakech" loading="lazy" width="800" height="600">
+      <div class="hBody">
+        <span class="hTitle">Morocco: Marrakech to the Sahara</span>
+        <p class="hText">The group tour we booked through TourRadar, from the Atlas Mountains to a desert camp, with 26 videos and our honest verdict.</p>
+        <div class="hLinks"><a href="/morocco-tour-review.html" data-cta="trips-morocco-review">Read our review</a><a href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&amp;utm_medium=ambassador&amp;utm_campaign=home-trips" target="_blank" rel="noopener sponsored">See the tour</a></div>
+      </div>
+    </div>
+    <div class="hCard">
+      <img src="/img/home-trip-poznan.jpg" alt="Nicola and Pádraig toasting at the Poznań Christmas market" loading="lazy" width="800" height="600">
+      <div class="hBody">
+        <span class="hTitle">Poznań on a budget</span>
+        <p class="hText">Our budget weekend in Poland: flights for two under €200, a central hotel for €110 and two days of Christmas markets.</p>
+        <div class="hLinks"><a href="/poland/poznan.html" data-cta="trips-poznan-guide">Read the guide</a><a href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DPozna%25C5%2584%252C%2BPoland" target="_blank" rel="noopener sponsored">Poznań hotels</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hsec" id="glutenFree" data-section="Home: gluten-free travel">
+  <div class="hBand">
+    <img src="/img/home-glutenfree.jpg" alt="Nicola with a pizza in Turin" loading="lazy" width="800" height="600">
+    <div class="hBandBody">
+      <p class="hKicker">Travelling gluten-free</p>
+      <h2>Coeliac-friendly travel, from someone who has to get it right</h2>
+      <p class="hLead" style="margin-bottom:0;">Nicola is coeliac, so our guides tell you what she could actually eat, where it was safe, and where to be careful.</p>
+      <div class="hChips">
+        <a href="/turin.html" data-cta="gf-turin">Turin</a>
+        <a href="/italy.html" data-cta="gf-italy">Italy</a>
+        <a href="/greece.html" data-cta="gf-greece">Greece</a>
+        <a href="/wroclaw.html" data-cta="gf-wroclaw">Wrocław</a>
+        <a href="/bydgoszcz.html" data-cta="gf-bydgoszcz">Bydgoszcz</a>
+        <a href="/waterford.html" data-cta="gf-waterford">Waterford</a>
+        <a href="/#brew" onclick="show('brew');return false;" data-cta="gf-brew">Brew for Two café reviews</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hsec" id="next2027" data-section="Home: where we're heading in 2027">
+  <p class="hKicker">Coming up</p>
+  <h2>Where we're heading in 2027</h2>
+  <p class="hLead">Follow along for honest guides from these trips. Hotels, tour operators and tourism boards in these places: we'd love to hear from you.</p>
+  <div class="hGrid">
+    <div class="hCard">
+      <img src="/img/home-next-rome.jpg" alt="Inside the Colosseum in Rome" loading="lazy" width="800" height="600">
+      <div class="hBody">
+        <span class="hTitle">Rome, Pompeii &amp; Capri</span>
+        <p class="hText">Rome, then a three-day guided tour of Pompeii, Naples, Capri and Sorrento that we booked through TourRadar.</p>
+        <div class="hLinks"><a href="/where-were-going-2027.html" data-cta="next-italy">See our plans</a></div>
+      </div>
+    </div>
+    <div class="hCard noimg">
+      <div class="hBody">
+        <span class="hTitle">Sri Lanka</span>
+        <p class="hText">Our big trip of the year. Guides to follow when we're home.</p>
+        <div class="hLinks"><a href="/where-were-going-2027.html" data-cta="next-sri-lanka">See our plans</a></div>
+      </div>
+    </div>
+    <div class="hCard noimg">
+      <div class="hBody">
+        <span class="hTitle">Working with a business there?</span>
+        <p class="hText">We create honest video, photography and written features for hotels, tours and attractions.</p>
+        <div class="hLinks"><a href="/#work" onclick="show('work');return false;" data-cta="next-work-with-us">Work with us</a></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="card xmasCard" data-end="2027-01-07" style="background:linear-gradient(135deg,#0d3029 0%,#1d5c4c 60%,#24705c 100%);border-color:rgba(16,60,50,.55);text-align:center;color:#fff;overflow:hidden;padding:34px 26px;">
   <div style="font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#f4d984;margin-bottom:6px;">Christmas Markets 2026 · Most open mid-November</div>
@@ -876,8 +990,8 @@ header{
 <script>(function(){var c=document.querySelector('#home .xmasCard[data-end]');if(c&&new Date()>=new Date(c.getAttribute('data-end')+'T00:00:00'))c.remove();})();</script>
 
 <div class="secHead"><span class="kicker">What we get up to</span><h2 style="text-wrap:balance;">Honest guides from two people who actually&nbsp;go</h2><p>Every guide is from a trip we took ourselves, with the good bits, the bad bits and what we'd do differently.</p></div>
-<div class="featured-grid">
-  <a class="feat-card ph" href="/christmas-gifts-for-travellers.html"><img class="feat-bg" src="img/feat-gifts.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="feat-tag">Gift guide</span><div class="feat-title">Christmas gifts for travellers — 16 things we actually use</div><p class="feat-sub">Packing cubes, AirTags, a travel kettle and the long-haul essentials that come on every trip with us.</p><div class="feat-arrow">See the gift guide →</div></a>
+<div class="featured-grid" data-section="Home: honest guides">
+  <a class="feat-card ph" href="/budget-travel.html"><img class="feat-bg" src="img/home-tile-destinations.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="feat-tag">Budget travel</span><div class="feat-title">How we see the world on real jobs and real budgets</div><p class="feat-sub">Cheap flights, school-holiday planning, tours that include the extras, and what our trips actually cost.</p><div class="feat-arrow">See how we do it →</div></a>
   <a class="feat-card ph" href="/#morocco" onclick="show('morocco');return false;"><img class="feat-bg" src="img/feat-morocco.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="feat-tag gold">Morocco series</span><div class="feat-title">Our complete Morocco tour review — what it's actually like</div><p class="feat-sub">Route map, 26 videos, desert camps, local guides and an honest take on booking through TourRadar.</p><div class="feat-arrow">Watch the full series →</div></a>
   <a class="feat-card ph busy" href="/extreme-day-trips.html"><img class="feat-bg" src="https://i.ytimg.com/vi/yAtXQXU6Fb0/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="feat-tag gold">Extreme day trips</span><div class="feat-title">Out at dawn, home by midnight — a whole city in one day</div><p class="feat-sub">Our extreme day trips from Ireland, starting with Liverpool in 14 hours, plus a search to plan your own same-day out-and-back.</p><div class="feat-arrow">See our extreme day trips →</div></a>
   <a class="feat-card ph" href="/ireland.html"><img class="feat-bg" src="img/feat-ireland.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="feat-tag">Ireland</span><div class="feat-title">Ireland, from two people who actually live here</div><p class="feat-sub">Our county guides, Ireland map and 80 videos from around Ireland — including the places most tourists drive straight past.</p><div class="feat-arrow">Explore our Ireland guide →</div></a>
@@ -886,8 +1000,37 @@ header{
 </div>
 
 
+<!-- PLAN AND BOOK: partners we've actually used -->
+<div class="hsec" id="planBook" data-section="Home: plan and book your trip">
+  <p class="hKicker">What we actually use</p>
+  <h2>Plan and book your trip</h2>
+  <p class="hLead">The same companies we book our own trips with. Booking through these links supports us at no extra cost to you.</p>
+  <div class="hGrid">
+    <div class="hCard noimg"><div class="hBody">
+      <span class="hTitle">Tours &amp; activities</span>
+      <p class="hText">Day tours on GetYourGuide, and bigger group tours like our Morocco trip on TourRadar.</p>
+      <div class="hLinks"><a href="https://gyg.me/JeeARAr9" target="_blank" rel="noopener sponsored">GetYourGuide</a><a href="https://www.tourradar.com/?utm_source=partner-traveller-1228400&amp;utm_medium=ambassador&amp;utm_campaign=home-planbook" target="_blank" rel="noopener sponsored">TourRadar</a></div>
+    </div></div>
+    <div class="hCard noimg"><div class="hBody">
+      <span class="hTitle">Hotels</span>
+      <p class="hText">We usually book our hotels on Booking.com or Agoda.</p>
+      <div class="hLinks"><a href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="noopener sponsored">Booking.com</a><a href="https://tp.media/r?campaign_id=104&amp;marker=817047&amp;p=2854&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.agoda.com" target="_blank" rel="noopener sponsored">Agoda</a></div>
+    </div></div>
+    <div class="hCard noimg"><div class="hBody">
+      <span class="hTitle">Travel eSIM</span>
+      <p class="hText">We used GigSky on our Alaska cruise, onboard and in port, so we're not paying roaming charges.</p>
+      <div class="hLinks"><a href="https://gigsky.tpx.lt/XC6ECezt" target="_blank" rel="noopener sponsored">GigSky</a></div>
+    </div></div>
+    <div class="hCard noimg"><div class="hBody">
+      <span class="hTitle">Travel essentials</span>
+      <p class="hText">Packing cubes, AirTags, a travel kettle: the things that come on every trip with us.</p>
+      <div class="hLinks"><a href="https://link.amazon/B07NEpvEG" target="_blank" rel="noopener sponsored nofollow">Our Amazon picks</a><a href="/christmas-gifts-for-travellers.html" data-cta="planbook-essentials-list">See the list</a></div>
+    </div></div>
+  </div>
+</div>
+
 <!-- PARTNER LOGO STRIP: every logo is a tracked affiliate/partner link. Hover pauses the scroll. -->
-<div class="partners">
+<div class="partners" data-section="Home: partner logos">
   <span class="kicker">Brands we use &amp; book with</span>
   <div class="marquee" aria-label="Our travel partners">
     <div class="marquee-track">
@@ -911,23 +1054,24 @@ header{
   <button type="button" class="btn-primary" onclick="show('deals')">See all our deals →</button>
 </div>
 
-<div class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
-  <a href="https://youtu.be/-RGroKocork" target="_blank" rel="noopener" onclick="fbq('track','ViewContent');" style="flex:0 0 auto;display:block;position:relative;width:220px;max-width:100%;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-md);">
-    <img src="https://i.ytimg.com/vi/-RGroKocork/hqdefault.jpg" alt="Nicola on the How Is He Podcast" style="width:100%;display:block;">
-    <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,18,8,.15);">
-      <svg viewBox="0 0 68 48" style="width:52px;height:auto;"><path d="M66.5 7.7c-.8-2.9-2.9-5-5.8-5.8C55.8 0 34 0 34 0S12.2 0 7.3 1.9c-2.9.8-5 2.9-5.8 5.8C0 12.6 0 24 0 24s0 11.4 1.5 16.3c.8 2.9 2.9 5 5.8 5.8C12.2 48 34 48 34 48s21.8 0 26.7-1.9c2.9-.8 5-2.9 5.8-5.8C68 35.4 68 24 68 24s0-11.4-1.5-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg>
-    </span>
-  </a>
-  <div style="flex:1 1 240px;">
-    <span class="badge outline">As Featured On</span>
-    <h3 style="margin:8px 0 6px;">Nicola sat down with the How Is He Podcast</h3>
-    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:10px;">How Two for the Row'd got started, life on the road as a couple, and the honest side of travel we don't always show on Instagram.</p>
-    <a class="btn-outline" href="https://youtu.be/-RGroKocork" target="_blank" rel="noopener" onclick="fbq('track','ViewContent');">Watch the episode →</a>
+<!-- WORK WITH US (homepage summary; full packages in the Work tab) -->
+<div class="hsec" id="workWithUs" data-section="Home: work with us">
+  <div class="hBand" style="background:linear-gradient(135deg,#1a1208 0%,#3a2a12 100%);border-color:#c9962b;color:#fdf8ef;">
+    <div class="hBandBody">
+      <p class="hKicker" style="color:#e9b949;">For hotels, attractions and travel brands</p>
+      <h2 style="color:#fdf8ef;">Work with us</h2>
+      <p class="hLead" style="color:rgba(253,248,239,.88);margin-bottom:10px;">Honest video, photography and written features from a former journalist and an accredited Irish tour guide, with a genuine gluten-free angle. 774,000+ views across our channels, and nominated for Best Budget Traveller at The Passport Awards 2027. Content packages from €150.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn-primary" href="/#work" onclick="show('work');return false;" data-cta="work-see-packages" style="background:#e9b949;color:#1a1208;">See packages and prices →</a>
+        <a class="btn-outline" href="media/two-for-the-rowd-media-kit.pdf" target="_blank" rel="noopener" data-cta="work-media-kit" style="background:transparent;color:#fdf8ef;border-color:rgba(253,248,239,.6);">Download our media kit</a>
+        <a class="btn-outline" href="mailto:twofortherowd@gmail.com" data-cta="work-email" style="background:transparent;color:#fdf8ef;border-color:rgba(253,248,239,.6);">Get a quote</a>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- NEWSLETTER -->
-<div class="newsletterBox" style="background:linear-gradient(135deg,#e9b949 0%,#f1cf7e 100%);border:1px solid #c9962b;border-radius:16px;box-shadow:0 10px 32px rgba(232,194,53,.3);padding:24px 28px;max-width:880px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 30px;">
+<div class="newsletterBox" data-section="Home: newsletter" style="background:linear-gradient(135deg,#e9b949 0%,#f1cf7e 100%);border:1px solid #c9962b;border-radius:16px;box-shadow:0 10px 32px rgba(232,194,53,.3);padding:24px 28px;max-width:880px;margin:0 auto 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 30px;">
   <a href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" onclick="if(window.fbq){fbq('trackCustom','SignupClick');}if(window.gtag){gtag('event','signup_click',{form:'home-haunted-cover'});}" style="flex:0 0 auto;display:block;"><img src="img/haunted-ireland-cover.jpg" alt="Cover of our free Haunted Ireland guide: 13 spooky stories, myths and legends" width="150" height="212" loading="lazy" style="width:150px;height:auto;display:block;border-radius:6px;transform:rotate(-3deg);box-shadow:0 12px 28px rgba(26,18,8,.35);"></a>
   <div style="flex:1 1 300px;text-align:left;">
     <h2 style="margin-bottom:6px;">Good trips. Great deals. The odd ghost story.</h2>
@@ -984,7 +1128,7 @@ header{
         <li><a href="https://affiliate.klook.com/redirect?aid=119289&amp;aff_adid=1262030&amp;k_site=https%3A%2F%2Fwww.klook.com%2F" target="_blank" rel="noopener sponsored" onclick="if(window.fbq){fbq('track','ViewContent');}">Klook tickets &amp; passes</a></li>
         <li><a href="https://link.amazon/B07NEpvEG" target="_blank" rel="noopener sponsored nofollow" onclick="if(window.fbq){fbq('track','ViewContent');}if(window.gtag){gtag('event','amazon_click',{'placement':'home_footer'});}">Our Amazon travel picks</a></li>
         <li><a href="https://drivefromhome.com/?utm_source=twofortherowd&amp;utm_medium=partnership&amp;utm_campaign=homepage" target="_blank" rel="noopener">Drive From Home</a></li>
-        <li><button class="linkBtn" type="button" onclick="show('shop')">Shop &amp; Tours</button></li>
+        <li><button class="linkBtn" type="button" onclick="show('shop')">Travel Shop</button></li>
         <li><a href="/travel-resources.html">Travel resources</a></li>
       </ul>
     </div>

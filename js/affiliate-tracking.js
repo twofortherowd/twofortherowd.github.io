@@ -14,12 +14,15 @@
  *
  * Clicks to our OWN Etsy shop send a separate "etsy_click" event instead
  * (parameters: link_url, link_text, link_section, product).
+ * Buttons/links to our own pages marked data-cta="name" send "cta_click"
+ * (parameters: cta, link_text, link_section).
  *   link_url           the page/product/tour the link points to (without tracking codes;
  *                      for Klook redirect links, the real Klook page)
  *   link_campaign      the utm_campaign tag on the link, if it has one (e.g. TourRadar)
  *   link_text          the visible text of the link / button / card (or image alt text)
  *   link_domain        the partner's web address domain
- *   link_section       the heading of the section the link sits in (e.g. "Canary Islands")
+ *   link_section       the block's data-section name if it has one (homepage), otherwise
+ *                      the heading of the section the link sits in (e.g. "Canary Islands")
  *   click_type         "link" for normal links, "widget" for GetYourGuide / TourRadar widgets
  *   page_location / page path are added by GA4 automatically.
  *
@@ -138,7 +141,10 @@
   }
 
   function sectionFor(el) {
-    // The nearest h2/h3 heading that comes before the link on the page.
+    // A block can name itself with data-section (used on the homepage); otherwise
+    // the nearest h2/h3 heading that comes before the link on the page.
+    var named = el.closest && el.closest('[data-section]');
+    if (named) return clip(named.getAttribute('data-section'), 100);
     var hs = document.querySelectorAll('h2, h3'), found = null;
     for (var i = 0; i < hs.length; i++) {
       if (hs[i].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) found = hs[i];
@@ -173,6 +179,21 @@
       if (path[i].tagName === 'A' && path[i].href) { a = path[i]; break; }
     }
     if (!a && e.target && e.target.closest) a = e.target.closest('a[href]');
+
+    // Buttons and links to our own pages that carry data-cta (e.g. "See packages").
+    var cta = e.target && e.target.closest ? e.target.closest('[data-cta]') : null;
+    if (cta) {
+      var ckey = 'cta:' + cta.getAttribute('data-cta'), cnow = Date.now();
+      if (!(lastSent.key === ckey && cnow - lastSent.t < 1000)) {
+        lastSent = { key: ckey, t: cnow };
+        send({
+          cta: clip(cta.getAttribute('data-cta'), 100),
+          link_text: linkText(cta),
+          link_section: sectionFor(cta)
+        }, 'cta_click');
+      }
+      if (!a || a === cta) return;
+    }
     if (!a) return;
 
     var etsy = etsyFor(a.href);

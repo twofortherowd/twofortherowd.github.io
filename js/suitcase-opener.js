@@ -1,5 +1,5 @@
 /* Two for the Row'd — suitcase opener.
-   Plays on every homepage load, on the homepage only, before the page is revealed.
+   Plays once a day per visitor (Dec 2026), on the homepage only, before the page is revealed.
    Never plays for: search-engine visitors, reduced-motion users, Save-Data or
    2G connections, bots, or anyone landing on a specific tab (e.g. /#deals).
    The homepage is fully loaded underneath; tap, Esc or Skip ends it at once. */
@@ -7,7 +7,8 @@
   "use strict";
   function reveal() { document.documentElement.classList.remove("opener-pending"); }
   var KEY = "tftrOpenerSeen";
-  /* Plays on every homepage visit (Nicola's choice). To make it once per visit again, restore the ls.get(KEY) check below. */
+  /* Once a day per visitor (Nicola's choice, Dec 2026). To play it on every visit again, delete the DAY_KEY check below. */
+  var DAY_KEY = "tftrOpenerDay";
   var ls = {
     get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return "1"; } },
     set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
@@ -24,6 +25,12 @@
     var c = navigator.connection;
     if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) { reveal(); return; }
   } catch (e) { reveal(); return; }
+
+  try {
+    var today = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(DAY_KEY) === today) { reveal(); return; }
+    localStorage.setItem(DAY_KEY, today);
+  } catch (e) { /* storage blocked: just play it */ }
 
   var small = Math.min(window.innerWidth, window.innerHeight * 1.78) < 900;
   var SRC_CLOSED = small ? "/img/opener-suitcase-closed-sm.webp" : "/img/opener-suitcase-closed.webp";
