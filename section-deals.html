@@ -60,7 +60,8 @@
   #deals-page .feat-tag{align-self:flex-start;}
   /* brand badges + stronger offer cards */
   #deals-page .oHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
-  #deals-page .bMark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#fff;font:800 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.02em;flex:0 0 auto;}
+  #deals-page .bMark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#fff;font:800 13px/1 system-ui,-apple-system,sans-serif;letter-spacing:-.02em;flex:0 0 auto;}
+  #deals-page .bLogo{display:block;width:36px!important;height:36px!important;border-radius:8px;border:1px solid rgba(26,18,8,.12);object-fit:cover;margin:0!important;flex:0 0 auto;}
   #deals-page .bName{font-weight:800;font-size:16px;color:var(--ink);}
   #deals-page .offer .oSave{font-size:2.5rem;margin:10px 0 2px;}
   #deals-page .offer .oBtn{padding:13px 12px;font-size:15px;border-radius:999px;}
@@ -104,7 +105,7 @@
     <div class="offers">
 
       <div class="offer" data-show-until="2027-01-07">
-        <div class="oHead"><span class="bMark" style="background:#003580">B.</span><span class="bName">Booking.com</span></div>
+        <div class="oHead"><img class="bLogo" src="/img/brand-booking.png" alt="" width="30" height="30"><span class="bName">Booking.com</span></div>
         <div class="oSave">15%+ off</div>
         <p class="oWhat">Late Escape Deals on hotel stays</p>
         <p class="oText">At least 15% off the room price at hotels showing the Late Escape Deal label, applied before taxes and fees.</p>
@@ -113,7 +114,7 @@
       </div>
 
       <div class="offer" data-show-until="2027-02-28">
-        <div class="oHead"><span class="bMark" style="background:#1565d8">G</span><span class="bName">GigSky</span><span class="oFlag tested">Tried &amp; tested</span></div>
+        <div class="oHead"><img class="bLogo" src="/img/brand-gigsky.png" alt="" width="30" height="30"><span class="bName">GigSky</span><span class="oFlag tested">Tried &amp; tested</span></div>
         <div class="oSave">15% off</div>
         <p class="oWhat">Travel eSIMs, no roaming bills</p>
         <p class="oText">We used GigSky on our Alaska cruise. One order per customer; inflight plans excluded.</p>
@@ -122,7 +123,7 @@
       </div>
 
       <div class="offer new">
-        <div class="oHead"><span class="bMark" style="background:#d9342b">EP</span><span class="bName">eSIM Prime</span><span class="oFlag newp">New partner, not yet tested</span></div>
+        <div class="oHead"><img class="bLogo" src="/img/brand-esimprime.png" alt="" width="30" height="30"><span class="bName">eSIM Prime</span><span class="oFlag newp">New partner, not yet tested</span></div>
         <div class="oSave">10% off</div>
         <p class="oWhat">Travel eSIMs with our code</p>
         <div class="oCode"><code>TWOFORTHEROWD10</code><button type="button" data-cta="deals-copy-esimprime" onclick="var b=this;try{navigator.clipboard.writeText('TWOFORTHEROWD10');b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},1800);}catch(e){}">Copy</button></div>
@@ -131,7 +132,7 @@
       </div>
 
       <div class="offer">
-        <div class="oHead"><span class="bMark" style="background:#00897b">TR</span><span class="bName">TourRadar</span><span class="oFlag tested">Tried &amp; tested</span></div>
+        <div class="oHead"><span class="bMark" style="background:#1a7ea5">TR</span><span class="bName">TourRadar</span><span class="oFlag tested">Tried &amp; tested</span></div>
         <div class="oSave">Up to 3% off</div>
         <p class="oWhat">Your first tour, automatically</p>
         <p class="oText">No code needed: TourRadar+ takes up to 3% off a first booking when you're signed in, rising to 5% and then 7% as you book more. We booked our Morocco tour through TourRadar.</p>
@@ -140,7 +141,7 @@
       </div>
 
       <div class="offer">
-        <div class="oHead"><span class="bMark" style="background:#ff5722">K</span><span class="bName">Klook</span></div>
+        <div class="oHead"><img class="bLogo" src="/img/brand-klook.png" alt="" width="30" height="30"><span class="bName">Klook</span></div>
         <div class="oSave">Promo codes</div>
         <p class="oWhat">Attractions, day tours and hotels</p>
         <p class="oText">Klook releases new codes every month. We list the working ones on our Klook page.</p>
