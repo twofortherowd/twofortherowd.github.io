@@ -645,15 +645,15 @@ header{
       <button class="tabBtn" role="tab" id="tab-destinations" aria-controls="destinations" data-tab="destinations" onclick="show('destinations')" aria-selected="false" tabindex="-1">Destinations</button>
       <button class="tabBtn" role="tab" id="tab-deals"        aria-controls="deals"        data-tab="deals"        onclick="show('deals')"        aria-selected="false" tabindex="-1">Deals</button>
       <a class="tabBtn" href="/budget-travel.html">Budget Travel</a>
-      <button class="tabBtn" role="tab" id="tab-hidden"       aria-controls="hidden"       data-tab="hidden"       onclick="show('hidden')"       aria-selected="false" tabindex="-1">Ireland on Video</button>
       <button class="tabBtn" role="tab" id="tab-hotel"        aria-controls="hotel"        data-tab="hotel"        onclick="show('hotel')"        aria-selected="false" tabindex="-1">Hotel Stays</button>
+      <button class="tabBtn" role="tab" id="tab-shop"        aria-controls="shop"        data-tab="shop"        onclick="show('shop')"        aria-selected="false" tabindex="-1">Travel Shop</button>
       <div class="navMore" id="navMore">
         <button class="navMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleMore(event)">More ▾</button>
         <div class="navMoreMenu">
+          <button class="tabBtn" role="tab" id="tab-hidden"       aria-controls="hidden"       data-tab="hidden"       onclick="show('hidden')"       aria-selected="false" tabindex="-1">Ireland on Video</button>
           <button class="tabBtn" role="tab" id="tab-brew"         aria-controls="brew"         data-tab="brew"         onclick="show('brew')"         aria-selected="false" tabindex="-1">Brew for Two</button>
           <button class="tabBtn" role="tab" id="tab-morocco"     aria-controls="morocco"     data-tab="morocco"     onclick="show('morocco')"     aria-selected="false" tabindex="-1">Morocco Series</button>
           <button class="tabBtn" role="tab" id="tab-carlow"      aria-controls="carlow"      data-tab="carlow"      onclick="show('carlow')"      aria-selected="false" tabindex="-1">Carlow</button>
-          <button class="tabBtn" role="tab" id="tab-shop"        aria-controls="shop"        data-tab="shop"        onclick="show('shop')"        aria-selected="false" tabindex="-1">Travel Shop</button>
           <button class="tabBtn" role="tab" id="tab-newsletters" aria-controls="newsletters" data-tab="newsletters" onclick="show('newsletters')" aria-selected="false" tabindex="-1">Past Newsletters</button>
           <button class="tabBtn" role="tab" id="tab-work"        aria-controls="work"        data-tab="work"        onclick="show('work')"        aria-selected="false" tabindex="-1">Work With Us</button>
         </div>
@@ -851,6 +851,11 @@ header{
 .hChips a{display:inline-block;background:#fff;border:1px solid rgba(26,18,8,.14);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#1a1208;text-decoration:none;}
 .hChips a:hover{border-color:#c9962b;}
 .hNote{font-size:12px;color:#7a6e58;margin:10px 0 0;}
+.hList{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;}
+.hList li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.45;color:rgba(253,248,239,.88);}
+.hList li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#e9b949;}
+.hList a{color:#e9b949;font-weight:700;}
+.hCard .hLogo{width:84px!important;height:84px!important;aspect-ratio:1;border-radius:50%;margin:0 0 4px!important;box-shadow:0 0 0 3px rgba(233,185,73,.35);}
 </style>
 
 <div class="hsec" id="tripsTaken" data-section="Home: trips we've actually taken">
@@ -921,15 +926,28 @@ header{
     <div class="hCard noimg">
       <div class="hBody">
         <span class="hTitle">Sri Lanka</span>
-        <p class="hText">Our big trip of the year. Guides to follow when we're home.</p>
+        <p class="hText">Our big trip of the year, booked with Blue Lotus Vacations. What we've learned while planning it:</p>
+        <ul class="hList">
+          <li>Irish passport holders need an ETA before flying. Use the official site, eta.gov.lk, not the look-alikes.</li>
+          <li>The south-west and east coasts have opposite rainy seasons, so plan your beach days around them.</li>
+          <li>Sort your data first. We'll use a <a href="https://gigsky.tpx.lt/XC6ECezt" target="_blank" rel="noopener sponsored">GigSky eSIM</a>, as on our other long trips.</li>
+        </ul>
         <div class="hLinks"><a href="/where-were-going-2027.html" data-cta="next-sri-lanka">See our plans</a></div>
       </div>
     </div>
     <div class="hCard noimg">
       <div class="hBody">
+        <img class="hLogo" src="/img/tftr-logo-round-320.jpg" alt="Two for the Row'd logo" loading="lazy" width="320" height="320">
         <span class="hTitle">Working with a business there?</span>
-        <p class="hText">We create honest video, photography and written features for hotels, tours and attractions.</p>
-        <div class="hLinks"><a href="/#work" onclick="show('work');return false;" data-cta="next-work-with-us">Work with us</a></div>
+        <p class="hText">We create honest content for hotels, tours and attractions in the places we visit:</p>
+        <ul class="hList">
+          <li>Hotel and B&amp;B stays, with room tours and the real verdict</li>
+          <li>Tours, attractions and experiences</li>
+          <li>Restaurants and cafés, including gluten-free</li>
+          <li>Written features from a former journalist</li>
+        </ul>
+        <p class="hText" style="color:#e9b949;font-weight:700;">Content packages from €150.</p>
+        <div class="hLinks"><a href="/#work" onclick="show('work');return false;" data-cta="next-work-with-us">Work with us</a><a href="media/two-for-the-rowd-media-kit.pdf" target="_blank" rel="noopener" data-cta="next-media-kit">Media kit</a></div>
       </div>
     </div>
   </div>

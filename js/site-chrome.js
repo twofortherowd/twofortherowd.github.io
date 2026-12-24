@@ -29,7 +29,8 @@
     ['Deals', '/#deals'],
     ['Budget Travel', '/budget-travel.html'],
     ['Ireland', '/ireland.html'],
-    ['Hotel Stays', '/#hotel']
+    ['Hotel Stays', '/#hotel'],
+    ['Travel Shop', '/#shop']
   ];
   var MORE = [
     ['Brew for Two', '/#brew'],
@@ -37,7 +38,6 @@
     ['Morocco Series', '/#morocco'],
     ['Christmas Markets', '/christmas-markets-europe.html'],
     ['Extreme Day Trips', '/extreme-day-trips.html'],
-    ['Travel Shop', '/#shop'],
     ['Past Newsletters', '/#newsletters'],
     ['Work With Us', '/#work']
   ];
