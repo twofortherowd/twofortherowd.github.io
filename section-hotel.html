@@ -1,4 +1,16 @@
-<style>#hotel-page .hotel-book{display:block;margin-top:12px;text-align:center;background:#1a1208;color:#fff!important;border-radius:999px;padding:10px 12px;font-weight:800;font-size:13.5px;text-decoration:none!important}
+<style>#hotel-page .hotel-card{display:flex;flex-direction:column}
+#hotel-page .hotel-card-body{display:flex;flex-direction:column;flex:1}
+#hotel-page .hotel-meta{font-size:12.5px;font-weight:700;color:#8a5700;margin:2px 0 8px}
+#hotel-page .hotel-review{font-size:14px;line-height:1.6;color:#4a3f28;margin:0 0 10px}
+#hotel-page .rv{background:#fffaf0;border:1px solid rgba(201,150,43,.45);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+#hotel-page .rvT{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:14px;color:#1a1208;margin-bottom:4px;letter-spacing:.01em}
+#hotel-page .rv p{font-size:13px;line-height:1.5;margin:4px 0 0;color:#4a3f28}
+#hotel-page .rv strong{color:#1a1208}
+#hotel-page .hotel-guide{font-size:13.5px;font-weight:700;color:#8a5700;text-decoration:underline;text-underline-offset:3px;margin:0 0 4px}
+#hotel-page .hotel-book{margin-top:auto!important}
+#hotel-page .hotel-photo{position:relative;height:240px;background:#1a1208 center/cover no-repeat}
+#hotel-page .hotel-new{align-self:flex-start;display:inline-block;background:#e9b949;color:#1a1208;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-bottom:6px}
+#hotel-page .hotel-book{display:block;margin-top:12px;text-align:center;background:#1a1208;color:#fff!important;border-radius:999px;padding:10px 12px;font-weight:800;font-size:13.5px;text-decoration:none!important}
 #hotel-page .hotel-book:hover{background:#2e2410}
 .igLite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 35%,#d6249f 60%,#285aeb 95%);color:#fff}
 .igLite .igLabel{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:800 14px/1.2 system-ui,-apple-system,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -269,7 +281,7 @@
 
     <div class="hotel-hero">
       <div>
-        <div class="hotel-kicker">🏨 Hotel Stays · honest video reviews</div>
+        <div class="hotel-kicker">🏨 Hotel Stays · honest reviews from our own stays</div>
         <h1>Hotel Stays
           <em>room tours, first impressions & whether we'd actually go back</em>
         </h1>
@@ -278,7 +290,7 @@
     </div>
 
     <div class="hotel-proof">
-      <div class="proof"><strong>13 hotels</strong><span>reviewed on video</span></div>
+      <div class="proof"><strong>14 hotels</strong><span>reviewed from our own stays</span></div>
       <div class="proof"><strong>7 countries</strong><span>Ireland to the Maldives</span></div>
       <div class="proof"><strong>Real stays</strong><span>every hotel featured is somewhere we've actually stayed</span></div>
     </div>
@@ -296,7 +308,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Dublin · Ireland 🇮🇪</div>
           <h3>Camden Court Hotel</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          
+          <p class="hotel-review">A Dublin city stay we were really happy with. In our video we gave it five stars for being clean, great value, friendly and serving a great breakfast.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Lovely clean hotel, great value for money, friendly staff and a great full Irish breakfast.</p></div>
+          <a class="hotel-guide" href="/dublin.html" data-cta="hotel-guide-camden-court-hotel">Our Dublin guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DCamden%2520Court%2520Hotel%252C%2520Dublin" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -306,7 +321,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Shannon · Ireland 🇮🇪</div>
           <h3>Shannon Springs Hotel</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">Stayed for a Bunratty banquet night</div>
+          <p class="hotel-review">Our base for a night at the Bunratty medieval banquet. It's sold as a four-star, and our honest take was that it felt more like a basic four-star: clean and friendly, but not quite the standard we've had elsewhere at that level.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Nice and clean, really nice staff, a lively bar with live music.</p><p><strong>👎 Not so keen</strong> Breakfast was just okay, and overall it didn't feel like a true four-star.</p></div>
+          
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DShannon%2520Springs%2520Hotel%252C%2520Shannon" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -316,7 +334,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Dublin · Ireland 🇮🇪</div>
           <h3>Academy Plaza Hotel</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          
+          <p class="hotel-review">A central Dublin hotel that does the job. Good value, clean and handy for the city, but we wouldn't book it for the breakfast.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Good value for money, nice staff, clean and centrally located.</p><p><strong>👎 Not so keen</strong> The breakfast: the bacon, scrambled eggs and potato squares were very dry.</p></div>
+          <a class="hotel-guide" href="/dublin.html" data-cta="hotel-guide-academy-plaza-hotel">Our Dublin guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DAcademy%2520Plaza%2520Hotel%252C%2520Dublin" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -326,7 +347,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Tullamore · Ireland 🇮🇪</div>
           <h3>Tullamore Court Hotel</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          
+          <p class="hotel-review">Overall a nice, clean hotel with really friendly staff and good food. The one thing that let it down was a poor night's sleep.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Clean, really friendly staff, a tasty breakfast and a full Irish.</p><p><strong>👎 Not so keen</strong> Lots of road noise through the windows until 1 or 2am, and the room was cold. The gluten-free bread was a little stale.</p><p><strong>🌾 Gluten-free</strong> There was a good gluten-free section at breakfast, with plenty of cereals and bread, although the bread was a little stale.</p></div>
+          
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DTullamore%2520Court%2520Hotel%252C%2520Tullamore" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -336,17 +360,34 @@
     <div class="hotel-section">
       <div class="hotel-eyebrow">Further afield</div>
       <h2>Hotels we've stayed in abroad</h2>
-      <p>From Marrakech to Wrocław, Jamaica, Colmar, Basel and the Maldives.</p>
+      <p>From Poznań and Wrocław to Marrakech, Colmar, Basel, Jamaica and the Maldives.</p>
     </div>
 
     <div class="hotel-grid">
+      <article class="hotel-card" data-section="Hotel: Altus Poznań Old Town">
+        <div class="hotel-photo" style="background-image:url('/img/home-trip-poznan.jpg')" role="img" aria-label="Nicola and Pádraig at the Poznań Christmas market"></div>
+        <div class="hotel-card-body">
+          <span class="hotel-new">Latest stay</span>
+          <div class="hotel-place">Poznań · Poland 🇵🇱</div>
+          <h3>Altus Poznań Old Town</h3>
+          <div class="hotel-meta">11–13 December 2026 · 2 nights · €110 for the room, breakfast included</div>
+          <p class="hotel-review">Our base for a Christmas market weekend in Poznań. Central, handy for exploring the Old Town on foot, and a great example of how affordable a city-break hotel can be: €110 for the two of us for both nights.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> The central location and the price, with breakfast included.</p></div>
+          <a class="hotel-guide" href="/poland/poznan.html" data-cta="hotel-guide-altus">Our Poznań guide →</a>
+          <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DAltus%2520Pozna%25C5%2584%2520Old%2520Town" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
+        </div>
+      </article>
+
 
       <article class="hotel-card" data-section="Hotel: Grand Mogador Menara">
         <div class="hotel-video"><button type="button" class="ytLite" data-id="dmtF1M-rzFk" aria-label="Play video: Grand Mogador Menara Marrakech" title="Grand Mogador Menara Marrakech" style="background-image:url('https://i.ytimg.com/vi/dmtF1M-rzFk/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="hotel-card-body">
           <div class="hotel-place">Marrakech · Morocco 🇲🇦</div>
           <h3>Grand Mogador Menara</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">February 2026 · 1 night before our Morocco tour</div>
+          <p class="hotel-review">Our soft landing after the flight from Dublin. Walkable to the medina without being in the middle of it, with beautiful Moroccan tilework, comfortable rooms and a rooftop pool Nicola immediately claimed as her own.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> The pool, the décor, comfortable rooms and a breakfast you have to consciously walk away from.</p><p><strong>✅ Our verdict</strong> We'd recommend it, especially for your first night in Marrakech.</p></div>
+          <a class="hotel-guide" href="/marrakech.html" data-cta="hotel-guide-grand-mogador-menara">Our Marrakech guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DGrand%2520Mogador%2520Menara%252C%2520Marrakech" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -356,7 +397,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Marrakech · Morocco 🇲🇦</div>
           <h3>Riad Zoraida</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">February 2026 · 2 nights after our Morocco tour</div>
+          <p class="hotel-review">A traditional Moroccan riad tucked into the medina itself, with an interior courtyard, atmospheric tilework and the sounds of the medina just outside the door. A completely different experience from a big hotel.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> The courtyard and tilework, and being right in the medina for an authentic stay.</p><p><strong>✅ Our verdict</strong> We'd recommend splitting Marrakech between a hotel on arrival and a riad like this at the end.</p></div>
+          <a class="hotel-guide" href="/marrakech.html" data-cta="hotel-guide-riad-zoraida">Our Marrakech guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DRiad%2520Zoraida%252C%2520Marrakech" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -366,7 +410,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Morocco 🇲🇦</div>
           <h3>Palm View Palace</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">February 2026 · 1 night on our Morocco tour, Ouarzazate</div>
+          <p class="hotel-review">Our overnight stop in Ouarzazate on the way back from the Sahara, as part of our organised tour. After a long, bumpy day through the desert and the Atlas Mountains, the food was a real highlight.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Really good food: fresh greens, fresh salad and fresh bread.</p><p><strong>👎 Not so keen</strong> Like the other hotels on our tour, it was dry, so bring your own bottle of wine if you'd like a drink in the evening.</p><p><strong>🌾 Gluten-free</strong> They had a whole separate menu ready for Nicola, which was brilliant.</p></div>
+          <a class="hotel-guide" href="/morocco-tour-review.html" data-cta="hotel-guide-palm-view-palace">Our Morocco tour review →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DPalm%2520View%2520Palace%252C%2520Morocco" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -376,7 +423,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Wrocław · Poland 🇵🇱</div>
           <h3>The Art Hotel</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">December 2025 · 2 nights · €189 each</div>
+          <p class="hotel-review">A stylish, welcoming four-star in Wrocław's Old Town, perfectly placed for the Christmas market and the main sights. Its location made a short and chaotic weekend far easier.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Clean, friendly staff and a brilliant central location.</p></div>
+          <a class="hotel-guide" href="/wroclaw.html" data-cta="hotel-guide-the-art-hotel">Our Wrocław guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DThe%2520Art%2520Hotel%252C%2520Wroclaw" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -386,7 +436,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Jamaica 🇯🇲</div>
           <h3>Iberostar Rosehall Suites</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">Our resort base in Montego Bay</div>
+          <p class="hotel-review">Our resort base for our trip to Jamaica, from where we explored Negril, Nine Mile, Rose Hall and more. Watch the video for a look around, and our full written review is coming soon.</p>
+          
+          <a class="hotel-guide" href="/jamaica.html" data-cta="hotel-guide-iberostar-rosehall-suites">Our Jamaica guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DIberostar%2520Rose%2520Hall%2520Suites%252C%2520Montego%2520Bay" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -396,7 +449,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Maldives 🇲🇻</div>
           <h3>Meeru Island Resort</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">2023 · 10 nights on our honeymoon · all inclusive, overwater villa</div>
+          <p class="hotel-review">One of the most memorable places we've ever stayed. Ten all-inclusive nights in an overwater villa, with excellent food, friendly staff, live entertainment every evening and loads to do: Nicola went scuba diving, while Podge took on golf, boules, pool and the all-inclusive drinks.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> The overwater villa, a private romantic beach dinner and the most spectacular sunsets we've ever seen.</p><p><strong>🌾 Gluten-free</strong> The staff surprised Nicola with a gluten-free birthday cake, a really thoughtful touch.</p><p><strong>🔁 Would we go back?</strong> Yes. We'd go back tomorrow, and we'd highly recommend it for a honeymoon or special occasion.</p></div>
+          <a class="hotel-guide" href="/maldives.html" data-cta="hotel-guide-meeru-island-resort">Our Maldives guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DMeeru%2520Maldives%2520Resort%2520Island" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -406,7 +462,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Colmar · France 🇫🇷</div>
           <h3>Grand Hotel Bristol</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">July 2026 · 3 nights · €348 each (a room each)</div>
+          <p class="hotel-review">Our base for three nights in Colmar on our Basel and Alsace trip. It actually worked out cheaper per night than either of our hotels in Basel.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Better value per night than Basel, and we enjoyed a steak dinner at the hotel.</p></div>
+          <a class="hotel-guide" href="/france/alsace.html" data-cta="hotel-guide-grand-hotel-bristol">Our Alsace guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DGrand%2520Hotel%2520Bristol%252C%2520Colmar" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -416,7 +475,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Basel · Switzerland 🇨🇭</div>
           <h3>Hotel City Inn</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">July 2026 · 1 night · €135 (economy single)</div>
+          <p class="hotel-review">A very small economy single room, right around the corner from Basel's main train station. Grand for one person for a night, and handy for the bus to Colmar the next morning.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> Good value, a clean bathroom and a brilliant location beside Basel SBB.</p><p><strong>👎 Not so keen</strong> The room was tiny: you wouldn't fit two people in it, and the view wasn't exciting.</p></div>
+          <a class="hotel-guide" href="/switzerland/basel.html" data-cta="hotel-guide-hotel-city-inn">Our Basel guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DHotel%2520City%2520Inn%252C%2520Basel" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
@@ -426,7 +488,10 @@
         <div class="hotel-card-body">
           <div class="hotel-place">Basel · Switzerland 🇨🇭</div>
           <h3>Motel One</h3>
-          <span class="hotel-tag">🎥 Video review</span>
+          <div class="hotel-meta">July 2026 · last night · about €165 with breakfast</div>
+          <p class="hotel-review">A completely different experience from our first Basel hotel: stylish, comfortable and right in the Old Town, with a nice big double bed. You also get a BaselCard at check-in, which covers public transport in the city.</p>
+          <div class="rv"><div class="rvT">The Row'd Verdict</div><p><strong>👍 What we liked</strong> A nice room, a big double bed, the Old Town location and the free BaselCard.</p><p><strong>✅ Our verdict</strong> One we absolutely loved.</p></div>
+          <a class="hotel-guide" href="/switzerland/basel.html" data-cta="hotel-guide-motel-one">Our Basel guide →</a>
           <a class="hotel-book" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fsearchresults.html%3Fss%3DMotel%2520One%2520Basel" target="_blank" rel="noopener sponsored">Check prices &amp; availability →</a>
         </div>
       </article>
