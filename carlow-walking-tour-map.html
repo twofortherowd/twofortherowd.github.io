@@ -218,7 +218,7 @@
 const stops = [
   {
     num:1, name:"Cathedral of the Assumption",
-    lat:52.8407, lng:-6.9228,
+    lat:52.83704, lng:-6.92787,
     icon:"⛪", color:"#1e4d38",
     tag:"Architecture & faith",
     desc:"The magnificent Cathedral dominates the Carlow skyline. Look closely at the pulpit — it has a story most visitors walk straight past, and one of the more remarkable hidden histories in any Irish church."
@@ -232,7 +232,7 @@ const stops = [
   },
   {
     num:3, name:"Carlow Courthouse",
-    lat:52.8403, lng:-6.9237,
+    lat:52.83914, lng:-6.93004,
     icon:"⚖️", color:"#1a3a6e",
     tag:"Architecture & law",
     desc:"One of the finest courthouse buildings in Ireland, designed by William Vitruvius Morrison. Grand, imposing and full of stories from Carlow's legal history — including some very colourful trials."
@@ -246,7 +246,7 @@ const stops = [
   },
   {
     num:5, name:"Carlow County Museum",
-    lat:52.8355, lng:-6.9218,
+    lat:52.83633, lng:-6.92819,
     icon:"🏛️", color:"#5a3e28",
     tag:"Museum",
     desc:"One of the best county museums in Ireland — punching well above its weight with archaeology, local history and stories that most guidebooks miss entirely. Better than you'd expect."
@@ -267,35 +267,35 @@ const stops = [
   },
   {
     num:8, name:"Town Hall",
-    lat:52.8378, lng:-6.9292,
+    lat:52.83775, lng:-6.93302,
     icon:"🏛️", color:"#1a3a6e",
     tag:"Civic history",
     desc:"The Town Hall building and the surrounding streetscape tell the story of how Carlow grew and changed across the centuries — from medieval market town to modern county capital."
   },
   {
     num:9, name:"Carlow Castle",
-    lat:52.8368, lng:-6.9322,
+    lat:52.83626, lng:-6.93593,
     icon:"🏰", color:"#3a2800",
     tag:"Medieval history",
     desc:"A magnificent 13th-century Norman fortress that survived 600 years of war — only to be blown up in 1814 by a doctor with gunpowder who was trying to build a lunatic asylum. One historian called him 'a ninny-pated physician'. Only the western wall and two towers remain."
   },
   {
     num:10, name:"Wellington Bridge",
-    lat:52.8362, lng:-6.9342,
+    lat:52.83676, lng:-6.93779,
     icon:"🌉", color:"#1a3a6e",
     tag:"River Barrow",
     desc:"Named after the Duke of Wellington, this bridge over the River Barrow has been a strategic crossing point for centuries. A brilliant vantage point for the castle ruins and the Barrow beyond."
   },
   {
     num:11, name:"Poor Clares Monastery",
-    lat:52.8355, lng:-6.9358,
+    lat:52.83628, lng:-6.94015,
     icon:"🙏", color:"#1e4d38",
     tag:"Religious history",
     desc:"The Poor Clares have been part of Carlow's story for generations. Their presence in the town is one of the quieter but more moving chapters in the county's history."
   },
   {
     num:12, name:"Corcoran's Bar",
-    lat:52.8358, lng:-6.9348,
+    lat:52.83671, lng:-6.93675,
     icon:"🍺", color:"#7a4a00",
     tag:"Est. 1768 — oldest bar in Carlow",
     desc:"Established 1768 — Carlow's oldest original bar. Victorian hand-carved mahogany and ebony, old-world atmosphere and a pint of Carlow's own O'Hara's craft beer. The perfect ending to 90 minutes of history."
@@ -345,12 +345,13 @@ function closeInfo(){
 }
 
 map=L.map('map',{zoomControl:true}).setView([52.8380,-6.9285],16);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{
-  attribution:'© <a href="https://openstreetmap.org">OpenStreetMap</a> © <a href="https://carto.com">CARTO</a>',
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   maxZoom:19
 }).addTo(map);
 
 const coords=stops.map(s=>[s.lat,s.lng]);
+map.fitBounds(L.latLngBounds(coords),{padding:[40,40]});
 L.polyline(coords,{color:'#2d6a4f',weight:3.5,opacity:.75,dashArray:'8,6'}).addTo(map);
 
 stops.forEach((s,i)=>{
