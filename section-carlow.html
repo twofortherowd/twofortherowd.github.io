@@ -1,4 +1,22 @@
-<style>.ytLite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}.ytLite .ytPlay{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:rgba(220,0,0,.92);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease}.ytLite .ytPlay::after{content:"";position:absolute;left:25px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}.ytLite:hover .ytPlay,.ytLite:focus-visible .ytPlay{transform:scale(1.08)}</style>
+<style>.ytLite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}.ytLite .ytPlay{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:rgba(220,0,0,.92);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease}.ytLite .ytPlay::after{content:"";position:absolute;left:25px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}.ytLite:hover .ytPlay,.ytLite:focus-visible .ytPlay{transform:scale(1.08)}
+  #carlow-page .itin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  #carlow-page .itin-card,#carlow-page .xl-card{background:#fff;border:1px solid var(--car-border);border-radius:20px;padding:22px;box-shadow:var(--car-shadow);}
+  #carlow-page .itin-card h3{margin:4px 0 8px;}
+  #carlow-page .itin-time{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--car-green-2);}
+  #carlow-page .itin-card ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--car-soft);}
+  #carlow-page .itin-card li{margin-bottom:6px;}
+  #carlow-page .itin-card a,#carlow-page .xl-card a{color:var(--car-green);font-weight:700;}
+  #carlow-page .itin-note{font-size:12.5px;color:var(--car-soft);margin:10px 0 0;}
+  #carlow-page .collab-card{margin-top:18px;border-radius:22px;padding:28px;background:linear-gradient(135deg,#183f34,#2d6a4f);color:#fff;box-shadow:var(--car-shadow);}
+  #carlow-page .collab-card h2{color:#fff;margin-bottom:8px;}
+  #carlow-page .collab-card p{color:rgba(255,255,255,.88);max-width:760px;}
+  #carlow-page .xl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  #carlow-page .xl-card{padding:18px;text-decoration:none;color:inherit;display:block;}
+  #carlow-page .xl-card strong{display:block;font-size:14px;margin:4px 0 3px;color:var(--car-green);}
+  #carlow-page .xl-card span{font-size:12.5px;color:var(--car-soft);}
+  @media(max-width:820px){#carlow-page .itin-grid{grid-template-columns:1fr;}#carlow-page .xl-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:480px){#carlow-page .xl-grid{grid-template-columns:1fr;}#carlow-page .collab-card{padding:22px 18px;}}
+</style>
 
 <style>
   /* ─────────────────────────────────────────────
@@ -316,17 +334,17 @@
 <div id="carlow-page">
   <div class="carlow-wrap">
 
-    <div class="carlow-hero">
+    <div class="carlow-hero" data-section="Carlow: hero">
       <div>
         <div class="carlow-kicker">🇮🇪 County Carlow · we're from here</div>
         <h1>County Carlow
           <em>big stories from one of Ireland's smallest counties</em>
         </h1>
-        <p>We're Nicola and Pádraig and this is home. Carlow has Walt Disney family roots, a man who died at Custer's Last Stand, 22 saints from one tiny corner of the county, a castle blown up by a doctor and the largest megalithic capstone in Europe sitting in a field just outside town. We've made 26 short films because most people have no idea how much history is packed in here.</p>
+        <p>We're Nicola and Pádraig and this is home. Carlow has Walt Disney family roots, a man who died at Custer's Last Stand, 22 saints from one tiny corner of the county, a castle blown up by a doctor and what's believed to be the largest capstone of its kind in Europe, sitting in a field just outside town. We've made 26 short films because most people have no idea how much history is packed in here.</p>
 
         <div class="hero-actions">
           <a class="car-btn gold" href="https://www.youtube.com/playlist?list=PLYNbdtE1Ksfo" target="_blank" rel="noopener" onclick="fbq('track','ViewContent');">▶️ Watch all 26 films →</a>
-          <a class="car-btn white" href="/carlow.html" target="_blank" rel="noopener">See the full Carlow history guide →</a>
+          <a class="car-btn white" href="/carlow.html" target="_blank" rel="noopener" data-cta="carlow-hero-guide">See the full Carlow history guide →</a>
         </div>
       </div>
     </div>
@@ -343,7 +361,7 @@
       <p>A proper local-history walk with the stories we think make Carlow worth stopping for.</p>
     </div>
 
-    <div class="tour-card">
+    <div class="tour-card" data-section="Carlow: walking tour">
       <div class="badge-row">
         <span class="car-badge gold">🚶 Walking Tour</span>
         <span class="car-badge">👥 Private groups only</span>
@@ -351,18 +369,19 @@
       </div>
 
       <h3>90 minutes of Carlow stories nobody else is telling</h3>
-      <p>Nicola is a <strong>fully accredited Irish tour guide</strong> who has called Carlow home for over 20 years. Hear about the castle blown up by a doctor with gunpowder, the execution site of an 18th-century serial killer and the saint who gave his name to a Dutch city — finishing with a well-earned pint of Carlow's own O'Hara's craft beer.</p>
+      <p>Nicola is a <strong>fully accredited Irish tour guide</strong> who has called Carlow home for over 20 years. Hear about the castle blown up by a doctor with gunpowder, the spot where Lucinda Sly was hanged in 1835 for her husband's murder and the saint who gave his name to a Dutch city — finishing with a well-earned pint of Carlow's own O'Hara's craft beer.</p>
 
       <div class="tour-strip">
         <span class="tour-detail">⏱️ 90 minutes</span>
         <span class="tour-detail">👥 Private groups only</span>
         <span class="tour-detail">🏅 Fully accredited guide</span>
+        <span class="tour-detail">📅 Dates by arrangement</span>
         <span class="tour-detail">💬 Enquire for pricing</span>
       </div>
 
       <div class="hero-actions">
-        <a class="car-btn green" href="mailto:twofortherowd@gmail.com?subject=Carlow%20Walking%20Tour%20Enquiry">📧 Enquire about booking →</a>
-        <a class="car-btn outline" href="/carlow.html#tour" target="_blank" rel="noopener">See the full route & map →</a>
+        <a class="car-btn green" href="mailto:twofortherowd@gmail.com?subject=Carlow%20Walking%20Tour%20Enquiry" data-cta="carlow-tour-enquiry">📧 Enquire about booking →</a>
+        <a class="car-btn outline" href="/carlow.html#tour" target="_blank" rel="noopener" data-cta="carlow-tour-route">See the full route & map →</a>
       </div>
     </div>
 
@@ -386,7 +405,7 @@
 
       <article class="film-card">
         <div class="film-video"><button type="button" class="ytLite" data-id="O_xKF3tKyq4" aria-label="Play video: Lucinda Sly Carlow" title="Lucinda Sly Carlow" style="background-image:url('https://i.ytimg.com/vi/O_xKF3tKyq4/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
-        <div class="film-copy"><h3>Lucinda Sly — Carlow's Notorious 18th-Century Killer</h3></div>
+        <div class="film-copy"><h3>Lucinda Sly — Hanged in Carlow in 1835</h3></div>
       </article>
 
       <article class="film-card">
@@ -406,13 +425,52 @@
 
     </div>
 
+
+    <div class="carlow-section">
+      <div class="carlow-eyebrow">Plan your visit</div>
+      <h2>Carlow in half a day, a day or a weekend</h2>
+      <p>Suggested routes from a local tour guide, built around the places in our films and history guide.</p>
+    </div>
+    <div class="itin-grid" data-section="Carlow: itineraries">
+      <div class="itin-card">
+        <div class="itin-time">⏱️ Half a day</div>
+        <h3>Carlow town on foot</h3>
+        <ol>
+          <li>Carlow Castle, the one a doctor blew up in 1814</li>
+          <li>The Cathedral of the Assumption</li>
+          <li>Carlow County Museum, better than you'd expect</li>
+          <li>Coffee at <a href="/#brew" data-cta="carlow-itin-brew">one of our Carlow café picks</a></li>
+        </ol>
+      </div>
+      <div class="itin-card">
+        <div class="itin-time">🗓️ One day</div>
+        <h3>Town, dolmen and Duckett's Grove</h3>
+        <ol>
+          <li>The half-day town route in the morning</li>
+          <li>Brownshill Dolmen, 3 km east of town</li>
+          <li>Duckett's Grove, the burnt-out Gothic mansion</li>
+          <li>A pint of Carlow's own O'Hara's to finish</li>
+        </ol>
+      </div>
+      <div class="itin-card">
+        <div class="itin-time">🏡 A weekend</div>
+        <h3>Town, countryside and castles</h3>
+        <ol>
+          <li>Day one: the one-day route above</li>
+          <li>Day two: Huntington Castle in Clonegal</li>
+          <li>An Gairdín Beo, the living garden in Carlow town</li>
+          <li>Stay at one of the hotels below</li>
+        </ol>
+      </div>
+    </div>
+    <p class="itin-note">You'll want a car for the dolmen, Duckett's Grove and Huntington Castle. Check opening times before you go. Want the stories as well? <a href="mailto:twofortherowd@gmail.com?subject=Carlow%20Walking%20Tour%20Enquiry" data-cta="carlow-itin-tour">Ask about a private walking tour</a>.</p>
     <div class="carlow-section">
       <div class="carlow-eyebrow">Stay a little longer</div>
       <h2>Where to stay in Carlow</h2>
-      <p>Two practical options if you're turning the town or county into an overnight stop.</p>
+      <p>Two practical options if you're turning the town or county into an overnight stop. For the hotels we've reviewed after our own stays, see <a href="/#hotel" data-cta="carlow-hotel-stays">Hotel Stays</a>.</p>
     </div>
 
-    <div class="hotel-grid">
+    <div class="hotel-grid" data-section="Carlow: where to stay">
 
       <div class="hotel-card">
         <div style="font-size:28px;margin-bottom:8px;">🏨</div>
@@ -432,10 +490,32 @@
 
     </div>
 
-    <div class="carlow-cta">
+
+    <div class="carlow-section">
+      <div class="carlow-eyebrow">More from us</div>
+      <h2>Keep exploring</h2>
+    </div>
+    <div class="xl-grid" data-section="Carlow: keep exploring">
+      <a class="xl-card" href="/#brew" data-cta="carlow-xl-brew">☕<strong>Carlow cafés</strong><span>Our Brew for Two reviews, with gluten-free ratings</span></a>
+      <a class="xl-card" href="/haunted-ireland.html" data-cta="carlow-xl-haunted">👻<strong>Haunted Ireland</strong><span>Ghost stories, folklore and darker history</span></a>
+      <a class="xl-card" href="/ireland-road-trip-guides.html" data-cta="carlow-xl-guides">🚗<strong>Ireland road trip guides</strong><span>Printable itineraries from €7.37</span></a>
+      <a class="xl-card" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="carlow-xl-newsletter">💌<strong>Our newsletter</strong><span>New Irish finds and travel tips by email</span></a>
+    </div>
+
+    <div class="collab-card" data-section="Carlow: work with us">
+      <div class="carlow-eyebrow" style="color:#f4d984;">For Carlow businesses</div>
+      <h2>Putting Carlow on the map</h2>
+      <p>We're locals with a growing library of Carlow films. We work with hotels, cafés, heritage sites, gardens, festivals and tourism organisations on honest video, photography and written features, with 774,000+ views across our channels. Packages start from €150.</p>
+      <div class="hero-actions">
+        <a class="car-btn gold" href="/#work" data-cta="carlow-collab-work">Work with us →</a>
+        <a class="car-btn white" href="mailto:twofortherowd@gmail.com?subject=Carlow%20Collaboration" data-cta="carlow-collab-email">📧 Get in touch</a>
+        <a class="car-btn white" href="/media/two-for-the-rowd-media-kit.pdf" data-cta="carlow-collab-mediakit">View our media kit</a>
+      </div>
+    </div>
+    <div class="carlow-cta" data-section="Carlow: playlist">
       <h2>There's a lot more where that came from</h2>
       <p>Six more films on the full guide, including the doctor who blew up Carlow Castle, Duckett's Grove and Browne's Hill Dolmen — plus the full walking route and interactive map.</p>
-      <p><strong>Watch all 26 right here</strong> — press play, then skip through with the playlist button.</p>
+      <p><strong>Watch the full playlist right here</strong> — press play, then skip through with the playlist button.</p>
       <div class="carlow-playlist"><iframe loading="lazy" src="https://www.youtube.com/embed/videoseries?list=PLYNbdtE1Ksfo" title="Two for the Row'd — Carlow videos playlist" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
       <div class="hero-actions" style="justify-content:center;">
