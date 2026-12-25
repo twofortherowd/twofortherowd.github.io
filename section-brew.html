@@ -1,4 +1,28 @@
-<style>.ytLite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}.ytLite .ytPlay{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:rgba(220,0,0,.92);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease}.ytLite .ytPlay::after{content:"";position:absolute;left:25px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}.ytLite:hover .ytPlay,.ytLite:focus-visible .ytPlay{transform:scale(1.08)}</style>
+<style>.ytLite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}.ytLite .ytPlay{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:rgba(220,0,0,.92);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s ease}.ytLite .ytPlay::after{content:"";position:absolute;left:25px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}.ytLite:hover .ytPlay,.ytLite:focus-visible .ytPlay{transform:scale(1.08)}
+  #brew-page [hidden]{display:none!important;}
+  #brew-page button.pick{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;transition:transform .15s ease;}
+  #brew-page button.pick:hover{transform:translateY(-2px)}
+  #brew-page .pickGo{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:#a46020;}
+  #brew-page .brew-filter{margin:30px 0 4px;}
+  #brew-page .brew-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  #brew-page .brew-chip{font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--brew-border);background:#fff;color:#2a1b14;cursor:pointer;}
+  #brew-page .brew-chip.on{background:#2a1b14;color:#f1d3a6;border-color:#2a1b14;}
+  #brew-page .brew-count{font-size:13px;color:var(--brew-soft);margin:8px 0 0;}
+  #brew-page .brew-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;font-weight:800;}
+  #brew-page .brew-links a{color:#a46020;text-decoration:none;}
+  #brew-page .brew-links a:hover{text-decoration:underline;}
+  #brew-page .brew-collab{margin-top:18px;border-radius:22px;padding:28px;background:linear-gradient(145deg,#fffdf9,#f3e4d2);border:1px solid var(--brew-border);box-shadow:var(--brew-shadow);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;}
+  #brew-page .brew-collab h2{margin-bottom:8px;}
+  #brew-page .brew-collab p{color:var(--brew-soft);font-size:14px;}
+  #brew-page .brew-small{font-size:12.5px!important;}
+  #brew-page .brew-collab-btns{display:flex;flex-direction:column;gap:9px;}
+  #brew-page .brew-btn.ghost{background:#fff;border:1px solid var(--brew-border);}
+  #brew-page .brew-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;}
+  #brew-page .brew-mini{background:#fff;border:1px solid var(--brew-border);border-radius:20px;padding:22px;box-shadow:var(--brew-shadow);}
+  #brew-page .brew-mini h3{margin:0 0 6px;}
+  #brew-page .brew-mini p{font-size:13.5px;color:var(--brew-soft);margin:0 0 14px;}
+  @media(max-width:700px){#brew-page .brew-collab,#brew-page .brew-extra{grid-template-columns:1fr;}#brew-page .brew-collab{padding:22px 18px;}}
+</style>
 
 <style>
   /* ─────────────────────────────────────────────
@@ -303,7 +327,7 @@
     </div>
 
     <div class="brew-proof">
-      <div class="proof"><strong>17 cafés</strong><span>reviewed so far</span></div>
+      <div class="proof"><strong>18 cafés</strong><span>reviewed so far</span></div>
       <div class="proof"><strong>5-star favourites</strong><span>we'd genuinely go back to</span></div>
       <div class="proof"><strong>GF ratings</strong><span>because “gluten-free” needs proper checking</span></div>
     </div>
@@ -315,216 +339,251 @@
     </div>
 
     <div class="quick-picks">
-      <div class="pick">
+      <button type="button" class="pick" data-jump="cafe-johnstown" data-cta="brew-quickpick-johnstown">
         <div class="icon">🌾</div>
         <strong>Best for gluten-free treats</strong>
         <p>Johnstown Garden Centre, Naas — 5-star coffee plus genuinely good GF options.</p>
-      </div>
-      <div class="pick">
+      <span class="pickGo">See the review ↓</span></button>
+      <button type="button" class="pick" data-jump="cafe-wandering-donkey" data-cta="brew-quickpick-wandering-donkey">
         <div class="icon">☕</div>
         <strong>Best coffee in Carlow</strong>
         <p>The Wandering Donkey — 5/5 coffee and our top town-centre coffee pick.</p>
-      </div>
-      <div class="pick">
+      <span class="pickGo">See the review ↓</span></button>
+      <button type="button" class="pick" data-jump="cafe-tower-and-bean" data-cta="brew-quickpick-tower-and-bean">
         <div class="icon">🗺️</div>
         <strong>Best hidden gem</strong>
         <p>Tower and Bean, Timahoe — the kind of little stop you remember afterwards.</p>
-      </div>
+      <span class="pickGo">See the review ↓</span></button>
     </div>
 
-    <div class="brew-section">
+
+    <div class="brew-filter" role="toolbar" aria-label="Filter cafés">
+      <div class="brew-eyebrow" style="margin-bottom:8px;">Find your next coffee stop</div>
+      <div class="brew-chips">
+        <button type="button" class="brew-chip on" data-f="all" data-cta="brew-filter-all">All cafés</button>
+        <button type="button" class="brew-chip" data-f="carlow" data-cta="brew-filter-carlow">Carlow</button>
+        <button type="button" class="brew-chip" data-f="laois" data-cta="brew-filter-laois">Laois</button>
+        <button type="button" class="brew-chip" data-f="kildare" data-cta="brew-filter-kildare">Kildare</button>
+        <button type="button" class="brew-chip" data-f="kilkenny" data-cta="brew-filter-kilkenny">Kilkenny</button>
+        <button type="button" class="brew-chip" data-f="wexford" data-cta="brew-filter-wexford">Wexford</button>
+        <button type="button" class="brew-chip" data-f="offaly" data-cta="brew-filter-offaly">Offaly</button>
+        <button type="button" class="brew-chip" data-f="abroad" data-cta="brew-filter-abroad">Abroad</button>
+        <button type="button" class="brew-chip" data-f="five" data-cta="brew-filter-five">☕ 5-star coffee</button>
+        <button type="button" class="brew-chip" data-f="gf" data-cta="brew-filter-gf">🌾 Gluten-free options</button>
+      </div>
+      <p class="brew-count" aria-live="polite"></p>
+    </div>
+    <div class="brew-section" data-group="irl">
       <div class="brew-eyebrow">Ireland</div>
       <h2>Carlow, Laois, Kildare, Kilkenny, Wexford & beyond</h2>
       <p>Every café below is somewhere we've actually stopped, ordered and reviewed ourselves.</p>
     </div>
 
-    <div class="brew-grid">
+    <div class="brew-grid" data-grid="irl">
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="LJuH3nCk-wo" aria-label="Play video: Xpresso Drive Thru Carlow" title="Xpresso Drive Thru Carlow" style="background-image:url('https://i.ytimg.com/vi/LJuH3nCk-wo/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-xpresso" data-filters="carlow gf" data-section="Brew for Two: Xpresso Drive Thru" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-xpresso" data-id="LJuH3nCk-wo" aria-label="Play video: Xpresso Drive Thru Carlow" title="Xpresso Drive Thru Carlow" style="background-image:url('https://i.ytimg.com/vi/LJuH3nCk-wo/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Carlow Town</div>
           <h3>Xpresso Drive Thru</h3>
           <p>One of our top picks for genuinely good gluten-free treats and a very handy stop if you're passing through Carlow.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Xpresso%20Drive%20Thru%20Carlow" target="_blank" rel="noopener" data-cta="brew-directions-xpresso">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-xpresso">Our Carlow guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="tVcyL096Tt0" aria-label="Play video: Stradbally Fayre Laois" title="Stradbally Fayre Laois" style="background-image:url('https://i.ytimg.com/vi/tVcyL096Tt0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-stradbally-fayre" data-filters="laois five gf" data-section="Brew for Two: Stradbally Fayre" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-stradbally-fayre" data-id="tVcyL096Tt0" aria-label="Play video: Stradbally Fayre Laois" title="Stradbally Fayre Laois" style="background-image:url('https://i.ytimg.com/vi/tVcyL096Tt0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Stradbally · Co. Laois</div>
           <h3>Stradbally Fayre</h3>
           <p>A full 5-star coffee rating plus gluten-free treats — an easy recommendation if you're around Stradbally.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Stradbally%20Fayre%20Stradbally%20Laois" target="_blank" rel="noopener" data-cta="brew-directions-stradbally-fayre">📍 Directions</a><a href="/laois.html" data-cta="brew-guide-stradbally-fayre">Our Laois guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="l-8KEQGANAM" aria-label="Play video: The Wandering Elk Portlaoise" title="The Wandering Elk Portlaoise" style="background-image:url('https://i.ytimg.com/vi/l-8KEQGANAM/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-wandering-elk" data-filters="laois five gf" data-section="Brew for Two: The Wandering Elk" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-wandering-elk" data-id="l-8KEQGANAM" aria-label="Play video: The Wandering Elk Portlaoise" title="The Wandering Elk Portlaoise" style="background-image:url('https://i.ytimg.com/vi/l-8KEQGANAM/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Portlaoise · Co. Laois</div>
           <h3>The Wandering Elk</h3>
           <p>A 5-star coffee stop with gluten-free options and one of our strongest recommendations in Laois.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Wandering%20Elk%20Portlaoise" target="_blank" rel="noopener" data-cta="brew-directions-wandering-elk">📍 Directions</a><a href="/laois.html" data-cta="brew-guide-wandering-elk">Our Laois guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="55HaqI-MEwY" aria-label="Play video: The Wandering Donkey Carlow" title="The Wandering Donkey Carlow" style="background-image:url('https://i.ytimg.com/vi/55HaqI-MEwY/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-wandering-donkey" data-filters="carlow five" data-section="Brew for Two: The Wandering Donkey" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-wandering-donkey" data-id="55HaqI-MEwY" aria-label="Play video: The Wandering Donkey Carlow" title="The Wandering Donkey Carlow" style="background-image:url('https://i.ytimg.com/vi/55HaqI-MEwY/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Carlow Town</div>
           <h3>The Wandering Donkey</h3>
           <p>Our top coffee recommendation in Carlow town. Five stars for the coffee, though it's not the strongest option if you need GF treats.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Wandering%20Donkey%20Carlow" target="_blank" rel="noopener" data-cta="brew-directions-wandering-donkey">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-wandering-donkey">Our Carlow guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="NlIOzfw6ISQ" aria-label="Play video: Bewley's Barack Obama Plaza" title="Bewley's Barack Obama Plaza" style="background-image:url('https://i.ytimg.com/vi/NlIOzfw6ISQ/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-bewleys-obama-plaza" data-filters="offaly gf" data-section="Brew for Two: Bewley's, Barack Obama Plaza" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-bewleys-obama-plaza" data-id="NlIOzfw6ISQ" aria-label="Play video: Bewley's Barack Obama Plaza" title="Bewley's Barack Obama Plaza" style="background-image:url('https://i.ytimg.com/vi/NlIOzfw6ISQ/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Moneygall · Co. Offaly</div>
           <h3>Bewley's, Barack Obama Plaza</h3>
           <p>Useful for a motorway stop with gluten-free options, though the coffee lands at 3/5 compared with some of the independents here.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bewley%27s%20Barack%20Obama%20Plaza%20Moneygall" target="_blank" rel="noopener" data-cta="brew-directions-bewleys-obama-plaza">📍 Directions</a><a href="/offaly.html" data-cta="brew-guide-bewleys-obama-plaza">Our Offaly guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="ZNh8SdVvDIw" aria-label="Play video: Rath's Carlow" title="Rath's Carlow" style="background-image:url('https://i.ytimg.com/vi/ZNh8SdVvDIw/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-raths" data-filters="carlow gf" data-section="Brew for Two: Rath's" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-raths" data-id="ZNh8SdVvDIw" aria-label="Play video: Rath's Carlow" title="Rath's Carlow" style="background-image:url('https://i.ytimg.com/vi/ZNh8SdVvDIw/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Carlow Town</div>
           <h3>Rath's</h3>
           <p>A reliable everyday town-centre option with 4/5 coffee and gluten-free treats available.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rath%27s%20caf%C3%A9%20Carlow" target="_blank" rel="noopener" data-cta="brew-directions-raths">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-raths">Our Carlow guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="DXbuO4l9rL0" aria-label="Play video: Costa Coffee Portlaoise" title="Costa Coffee Portlaoise" style="background-image:url('https://i.ytimg.com/vi/DXbuO4l9rL0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-costa-portlaoise" data-filters="laois" data-section="Brew for Two: Costa Coffee" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-costa-portlaoise" data-id="DXbuO4l9rL0" aria-label="Play video: Costa Coffee Portlaoise" title="Costa Coffee Portlaoise" style="background-image:url('https://i.ytimg.com/vi/DXbuO4l9rL0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Portlaoise · Co. Laois</div>
           <h3>Costa Coffee</h3>
           <p>Three stars for the coffee. We didn't find confirmed gluten-free treat options on our visit, so we'd check ahead if that's important to you.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Costa%20Coffee%20Portlaoise" target="_blank" rel="noopener" data-cta="brew-directions-costa-portlaoise">📍 Directions</a><a href="/laois.html" data-cta="brew-guide-costa-portlaoise">Our Laois guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="sI1YIwB4upg" aria-label="Play video: Tower and Bean Timahoe" title="Tower and Bean Timahoe" style="background-image:url('https://i.ytimg.com/vi/sI1YIwB4upg/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-tower-and-bean" data-filters="laois five" data-section="Brew for Two: Tower and Bean" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-tower-and-bean" data-id="sI1YIwB4upg" aria-label="Play video: Tower and Bean Timahoe" title="Tower and Bean Timahoe" style="background-image:url('https://i.ytimg.com/vi/sI1YIwB4upg/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Timahoe · Co. Laois</div>
           <h3>Tower and Bean</h3>
           <p>A proper hidden-gem coffee stop and one of our favourites in Laois. Full 5 stars for the coffee.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tower%20and%20Bean%20Timahoe" target="_blank" rel="noopener" data-cta="brew-directions-tower-and-bean">📍 Directions</a><a href="/laois.html" data-cta="brew-guide-tower-and-bean">Our Laois guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="4Qd2pI6f824" aria-label="Play video: Third Space Mountain View Markets Kilkenny" title="Third Space Mountain View Markets Kilkenny" style="background-image:url('https://i.ytimg.com/vi/4Qd2pI6f824/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-third-space" data-filters="kilkenny five" data-section="Brew for Two: Third Space" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-third-space" data-id="4Qd2pI6f824" aria-label="Play video: Third Space Mountain View Markets Kilkenny" title="Third Space Mountain View Markets Kilkenny" style="background-image:url('https://i.ytimg.com/vi/4Qd2pI6f824/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Mountain View Markets · Co. Kilkenny</div>
           <h3>Third Space</h3>
           <p>Five-star coffee and a great combined stop with Mountain View Markets, though it wasn't a strong GF-treat option when we visited.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Third%20Space%20Mountain%20View%20Markets%20Kilkenny" target="_blank" rel="noopener" data-cta="brew-directions-third-space">📍 Directions</a><a href="/kilkenny.html" data-cta="brew-guide-third-space">Our Kilkenny guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="EL31fuenyd8" aria-label="Play video: Johnstown Garden Centre Naas" title="Johnstown Garden Centre Naas" style="background-image:url('https://i.ytimg.com/vi/EL31fuenyd8/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-johnstown" data-filters="kildare five gf" data-section="Brew for Two: Johnstown Garden Centre" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-johnstown" data-id="EL31fuenyd8" aria-label="Play video: Johnstown Garden Centre Naas" title="Johnstown Garden Centre Naas" style="background-image:url('https://i.ytimg.com/vi/EL31fuenyd8/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Naas · Co. Kildare</div>
           <h3>Johnstown Garden Centre</h3>
           <p>One of the best all-round stops we've reviewed: full 5-star coffee and genuinely good gluten-free treats.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Johnstown%20Garden%20Centre%20Naas" target="_blank" rel="noopener" data-cta="brew-directions-johnstown">📍 Directions</a><a href="/kildare.html" data-cta="brew-guide-johnstown">Our Kildare guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="rOzahPzcJjU" aria-label="Play video: Shankill Castle Kilkenny" title="Shankill Castle Kilkenny" style="background-image:url('https://i.ytimg.com/vi/rOzahPzcJjU/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-shankill-castle" data-filters="kilkenny five" data-section="Brew for Two: Shankill Castle Café" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-shankill-castle" data-id="rOzahPzcJjU" aria-label="Play video: Shankill Castle Kilkenny" title="Shankill Castle Kilkenny" style="background-image:url('https://i.ytimg.com/vi/rOzahPzcJjU/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Paulstown · Co. Kilkenny</div>
           <h3>Shankill Castle Café</h3>
           <p>Five-star coffee and a lovely stop to combine with the castle gardens, though not one we'd choose specifically for GF treats.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shankill%20Castle%20Paulstown" target="_blank" rel="noopener" data-cta="brew-directions-shankill-castle">📍 Directions</a><a href="/kilkenny.html" data-cta="brew-guide-shankill-castle">Our Kilkenny guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="qtC6DFnmQ2w" aria-label="Play video: Doyle's Parlour Carlow" title="Doyle's Parlour Carlow" style="background-image:url('https://i.ytimg.com/vi/qtC6DFnmQ2w/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-doyles-parlour" data-filters="carlow" data-section="Brew for Two: Doyle's Parlour" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-doyles-parlour" data-id="qtC6DFnmQ2w" aria-label="Play video: Doyle's Parlour Carlow" title="Doyle's Parlour Carlow" style="background-image:url('https://i.ytimg.com/vi/qtC6DFnmQ2w/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Carlow</div>
           <h3>Doyle's Parlour</h3>
           <p>A newer Brew for Two stop in Carlow. Watch our short review for the full coffee-and-craic verdict.</p>
           <div class="brew-tags"><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Doyle%27s%20Parlour%20Carlow" target="_blank" rel="noopener" data-cta="brew-directions-doyles-parlour">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-doyles-parlour">Our Carlow guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="9w-Ju_W591c" aria-label="Play video: Wildflower Tea Rooms Kilkenny" title="Wildflower Tea Rooms Kilkenny" style="background-image:url('https://i.ytimg.com/vi/9w-Ju_W591c/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-wildflower" data-filters="kilkenny" data-section="Brew for Two: Wildflower Tea Rooms" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-wildflower" data-id="9w-Ju_W591c" aria-label="Play video: Wildflower Tea Rooms Kilkenny" title="Wildflower Tea Rooms Kilkenny" style="background-image:url('https://i.ytimg.com/vi/9w-Ju_W591c/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Kilkenny</div>
           <h3>Wildflower Tea Rooms</h3>
           <p>A lovely Kilkenny stop now added to Brew for Two. Our short review has the full first-hand verdict.</p>
           <div class="brew-tags"><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wildflower%20Tea%20Rooms%20Kilkenny" target="_blank" rel="noopener" data-cta="brew-directions-wildflower">📍 Directions</a><a href="/kilkenny.html" data-cta="brew-guide-wildflower">Our Kilkenny guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="sAb0p6ib9co" aria-label="Play video: Wells House Wexford" title="Wells House Wexford" style="background-image:url('https://i.ytimg.com/vi/sAb0p6ib9co/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-wells-house" data-filters="wexford" data-section="Brew for Two: Wells House" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-wells-house" data-id="sAb0p6ib9co" aria-label="Play video: Wells House Wexford" title="Wells House Wexford" style="background-image:url('https://i.ytimg.com/vi/sAb0p6ib9co/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Co. Wexford</div>
           <h3>Wells House</h3>
           <p>One of our Wexford café stops, with the review filmed on location. Watch the short for our take on the coffee stop.</p>
           <div class="brew-tags"><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Wells%20House%20and%20Gardens%20Wexford" target="_blank" rel="noopener" data-cta="brew-directions-wells-house">📍 Directions</a><a href="/wexford.html" data-cta="brew-guide-wells-house">Our Wexford guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="sIvHfCugCa0" aria-label="Play video: Huntington Castle cafe review" title="Huntington Castle cafe review" style="background-image:url('https://i.ytimg.com/vi/sIvHfCugCa0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-huntington-castle" data-filters="carlow" data-section="Brew for Two: Huntington Castle" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-huntington-castle" data-id="sIvHfCugCa0" aria-label="Play video: Huntington Castle cafe review" title="Huntington Castle cafe review" style="background-image:url('https://i.ytimg.com/vi/sIvHfCugCa0/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Clonegal · Co. Carlow</div>
           <h3>Huntington Castle</h3>
           <p>A castle-and-coffee combination in Clonegal. Our short review covers the stop as part of a day out at Huntington Castle.</p>
           <div class="brew-tags"><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Huntington%20Castle%20Clonegal" target="_blank" rel="noopener" data-cta="brew-directions-huntington-castle">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-huntington-castle">Our Carlow guide →</a></div>
         </div>
       </article>
 
-      <article class="brew-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="Qjy7zeq95TU" aria-label="Play video: Waterlilies Carlow" title="Waterlilies Carlow" style="background-image:url('https://i.ytimg.com/vi/Qjy7zeq95TU/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-waterlilies" data-filters="carlow" data-section="Brew for Two: Waterlilies" class="brew-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-waterlilies" data-id="Qjy7zeq95TU" aria-label="Play video: Waterlilies Carlow" title="Waterlilies Carlow" style="background-image:url('https://i.ytimg.com/vi/Qjy7zeq95TU/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Carlow</div>
           <h3>Waterlilies</h3>
           <p>Another Carlow addition to the Brew for Two list. Watch our short review for the full first-hand verdict.</p>
           <div class="brew-tags"><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Waterlilies%20caf%C3%A9%20Carlow" target="_blank" rel="noopener" data-cta="brew-directions-waterlilies">📍 Directions</a><a href="/carlow.html" data-cta="brew-guide-waterlilies">Our Carlow guide →</a></div>
         </div>
       </article>
 
     </div>
 
-    <div class="brew-section">
+    <div class="brew-section" data-group="abr">
       <div class="brew-eyebrow">Further afield</div>
       <h2>Brew for Two abroad</h2>
       <p>Because apparently we can't go on holidays without reviewing the coffee either.</p>
     </div>
 
-    <div class="brew-grid">
-      <article class="brew-card abroad-card">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="Yf0kLJYxkPs" aria-label="Play video: Sand Coffee Marrakech" title="Sand Coffee Marrakech" style="background-image:url('https://i.ytimg.com/vi/Yf0kLJYxkPs/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+    <div class="brew-grid" data-grid="abr">
+      <article id="cafe-sand-coffee" data-filters="abroad five" data-section="Brew for Two: Sand Coffee" class="brew-card abroad-card">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-sand-coffee" data-id="Yf0kLJYxkPs" aria-label="Play video: Sand Coffee Marrakech" title="Sand Coffee Marrakech" style="background-image:url('https://i.ytimg.com/vi/Yf0kLJYxkPs/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">Marrakech Medina · Morocco 🇲🇦</div>
           <h3>Sand Coffee</h3>
           <p>A standout coffee stop in the medina and a full 5-star rating from us — very welcome after a few hours in the souks.</p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sand%20Coffee%20Marrakech%20medina" target="_blank" rel="noopener" data-cta="brew-directions-sand-coffee">📍 Directions</a><a href="/marrakech.html" data-cta="brew-guide-sand-coffee">Our Marrakech guide →</a></div>
         </div>
       </article>
-      <article class="brew-card abroad-card" data-release="2026-11-07T20:00:00">
-        <div class="brew-video"><button type="button" class="ytLite" data-id="B_tdqjEHdWo" aria-label="Play video: Fab4 Café The Beatles Story Liverpool" title="Fab4 Café The Beatles Story Liverpool" style="background-image:url('https://i.ytimg.com/vi/B_tdqjEHdWo/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
+      <article id="cafe-fab4" data-filters="abroad five gf" data-section="Brew for Two: Fab4 Café" class="brew-card abroad-card" data-release="2026-11-07T20:00:00">
+        <div class="brew-video"><button type="button" class="ytLite" data-cta="brew-video-fab4" data-id="B_tdqjEHdWo" aria-label="Play video: Fab4 Café The Beatles Story Liverpool" title="Fab4 Café The Beatles Story Liverpool" style="background-image:url('https://i.ytimg.com/vi/B_tdqjEHdWo/hqdefault.jpg')"><span class="ytPlay" aria-hidden="true"></span></button></div>
         <div class="brew-card-body">
           <div class="brew-place">The Beatles Story, Royal Albert Dock · Liverpool 🇬🇧</div>
           <h3>Fab4 Café</h3>
-          <p>All you need is love… and a good cuppa! Surrounded by Beatles memorabilia and sixties tunes, this is a must for fans. The Beatles-themed afternoon tea arrives on a quirky vinyl record stand, and there are gluten-free options too. Well worth adding to any Liverpool itinerary. <a href="/uk/england/liverpool.html">Read about our Liverpool day trip →</a></p>
+          <p>All you need is love… and a good cuppa! Surrounded by Beatles memorabilia and sixties tunes, this is a must for fans. The Beatles-themed afternoon tea arrives on a quirky vinyl record stand, and there are gluten-free options too. Well worth adding to any Liverpool itinerary. <a href="/uk/england/liverpool.html" data-cta="brew-guide-fab4">Read about our Liverpool day trip →</a></p>
           <div class="brew-tags"><span class="brew-tag stars">☕☕☕☕☕ Coffee</span><span class="brew-tag gf">🌾 GF options</span><span class="brew-tag">🎥 New review</span></div>
+          <div class="brew-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fab4%20Cafe%20The%20Beatles%20Story%20Liverpool" target="_blank" rel="noopener" data-cta="brew-directions-fab4">📍 Directions</a></div>
         </div>
       </article>
     </div>
@@ -542,13 +601,65 @@
     })();
     </script>
 
-    <div class="brew-cta">
+
+    <script>
+    (function(){
+      var root=document.getElementById('brew-page'); if(!root||root.dataset.bf) return; root.dataset.bf=1;
+      var chips=root.querySelectorAll('.brew-chip'), count=root.querySelector('.brew-count');
+      function apply(f){
+        var n=0;
+        chips.forEach(function(c){c.classList.toggle('on',c.dataset.f===f);});
+        ['irl','abr'].forEach(function(g){
+          var grid=root.querySelector('[data-grid="'+g+'"]'), vis=0;
+          grid.querySelectorAll('.brew-card').forEach(function(c){
+            var show=f==='all'||(' '+c.dataset.filters+' ').indexOf(' '+f+' ')>-1;
+            c.hidden=!show; if(show){vis++;n++;}
+          });
+          grid.hidden=!vis; root.querySelector('[data-group="'+g+'"]').hidden=!vis;
+        });
+        count.textContent=f==='all'?'':'Showing '+n+(n===1?' café':' cafés');
+      }
+      chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.f);});});
+      root.querySelectorAll('[data-jump]').forEach(function(b){
+        b.addEventListener('click',function(){apply('all');var t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+      });
+    })();
+    </script>
+    <div class="brew-cta" data-section="Brew for Two: suggest a café">
       <h2>Know somewhere we should try next?</h2>
       <p>We're always looking for brilliant independents, hidden gems and genuinely coeliac-friendly stops. If there's somewhere we need to know about, send it our way.</p>
-      <a class="brew-btn" href="mailto:twofortherowd@gmail.com?subject=Brew%20for%20Two%20Suggestion">📧 Suggest a café →</a>
+      <a class="brew-btn" href="mailto:twofortherowd@gmail.com?subject=Brew%20for%20Two%20Suggestion" data-cta="brew-suggest">📧 Suggest a café →</a>
     </div>
 
-    <p class="updated">Updated October 2026 · Ratings reflect our own visits and experiences.</p>
+
+    <div class="brew-collab" data-section="Brew for Two: work with us">
+      <div>
+        <div class="brew-eyebrow">For café owners</div>
+        <h2>Want your café featured on Brew for Two?</h2>
+        <p>We're an Irish travel couple showcasing independent cafés, hidden gems and gluten-free experiences. With 774,000+ views across our channels, we create video, photography and social content for cafés and hospitality businesses. Content packages start from €150.</p>
+        <p class="brew-small">Collaborations are always clearly labelled, and a paid feature is for content and exposure, not a guaranteed glowing review.</p>
+      </div>
+      <div class="brew-collab-btns">
+        <a class="brew-btn" href="/#work" data-cta="brew-collab-work">Work with us →</a>
+        <a class="brew-btn ghost" href="mailto:twofortherowd@gmail.com?subject=Brew%20for%20Two%20Collaboration" data-cta="brew-collab-email">📧 Get in touch</a>
+        <a class="brew-btn ghost" href="/media/two-for-the-rowd-media-kit.pdf" data-cta="brew-collab-mediakit">View our media kit</a>
+      </div>
+    </div>
+
+    <div class="brew-extra">
+      <div class="brew-mini" data-section="Brew for Two: newsletter">
+        <h3>☕ New café reviews by email</h3>
+        <p>Get our latest café finds, gluten-free discoveries and travel tips straight to your inbox.</p>
+        <a class="brew-btn" href="https://preview.mailerlite.io/forms/2378028/188440618450551814/share" target="_blank" rel="noopener" data-cta="brew-newsletter">Join our newsletter →</a>
+      </div>
+      <div class="brew-mini" data-section="Brew for Two: Ireland guides">
+        <h3>🚗 Exploring Ireland?</h3>
+        <p>Our printable road trip itineraries, planned by Nicola, an accredited Irish tour guide. From €7.37.</p>
+        <a class="brew-btn" href="/ireland-road-trip-guides.html" data-cta="brew-ireland-guides">See the Ireland guides →</a>
+      </div>
+    </div>
+
+    <p class="updated">Updated December 2026 · Ratings reflect our own visits and experiences.</p>
 
   </div>
 </div>

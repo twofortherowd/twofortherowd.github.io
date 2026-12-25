@@ -454,6 +454,7 @@ header{
           loaded[tab] = true;
           el.querySelectorAll("script").forEach(old => {
             const s = document.createElement("script");
+            if (old.type) s.type = old.type;
             if (old.src) s.src = old.src; else s.textContent = old.textContent;
             old.parentNode.replaceChild(s, old);
           });
