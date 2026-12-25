@@ -342,12 +342,38 @@
     #work-page .form-card{padding:22px}
     #work-page .traveller-head{display:block}
   }
+
+  #work-page .two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 6px;}
+  #work-page .way{background:#fff;border:1px solid var(--work-border);border-radius:20px;padding:22px;box-shadow:var(--work-shadow);}
+  #work-page .way h3{margin:6px 0 6px;font-size:1.15rem;}
+  #work-page .way p{font-size:13.5px;color:var(--work-soft);margin:0 0 10px;}
+  #work-page .way .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#2d6a4f;}
+  #work-page .who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  #work-page .who{background:#fff;border:1px solid var(--work-border);border-radius:16px;padding:14px 16px;font-size:13.5px;color:var(--work-soft);}
+  #work-page .who strong{display:block;color:var(--work-ink);font-size:14px;margin-bottom:2px;}
+  #work-page .port-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  #work-page .port{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--work-border);border-radius:18px;overflow:hidden;box-shadow:var(--work-shadow);transition:transform .15s ease;}
+  #work-page .port:hover{transform:translateY(-3px);}
+  #work-page .port img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+  #work-page .port div{padding:12px 14px;}
+  #work-page .port strong{display:block;font-size:14px;}
+  #work-page .port span{font-size:12.5px;color:var(--work-soft);}
+  #work-page .small-note{font-size:12.5px;color:var(--work-soft);margin:10px 0 0;}
+  #work-page .follow-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  #work-page .follow-row span{background:#fff;border:1px solid var(--work-border);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;}
+  #work-page .dest-table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--work-shadow);font-size:14px;}
+  #work-page .dest-table th,#work-page .dest-table td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--work-border);}
+  #work-page .dest-table th{background:var(--work-gold-soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em;}
+  #work-page .pkg-btn{display:inline-block;margin-top:12px;font:inherit;font-size:13px;font-weight:800;color:var(--work-green);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;}
+  #work-page select.work-input{appearance:auto;}
+  @media(max-width:820px){#work-page .port-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#work-page .who-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media(max-width:560px){#work-page .two-ways,#work-page .who-grid{grid-template-columns:1fr;}}
 </style>
 
 <div id="work-page">
   <div class="work-wrap">
 
-    <div class="work-hero">
+    <div class="work-hero" data-section="Work: hero">
       <div class="work-hero-inner">
         <div class="work-kicker">🇮🇪 Irish travel creators · available for partnerships</div>
         <h1>Work With Us
@@ -357,8 +383,8 @@
         <p>We work best with hotels, destinations, tours, food businesses and travel brands that want something warmer and more believable than polished-but-forgettable advertising.</p>
 
         <div class="work-actions">
-          <a class="work-btn gold" href="mailto:twofortherowd@gmail.com">Start a conversation →</a>
-          <a class="work-btn outline" href="media/two-for-the-rowd-media-kit.pdf" target="_blank" rel="noopener">Download our media kit</a>
+          <a class="work-btn gold" href="#work-enquiry" data-jump="work-enquiry" data-cta="work-hero-enquire">Start a conversation →</a>
+          <a class="work-btn outline" href="media/two-for-the-rowd-media-kit.pdf" target="_blank" rel="noopener" data-cta="work-hero-mediakit">Download our media kit</a>
         </div>
 
         <a class="passport-badge" href="https://thepassportawards.com/v/twofortherowd?s=badge" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:14px;margin-top:18px;text-decoration:none;color:inherit;">
@@ -386,6 +412,51 @@
         <div class="lab">a distinctive dual niche</div>
       </div>
     </div>
+
+    <div class="follow-row" data-section="Work: audience">
+      <span>Instagram · 1,630 followers</span><span>TikTok · 2,830 followers</span><span>Facebook · 1,080 followers</span><span>Figures as of December 2026</span>
+    </div>
+
+    <div class="two-ways" data-section="Work: two ways to work with us">
+      <div class="way">
+        <div class="tag">🎥 Content creation</div>
+        <h3>Content for your own channels</h3>
+        <p>You pay for our skills: professionally shot and edited video, photography and writing that you post on your own website and social media.</p>
+        <span class="price" style="display:inline-block;padding:5px 11px;border-radius:999px;background:var(--work-gold-soft);color:#5a4511;font-size:13px;font-weight:800;">From €200</span>
+      </div>
+      <div class="way">
+        <div class="tag">📣 Sponsored coverage</div>
+        <h3>Coverage on our channels</h3>
+        <p>You reach our audience: a post on our Instagram, TikTok and Facebook, or a feature on twofortherowd.com, always clearly labelled as an ad.</p>
+        <span class="price" style="display:inline-block;padding:5px 11px;border-radius:999px;background:var(--work-gold-soft);color:#5a4511;font-size:13px;font-weight:800;">From €150</span>
+      </div>
+    </div>
+
+    <div class="work-section">
+      <div class="work-eyebrow">Who you'd be working with</div>
+      <h2>More than travel influencers</h2>
+    </div>
+    <div class="who-grid" data-section="Work: who we are">
+      <div class="who"><strong>📰 A background in journalism</strong>Nicola is a former journalist, so the writing and storytelling come as standard.</div>
+      <div class="who"><strong>🏅 An accredited Irish tour guide</strong>Real local knowledge, not just a nice backdrop.</div>
+      <div class="who"><strong>🎙️ A presenter and broadcaster</strong>Comfortable on camera, on the radio and on a podcast.</div>
+      <div class="who"><strong>🍎 A secondary school teacher</strong>Clear, well-researched explanations people can actually use.</div>
+      <div class="who"><strong>🌾 A coeliac traveller</strong>First-hand gluten-free experience, checked properly.</div>
+      <div class="who"><strong>🌍 60+ countries and territories</strong>Travelled together, mostly on our own money.</div>
+    </div>
+
+    <div class="work-section">
+      <div class="work-eyebrow">Portfolio</div>
+      <h2>See what we create</h2>
+      <p>A few examples from our own channels and website. Tap any one to see the finished content.</p>
+    </div>
+    <div class="port-grid" data-section="Work: portfolio">
+      <a class="port" href="/#hotel" data-cta="work-portfolio-hotels"><img src="/img/hotel-altus-poster.jpg" alt="Our Hotel Altus Poznań video review" loading="lazy"><div><strong>Hotels &amp; stays</strong><span>Hotel Altus, Riad Zoraida and more</span></div></a>
+      <a class="port" href="/morocco-tour-review.html" data-cta="work-portfolio-morocco"><img src="/img/home-trip-morocco.jpg" alt="Our Morocco tour series" loading="lazy"><div><strong>Tours &amp; experiences</strong><span>Our 26-video Morocco tour series</span></div></a>
+      <a class="port" href="/turin.html" data-cta="work-portfolio-turin"><img src="/img/home-trip-turin.jpg" alt="Our Turin food and travel guide" loading="lazy"><div><strong>Food &amp; gluten-free</strong><span>Turin, Brew for Two and more</span></div></a>
+      <a class="port" href="/#carlow" data-cta="work-portfolio-carlow"><img src="/img/carlow-hero.jpg" alt="Duckett's Grove, County Carlow" loading="lazy"><div><strong>Destinations &amp; heritage</strong><span>Our County Carlow film series</span></div></a>
+    </div>
+    <p class="small-note">These are examples of our own content. Any collaboration is always clearly labelled as one.</p>
 
     <div class="trust-card">
       <div>
@@ -465,6 +536,7 @@
         <span class="price">From €200</span>
         <p>For cafés, attractions, B&amp;Bs and activity providers in Ireland.</p>
         <ul><li>1 edited vertical video (30–60 seconds)</li><li>10 edited photos</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="Local Starter" data-cta="work-package-local-starter">Enquire about this package →</button>
       </article>
 
       <article class="service">
@@ -472,6 +544,7 @@
         <span class="price">From €450</span>
         <p>For Irish attractions and tourism businesses.</p>
         <ul><li>3 edited vertical videos</li><li>20 edited photos</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="Local Feature" data-cta="work-package-local-feature">Enquire about this package →</button>
       </article>
 
       <article class="service">
@@ -479,6 +552,7 @@
         <span class="price">From €600, plus the stay</span>
         <p>For hotels at home or abroad.</p>
         <ul><li>3 edited vertical videos: rooms, food and location</li><li>20 edited photos</li><li>A short written feature for your website</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="Hotel Stay" data-cta="work-package-hotel-stay">Enquire about this package →</button>
       </article>
 
       <article class="service">
@@ -486,6 +560,7 @@
         <span class="price">From €900</span>
         <p>For tour operators, travel brands and travel technology.</p>
         <ul><li>3 edited vertical videos made to your brief</li><li>15 edited photos</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="Brand Content" data-cta="work-package-brand-content">Enquire about this package →</button>
       </article>
 
       <article class="service">
@@ -493,6 +568,7 @@
         <span class="price">From €250</span>
         <p>For tourism boards, hotels and attractions.</p>
         <ul><li>A 600–900 word feature for your website or brochure, from a former journalist and accredited Irish tour guide</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="Written Feature" data-cta="work-package-written-feature">Enquire about this package →</button>
       </article>
 
       <article class="service">
@@ -500,10 +576,23 @@
         <span class="price">From €150</span>
         <p>Coverage to our own audience, always clearly labelled as an ad.</p>
         <ul><li>Instagram, TikTok and Facebook post with stories</li><li>Or a feature on twofortherowd.com</li></ul>
+        <button type="button" class="pkg-btn" data-pkg="On Our Channels" data-cta="work-package-on-our-channels">Enquire about this package →</button>
       </article>
     </div>
 
     <p class="package-note">Paid advertising use, exclusivity, extended licences, raw footage, extra revisions and rush delivery are available on request. We only feature places and products we have tried ourselves.</p>
+
+    <div class="work-section">
+      <div class="work-eyebrow">Where we're heading</div>
+      <h2>Upcoming destinations</h2>
+      <p>If you're in one of these places, get in touch early so we can plan your content into the trip.</p>
+    </div>
+    <table class="dest-table" data-section="Work: upcoming destinations">
+      <tr><th>Destination</th><th>When</th><th>Ideal partners</th></tr>
+      <tr><td>🇮🇹 Rome, Sorrento, Capri &amp; Pompeii</td><td>February 2027</td><td>Tours, restaurants and attractions</td></tr>
+      <tr><td>🇱🇰 Sri Lanka</td><td>June 2027</td><td>Hotels, experiences and tourism businesses</td></tr>
+      <tr><td>🇮🇪 Ireland</td><td>Year-round</td><td>Cafés, attractions and accommodation</td></tr>
+    </table>
 
     <div class="work-section">
       <div class="work-eyebrow">Meet the voice behind the brand</div>
@@ -520,7 +609,7 @@
         <h2 style="margin-top:10px;">The story behind Two for the Row'd</h2>
         <p>Nicola joined the How Is He Podcast to talk about how Two for the Row'd started, life on the road as a couple and the voice behind the content. It's a useful way for brands to get a feel for how we communicate before working with us.</p>
         <div class="work-actions">
-          <a class="work-btn green" href="https://youtu.be/-RGroKocork" target="_blank" rel="noopener" onclick="fbq('track','ViewContent');">Watch the episode →</a>
+          <a class="work-btn green" href="https://youtu.be/-RGroKocork" target="_blank" rel="noopener" data-cta="work-podcast" onclick="fbq('track','ViewContent');">Watch the episode →</a>
           <a class="work-btn green" href="media/two-for-the-rowd-media-kit.pdf" target="_blank" rel="noopener">View media kit →</a>
         </div>
         <div class="media-strip"><strong>Looking for a quote, audience details or a campaign idea?</strong> Send the brief below and we'll come back with something useful.</div>
@@ -528,12 +617,12 @@
     </div>
 
     <div class="work-section">
-      <div class="work-eyebrow">Partnership enquiries</div>
+      <div class="work-eyebrow" id="work-enquiry">Partnership enquiries</div>
       <h2>Tell us what you have in mind</h2>
       <p>The more detail you give us, the easier it is for us to tell you quickly whether we're a good fit and what we can realistically create.</p>
     </div>
 
-    <div class="form-card">
+    <div class="form-card" data-section="Work: enquiry form">
       <form action="https://formspree.io/f/xojnjzne" method="POST">
         <input type="hidden" name="_subject" value="New Partnership Enquiry — Two for the Row'd">
 
@@ -549,8 +638,39 @@
           </div>
 
           <div class="field">
-            <label for="work-type">Type of partnership</label>
+            <label for="work-company">Company or organisation</label>
+            <input class="work-input" type="text" id="work-company" name="company" placeholder="Business name">
+          </div>
+          <div class="field">
+            <label for="work-website">Website</label>
+            <input class="work-input" type="url" id="work-website" name="website" placeholder="https://">
+          </div>
+          <div class="field">
+            <label for="work-kind">What are you looking for?</label>
+            <select class="work-input" id="work-kind" name="looking_for">
+              <option value="">Choose one</option>
+              <option>Content for our own channels</option>
+              <option>Coverage on your channels</option>
+              <option>Both</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="work-type">Package or type of partnership</label>
             <input class="work-input" type="text" id="work-type" name="partnership_type" placeholder="Hotel stay, tour, café review, press trip…">
+          </div>
+          <div class="field">
+            <label for="work-dates">Preferred campaign dates</label>
+            <input class="work-input" type="text" id="work-dates" name="dates" placeholder="e.g. March 2027, flexible…">
+          </div>
+          <div class="field">
+            <label for="work-hosted">Accommodation or an experience provided as well as the fee?</label>
+            <select class="work-input" id="work-hosted" name="hosted">
+              <option value="">Choose one</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Possibly</option>
+            </select>
           </div>
 
           <div class="field">
@@ -564,11 +684,11 @@
           <textarea class="work-textarea" id="work-details" name="message" placeholder="Dates, campaign goals, deliverables, destination, audience — the more detail the better." required></textarea>
         </div>
 
-        <button class="work-btn green" type="submit" style="border:0;cursor:pointer;">Send partnership enquiry →</button>
+        <button class="work-btn green" type="submit" style="border:0;cursor:pointer;" data-cta="work-form-submit">Send partnership enquiry →</button>
       </form>
     </div>
 
-    <div class="traveller-card">
+    <div class="traveller-card" data-section="Work: traveller questions">
       <div class="traveller-head">
         <div>
           <div class="work-eyebrow">Not a brand?</div>
@@ -602,9 +722,22 @@
           <textarea class="work-textarea" id="ask-details" name="message" placeholder="Food? Hidden gems? Gluten-free spots? Budget tips?" required></textarea>
         </div>
 
-        <button class="work-btn green" type="submit" style="border:0;cursor:pointer;">Send your question →</button>
+        <button class="work-btn green" type="submit" style="border:0;cursor:pointer;" data-cta="work-traveller-submit">Send your question →</button>
       </form>
     </div>
 
   </div>
 </div>
+
+<script>
+(function(){
+  var root=document.getElementById('work-page'); if(!root||root.dataset.wk) return; root.dataset.wk=1;
+  function go(){var t=document.getElementById('work-enquiry'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});}
+  root.querySelectorAll('[data-jump="work-enquiry"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();go();});});
+  root.querySelectorAll('.pkg-btn').forEach(function(b){b.addEventListener('click',function(){
+    var f=document.getElementById('work-type'); if(f) f.value=b.dataset.pkg+' package';
+    var k=document.getElementById('work-kind'); if(k) k.value=(b.dataset.pkg==='On Our Channels')?'Coverage on your channels':'Content for our own channels';
+    go();
+  });});
+})();
+</script>
