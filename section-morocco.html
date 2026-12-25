@@ -359,6 +359,36 @@
       document.head.appendChild(script);
   })();
 </script>
+<style>
+#mxBudget,#mxStay,#mxGf,#mxFollow{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-md);padding:28px;margin-bottom:18px;}
+#mxBudget{background:linear-gradient(145deg,#fffdf8,#fff1e6);border-color:rgba(193,39,45,.18);}
+.mxEyebrow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--morocco-red);margin-bottom:6px;}
+.mxBig{font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);color:var(--morocco-red);line-height:1;margin:4px 0 14px;}
+.mxBig small{font-size:.4em;color:var(--ink-soft);font-family:var(--font-body);font-weight:600;}
+.mxTable{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px;}
+.mxTable td{padding:9px 6px;border-bottom:1px solid var(--border);vertical-align:top;}
+.mxTable td:last-child{text-align:right;white-space:nowrap;font-weight:700;}
+.mxTable tr.mxTot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:800;}
+.mxNote{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+.mxBtns{display:flex;gap:10px;flex-wrap:wrap;}
+.mxBtn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;background:var(--gold);color:var(--ink);border:1px solid var(--gold-dark);}
+.mxBtn.alt{background:#fff;border-color:var(--border-mid);}
+.mxHotels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 10px;}
+.mxHotel{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fffaf5;display:flex;flex-direction:column;}
+.mxHotel img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.mxHotel div{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.mxHotel h3{margin:0;}
+.mxMeta{font-size:13px;color:var(--ink-soft);font-weight:600;}
+.mxHotel p{font-size:14px;margin:0;}
+.mxHotel .mxBtns{margin-top:auto;padding-top:6px;}
+.mxGfGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;}
+.mxGfGrid>div{border:1px solid var(--border);border-radius:16px;background:#fffaf5;padding:16px;font-size:14px;}
+.mxGfGrid strong{display:block;color:#7b2b25;margin-bottom:4px;}
+#mxFollow{background:linear-gradient(135deg,#fff5d9,#fffdf8);border-color:rgba(232,194,53,.32);}
+.mxDis{font-size:12px;color:var(--muted);margin:10px 0 0;}
+.heroDis{font-size:12px;color:rgba(255,255,255,.8);margin:12px 0 0;}
+@media(max-width:700px){.mxHotels,.mxGfGrid{grid-template-columns:1fr;}#mxBudget,#mxStay,#mxGf,#mxFollow{padding:22px 18px;}.mxBtn{width:100%;text-align:center;}}
+</style>
 </head>
 <body>
 
@@ -375,7 +405,7 @@
   </nav>
 
 <!-- HERO -->
-<div class="moroccoHero">
+<div class="moroccoHero" data-section="Morocco: hero">
   <div>
     <div class="hero-eyebrow">
       <span class="badge">🇲🇦 Morocco</span>
@@ -388,10 +418,11 @@
     <p class="hero-lead">This is the route we followed through Morocco: Marrakech, the Atlas Mountains, Aït Benhaddou, Ouarzazate and finally the Sahara. Use the interactive itinerary below to see how the trip fits together, where we stopped and what each stage was actually like.</p>
     <p class="hero-sub">This page is the route-and-planning version. For our detailed verdict on TourRadar and Morhara Tours, packing advice, diary entries and all 26 videos, head to the dedicated review page.</p>
     <div class="hero-ctas">
-      <a class="btn-primary" href="/morocco-tour-review.html" target="_blank" rel="noopener">Read the full Morocco review →</a>
-      <a class="btn-outline" href="/avis-circuit-maroc.html" target="_blank" rel="noopener">🇫🇷 Lire l'avis en français →</a>
+      <a class="btn-primary" href="/morocco-tour-review.html" target="_blank" rel="noopener" data-cta="morocco-hero-review">Read the full Morocco review →</a>
+      <a class="btn-outline" data-cta="morocco-hero-french" href="/avis-circuit-maroc.html" target="_blank" rel="noopener">🇫🇷 Lire l'avis en français →</a>
       <a class="btn-gold" href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&utm_medium=ambassador&utm_campaign=tour" target="_blank" rel="noopener sponsored" onclick="fbq('trackCustom','TourRadarClick');gtag('event','tourradar_click',{destination:'Morocco tour 247114',button_label:'Book the tour we did'});">Book the tour we did →</a>
     </div>
+    <p class="heroDis">Some links on this page are affiliate links: if you book through them we may earn a small commission at no extra cost to you.</p>
   </div>
 </div>
 
@@ -401,6 +432,25 @@
   <div class="proof"><strong>First-hand review</strong><span>we actually did this exact trip</span></div>
 </div>
 
+
+<!-- REAL BUDGET -->
+<div id="mxBudget" data-section="Morocco: budget">
+  <div class="mxEyebrow">Our real Morocco budget</div>
+  <h2 style="margin-bottom:4px;">What our Morocco trip cost</h2>
+  <div class="mxBig">About €910 <small>each, for the whole trip</small></div>
+  <table class="mxTable">
+    <tr><td>✈️ Return flights with Ryanair, including checked bags</td><td>€250</td></tr>
+    <tr><td>🧭 4-day tour (Atlas Mountains, Ouarzazate &amp; the Sahara), all meals included</td><td>€440</td></tr>
+    <tr><td>🏨 Grand Mogador Menara, 1 night before the tour (€152 for the room)</td><td>€76</td></tr>
+    <tr><td>🕌 Riad Zoraida, 2 nights after the tour (€288.66 for the room)</td><td>€144.33</td></tr>
+    <tr class="mxTot"><td>Total per person</td><td>about €910</td></tr>
+  </table>
+  <p class="mxNote">Based on our own trip in February 2026, per person, sharing a room. Spending money, tips and souvenirs aren't included, and current prices will vary.</p>
+  <div class="mxBtns">
+    <a class="mxBtn" href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&amp;utm_medium=ambassador&amp;utm_campaign=morocco-budget" target="_blank" rel="noopener sponsored">Check prices for our exact tour →</a>
+    <a class="mxBtn alt" href="/morocco-tour-review.html#what-it-cost" data-cta="morocco-budget-review">How we kept costs down</a>
+  </div>
+</div>
 <!-- ROUTE MAP -->
 <div class="editorialSection"><div class="editorialEyebrow">The route</div><h2>Follow our journey across Morocco</h2><p>Eight stops from Marrakech through the High Atlas and kasbah country to the Sahara.</p></div>
 <div class="routePanel">
@@ -409,7 +459,7 @@
     <span class="badge outline">8 stops</span>
     <span class="badge outline">Marrakech → Sahara</span>
   </div>
-    <p class="moroccoRouteIntro">This is much better than the old route video — you can now see the actual geography of the trip. We started in Marrakech, crossed the High Atlas, travelled through kasbah country and the Draa region, and finished out in the Sahara. Click any stop to zoom in.</p>
+    <p class="moroccoRouteIntro">We started in Marrakech, crossed the High Atlas, travelled through kasbah country and the Draa region, and finished out in the Sahara. Click any stop to zoom in.</p>
 
   <div class="interactiveMoroccoRoute">
     <aside class="moroccoRouteSidebar" aria-label="Morocco route stops">
@@ -425,10 +475,20 @@
   <p class="mapHint"><strong>Our Morocco route:</strong> Marrakech → Tizi n'Tichka Pass → Aït Benhaddou → Ouarzazate → Tamegroute → Aguelmouss → Draa Valley &amp; Desert → Sahara Desert Camp.</p>
 </div>
 
+
+<!-- FOLLOW OUR ITINERARY -->
+<div id="mxFollow" data-section="Morocco: follow our itinerary">
+  <h2 style="margin-bottom:8px;">Want to follow our exact Morocco itinerary?</h2>
+  <p style="color:var(--ink-soft);">We booked this private desert tour with Morhara Morocco Tours through TourRadar. Read our honest review, watch our videos and check the latest prices.</p>
+  <div class="mxBtns">
+    <a class="mxBtn" href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&amp;utm_medium=ambassador&amp;utm_campaign=morocco-after-map" target="_blank" rel="noopener sponsored">Check prices for our tour →</a>
+    <a class="mxBtn alt" href="/morocco-tour-review.html" data-cta="morocco-after-map-review">Read our honest review</a>
+  </div>
+  <p class="mxDis">Affiliate link: we may earn a small commission at no extra cost to you.</p>
+</div>
 <!-- MARRAKECH WALKING TOUR -->
 <div class="editorialSection"><div class="editorialEyebrow">Before the main tour</div><h2>The Marrakech walking tour with Ali</h2><p>The first thing we would tell anyone to book in Marrakech.</p></div>
-<div class="walkingPanel">
-  <h2>The Marrakech walking tour with Ali</h2>
+<div class="walkingPanel" data-section="Morocco: Marrakech walking tour">
   <p style="font-size:14px;color:var(--ink-soft);margin-bottom:14px;">Before our main tour we did a walking tour of Marrakech with <strong>Ali from Get Marrakech</strong> — food, history, the medina, the souks and the hidden corners. It completely changed how we saw the city. We'd make it the first thing anyone does in Marrakech.</p>
   <div class="links">
     <a class="btn-gold" href="https://www.tourradar.com/t/302623?utm_source=partner-traveller-1228400&utm_medium=ambassador&utm_campaign=tour" target="_blank" rel="noopener sponsored" onclick="fbq('trackCustom','TourRadarClick');gtag('event','tourradar_click',{destination:'Marrakech walking tour 302623',button_label:'Book Marrakech walking tour with Ali'});">Book the Marrakech Walking Tour with Ali →</a>
@@ -437,6 +497,51 @@
   <p class="disclosure"><strong>Disclosure:</strong> Affiliate links — we may earn a small commission if you book.</p>
 </div>
 
+
+<!-- WHERE WE STAYED -->
+<div class="editorialSection"><div class="editorialEyebrow">Where we stayed</div><h2>Our two Marrakech hotels</h2><p>A hotel for the night before the tour, then a riad in the medina for the two nights after. Both booked on Booking.com.</p></div>
+<div id="mxStay" data-section="Morocco: where we stayed">
+  <div class="mxHotels">
+    <div class="mxHotel">
+      <img src="https://i.ytimg.com/vi/dmtF1M-rzFk/hqdefault.jpg" alt="Grand Mogador Menara, Marrakech" loading="lazy">
+      <div>
+        <h3>Grand Mogador Menara</h3>
+        <span class="mxMeta">1 night before the tour · €152 for the two of us</span>
+        <p>Spacious rooms, beautiful Moroccan décor, a lovely pool and an impressive breakfast, walkable to the medina.</p>
+        <p><strong>🌾 Gluten-free:</strong> Very good, with gluten-free bread at breakfast.</p>
+        <div class="mxBtns">
+          <a class="mxBtn" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fma%2Fryad-mogador-menara.html" target="_blank" rel="noopener sponsored">Check prices →</a>
+          <a class="mxBtn alt" href="/#hotel" data-cta="morocco-stay-review-mogador">Our review</a>
+        </div>
+      </div>
+    </div>
+    <div class="mxHotel">
+      <img src="/img/hotel-riad-zoraida.jpg" alt="Riad Zoraida, Marrakech" loading="lazy">
+      <div>
+        <h3>Riad Zoraida</h3>
+        <span class="mxMeta">2 nights after the tour · €288.66 for the two of us</span>
+        <p>A traditional riad in the medina with an atmospheric courtyard: a completely different experience from a hotel.</p>
+        <p><strong>🌾 Gluten-free:</strong> Exceptional: gluten-free bread, little cakes and omelettes at breakfast.</p>
+        <div class="mxBtns">
+          <a class="mxBtn" href="https://tp.media/r?campaign_id=84&amp;marker=817047&amp;p=2076&amp;sub_id=website&amp;trs=611746&amp;u=https%3A%2F%2Fwww.booking.com%2Fhotel%2Fma%2Friad-litzy.html" target="_blank" rel="noopener sponsored">Check prices →</a>
+          <a class="mxBtn alt" href="/#hotel" data-cta="morocco-stay-review-zoraida">Our review</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="mxDis">Booking.com links are affiliate links: we may earn a small commission at no extra cost to you.</p>
+</div>
+
+<!-- GLUTEN-FREE MOROCCO -->
+<div class="editorialSection"><div class="editorialEyebrow">Travelling as a coeliac</div><h2>Gluten-free in Morocco</h2><p>Nicola is coeliac, and Morocco was much easier than we expected.</p></div>
+<div id="mxGf" data-section="Morocco: gluten-free">
+  <p>A lot of traditional Moroccan food is naturally gluten-free: tagines, slow-cooked lamb and chicken, grilled meats, rice and fresh salads. We had no issues on our trip.</p>
+  <div class="mxGfGrid">
+    <div><strong>🍲 On the desert tour</strong>All our meals were included in the tour, and dinner at the desert camp was tagine, which is the correct answer to every meal in Morocco as far as we're concerned.</div>
+    <div><strong>🥐 Hotel breakfasts</strong>Gluten-free bread at the Grand Mogador Menara, and gluten-free bread, little cakes and omelettes at Riad Zoraida.</div>
+    <div><strong>⚠️ Our advice</strong>Cross-contamination can be an issue in busier tourist spots, so be clear about gluten-free when you order.</div>
+  </div>
+</div>
 <!-- QUICK FACTS -->
 <div class="editorialSection"><div class="editorialEyebrow">Morocco at a glance</div><h2>Quick facts before you go 🇲🇦</h2><p>Nothing encyclopaedic — just the things worth knowing before you book.</p></div>
 <div class="factsPanel">
@@ -488,12 +593,12 @@
 </div></div>
 
 <!-- CTA TO FULL REVIEW -->
-<div class="reviewCta">
+<div class="reviewCta" data-section="Morocco: review CTA">
   <h2 style="margin-bottom:10px;">There's a lot more on the full review page</h2>
   <p style="color:var(--ink-soft);max-width:540px;margin:0 auto 8px;">Nicola's diary entries from every stage of the trip. 8 things to know before you go. All 26 videos grouped by destination. And the honest verdict on whether it's worth booking.</p>
   <p style="color:#b8780a;font-size:14px;font-weight:700;margin-bottom:18px;">Free to read — no signup, no paywall.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-    <a class="btn-primary" href="/morocco-tour-review.html" target="_blank" rel="noopener">Read the full Morocco review →</a>
+    <a class="btn-primary" href="/morocco-tour-review.html" target="_blank" rel="noopener" data-cta="morocco-bottom-review">Read the full Morocco review →</a>
     <a class="btn-gold" href="https://www.tourradar.com/t/247114?utm_source=partner-traveller-1228400&utm_medium=ambassador&utm_campaign=tour" target="_blank" rel="noopener sponsored" onclick="fbq('trackCustom','TourRadarClick');gtag('event','tourradar_click',{destination:'Morocco tour 247114',button_label:'Book the tour we did - review CTA'});">Book the tour we did →</a>
   </div>
   <p class="disclosure" style="text-align:center;max-width:500px;margin:14px auto 0;"><strong>Disclosure:</strong> Affiliate links — if you book through them we may earn a small commission at no extra cost to you. We only recommend tours we've done ourselves.</p>
